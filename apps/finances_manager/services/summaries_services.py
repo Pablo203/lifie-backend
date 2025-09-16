@@ -83,6 +83,35 @@ class FinanceSummaryService:
 
         user_categories = FinanceCategory.objects.filter(user=self.user)
         user_expenses = FinanceExpense.objects.filter(user=self.user, date__range=[self.date_from, self.date_to])
+        sorted_expenses = {}
+
+        currencies_list = []
+
+        for expense in user_expenses:
+            currencySymbol = expense.account.currency.symbol if expense.account.currency is not None else '__COMPONENTS__.SUMMARIES.NO_CURRENCY'
+            if (currencySymbol not in currencies_list):
+                currencies_list.append(currencySymbol)
+
+            if (currencySymbol not in sorted_expenses.keys()):
+                sorted_expenses[currencySymbol] = [expense]
+            else:
+                sorted_expenses[currencySymbol].append(expense)
+
+        currencies_categories = {}
+
+        for currency in currencies_list:
+            categories_names, total_expenses, categories_colors = self._count_expenses_incomes_by_categories_new(user_categories, sorted_expenses[currency], time_unit_values_list)
+
+            categories_names, total_expenses, categories_colors = self._filter_empty_categories_accounts(categories_names, total_expenses, categories_colors)
+            
+            if len(categories_names):
+                categories_names, total_expenses, categories_colors = self._sort_categories_accounts(categories_names, total_expenses, categories_colors)
+
+            currencies_categories[currency] = {
+                'category': categories_names,
+                'amount': total_expenses,
+                'color': categories_colors
+            }
 
         categories_names, total_expenses, categories_colors = self._count_expenses_incomes_by_categories(user_categories, user_expenses, time_unit_values_list)
 
@@ -91,12 +120,12 @@ class FinanceSummaryService:
         if len(categories_names):
             categories_names, total_expenses, categories_colors = self._sort_categories_accounts(categories_names, total_expenses, categories_colors)
 
+
         return {
-                'category': categories_names,
-                'amount': total_expenses,
-                'color': categories_colors,
-                'months': time_unit_labels_list,
-            }
+            'currencies': currencies_list,
+            'data': currencies_categories,
+            'months': time_unit_labels_list
+        }
     
     def get_incomes_from_categories_for_user_by_dates_ranges(self):
         logger.info(f'Get incomes from categories by dates ranges for user {self.user}')
@@ -107,20 +136,50 @@ class FinanceSummaryService:
 
         user_categories = FinanceCategory.objects.filter(user=self.user)
         user_incomes = FinanceIncome.objects.filter(user=self.user, date__range=[self.date_from, self.date_to])
-        
+
+        sorted_incomes = {}
+
+        currencies_list = []
+
+        for income in user_incomes:
+            currencySymbol = income.account.currency.symbol if income.account.currency is not None else '__COMPONENTS__.SUMMARIES.NO_CURRENCY'
+            if (currencySymbol not in currencies_list):
+                currencies_list.append(currencySymbol)
+
+            if (currencySymbol not in sorted_incomes.keys()):
+                sorted_incomes[currencySymbol] = [income]
+            else:
+                sorted_incomes[currencySymbol].append(income)
+
+        currencies_categories = {}
+
+        for currency in currencies_list:
+            categories_names, total_incomes, categories_colors = self._count_expenses_incomes_by_categories_new(user_categories, sorted_incomes[currency], time_unit_values_list)
+
+            categories_names, total_incomes, categories_colors = self._filter_empty_categories_accounts(categories_names, total_incomes, categories_colors)
+            
+            if len(categories_names):
+                categories_names, total_incomes, categories_colors = self._sort_categories_accounts(categories_names, total_incomes, categories_colors)
+
+            currencies_categories[currency] = {
+                'category': categories_names,
+                'amount': total_incomes,
+                'color': categories_colors
+            }
+
         categories_names, total_incomes, categories_colors = self._count_expenses_incomes_by_categories(user_categories, user_incomes, time_unit_values_list)
-        
+
         categories_names, total_incomes, categories_colors = self._filter_empty_categories_accounts(categories_names, total_incomes, categories_colors)
         
         if len(categories_names):
             categories_names, total_incomes, categories_colors = self._sort_categories_accounts(categories_names, total_incomes, categories_colors)
 
+
         return {
-                'category': categories_names,
-                'amount': total_incomes,
-                'color': categories_colors,
-                'months': time_unit_labels_list,
-            }
+            'currencies': currencies_list,
+            'data': currencies_categories,
+            'months': time_unit_labels_list
+        }
 
     def _filter_empty_categories_accounts(
         self,
@@ -256,6 +315,56 @@ class FinanceSummaryService:
             total_expenses_incomes_list.append(category_total_expenses)
         
         return [categories_names, total_expenses_incomes_list, categories_colors]
+
+    def _count_expenses_incomes_by_categories_new(
+            self,
+            user_categories: BaseManager[FinanceCategory],
+            user_expenses_incomes: BaseManager[FinanceExpense],
+            time_units_list: list[int]
+        ):
+        total_expenses_incomes_list = []
+        categories_names = []
+        categories_colors = []
+
+        for user_category in user_categories.iterator():
+            categories_names.append(user_category.name)
+            categories_colors.append(user_category.color)
+            category_total_expenses = []
+
+            category_expenses_incomes = [item for item in user_expenses_incomes if item.category == user_category]
+            for time_unit in time_units_list:
+                time_unit_total_expenses = 0
+                time_unit_expenses = 0
+            
+                if self.time_unit == 'days':
+                    time_unit_expenses = self.filter_list_by_date(category_expenses_incomes, 'date', time_unit)
+                elif self.time_unit == 'weeks':
+                    time_unit_expenses = self.filter_list_by_date(category_expenses_incomes, 'date__week', time_unit)
+                elif self.time_unit == 'months':
+                    time_unit_expenses = self.filter_list_by_date(category_expenses_incomes, 'date__month', time_unit)
+                elif self.time_unit == 'years':
+                    time_unit_expenses = self.filter_list_by_date(category_expenses_incomes, 'date__year', time_unit)
+
+                for time_unit_expense in time_unit_expenses:
+                    time_unit_total_expenses += time_unit_expense.amount
+                category_total_expenses.append(float(time_unit_total_expenses))
+
+            total_expenses_incomes_list.append(category_total_expenses)
+        
+        return [categories_names, total_expenses_incomes_list, categories_colors]
+    
+    
+    def filter_list_by_date(self, expenses, lookup, value):
+        if lookup == 'date':
+            return [e for e in expenses if e.date == value]
+        elif lookup == 'date__week':
+            return [e for e in expenses if e.date.isocalendar()[1] == value]
+        elif lookup == 'date__month':
+            return [e for e in expenses if e.date.month == value]
+        elif lookup == 'date__year':
+            return [e for e in expenses if e.date.year == value]
+        else:
+            return []
 
     def _count_expenses_incomes_by_accounts(
             self,

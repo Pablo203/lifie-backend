@@ -148,8 +148,7 @@ class FinanceExpenseService:
         category: FinanceCategory,
         amount: float,
         date: datetime,
-        account: FinanceAccount,
-        is_reccuring_expense: bool = False,
+        account: FinanceAccount
     ) -> FinanceExpense:
         logger.info(f'Create expense for user {self.user}')
         return FinanceExpense.objects.create(
@@ -158,8 +157,7 @@ class FinanceExpenseService:
             category=category,
             amount=amount,
             date=date,
-            account=account,
-            is_reccuring_expense=is_reccuring_expense,
+            account=account
         )
 
     def get_expense_list_by_id(self, expense_id: str) -> list[FinanceExpense]:
@@ -179,7 +177,8 @@ class FinanceExpenseService:
         return FinanceExpense.objects.filter(id__in=ids_list, user=self.user).update(category=category)
     
     def update_expenses_account_by_account(self, old_account: FinanceAccount, new_account: FinanceAccount) -> list[FinanceExpense]:
-        logger.info(f'Update expenses account by account for user {self.user}')
+        logger.info(f'Update expenses account by account for user {self.user.username}')
+
         return FinanceExpense.objects.filter(account=old_account, user=self.user).update(account=new_account)
 
     def update_expenses_account_by_ids(self, account: FinanceAccount, ids_list: list[str]) -> list[FinanceExpense]:

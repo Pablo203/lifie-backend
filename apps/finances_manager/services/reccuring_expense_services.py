@@ -1,7 +1,7 @@
 from ..models import FinanceReccuringExpense, FinanceAccount, FinanceCategory
 from .expense_service import FinanceExpenseService
 from django.contrib.auth.models import User
-from datetime import datetime, timedelta
+from datetime import datetime
 from ...user_profile.services.notification_services import UserNotificationService
 from ...subscriptions.services.subscriptions_services import UserSubscriptionsService
 from django.utils.timezone import now
@@ -29,8 +29,7 @@ class FinanceReccuringExpenseService:
                 reccuring_expense.category,
                 reccuring_expense.amount,
                 datetime.now(),
-                reccuring_expense.account,
-                is_reccuring_expense=True
+                reccuring_expense.account
             )
             UserNotificationService(reccuring_expense.user).create_notification('reccuring_expense_created')
 
@@ -79,7 +78,8 @@ class FinanceReccuringExpenseService:
         is_active: bool
     ) -> FinanceReccuringExpense:
         logger.info(f'Update reccuring expense for user {reccuring_expense.user}')
-        is_active = False if is_active == 'false' else True
+        if type(is_active) != bool:
+            is_active = False if is_active == 'false' else True
         reccuring_expense.amount = amount
         reccuring_expense.name = name
         reccuring_expense.account = account

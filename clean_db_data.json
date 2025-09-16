@@ -1,5 +1,4 @@
-[
-  {
+[{
     "model": "auth.permission",
     "pk": 1,
     "fields": {
@@ -1368,107 +1367,147 @@
     }
   },
   {
-    "model": "contenttypes.contenttype",
-    "pk": 1,
+    "model": "auth.permission",
+    "pk": 153,
     "fields": {
-      "app_label": "admin",
-      "model": "logentry"
+      "name": "Can add finance reccuring expense",
+      "content_type": 39,
+      "codename": "add_financereccuringexpense"
     }
   },
   {
-    "model": "contenttypes.contenttype",
-    "pk": 2,
+    "model": "auth.permission",
+    "pk": 154,
     "fields": {
-      "app_label": "auth",
-      "model": "permission"
+      "name": "Can change finance reccuring expense",
+      "content_type": 39,
+      "codename": "change_financereccuringexpense"
     }
   },
   {
-    "model": "contenttypes.contenttype",
-    "pk": 3,
+    "model": "auth.permission",
+    "pk": 155,
     "fields": {
-      "app_label": "auth",
-      "model": "group"
+      "name": "Can delete finance reccuring expense",
+      "content_type": 39,
+      "codename": "delete_financereccuringexpense"
     }
   },
   {
-    "model": "contenttypes.contenttype",
-    "pk": 4,
+    "model": "auth.permission",
+    "pk": 156,
     "fields": {
-      "app_label": "auth",
-      "model": "user"
+      "name": "Can view finance reccuring expense",
+      "content_type": 39,
+      "codename": "view_financereccuringexpense"
     }
   },
   {
-    "model": "contenttypes.contenttype",
-    "pk": 5,
+    "model": "auth.permission",
+    "pk": 157,
     "fields": {
-      "app_label": "contenttypes",
-      "model": "contenttype"
+      "name": "Can add finance accounts transfer",
+      "content_type": 40,
+      "codename": "add_financeaccountstransfer"
     }
   },
   {
-    "model": "contenttypes.contenttype",
-    "pk": 6,
+    "model": "auth.permission",
+    "pk": 158,
     "fields": {
-      "app_label": "sessions",
-      "model": "session"
+      "name": "Can change finance accounts transfer",
+      "content_type": 40,
+      "codename": "change_financeaccountstransfer"
     }
   },
   {
-    "model": "contenttypes.contenttype",
-    "pk": 7,
+    "model": "auth.permission",
+    "pk": 159,
     "fields": {
-      "app_label": "finances_manager",
-      "model": "financecolor"
+      "name": "Can delete finance accounts transfer",
+      "content_type": 40,
+      "codename": "delete_financeaccountstransfer"
     }
   },
   {
-    "model": "contenttypes.contenttype",
-    "pk": 8,
+    "model": "auth.permission",
+    "pk": 160,
     "fields": {
-      "app_label": "finances_manager",
-      "model": "financeaccount"
+      "name": "Can view finance accounts transfer",
+      "content_type": 40,
+      "codename": "view_financeaccountstransfer"
     }
   },
   {
-    "model": "contenttypes.contenttype",
-    "pk": 9,
+    "model": "auth.permission",
+    "pk": 161,
     "fields": {
-      "app_label": "finances_manager",
-      "model": "financecategory"
+      "name": "Can add finance budget history",
+      "content_type": 41,
+      "codename": "add_financebudgethistory"
     }
   },
   {
-    "model": "contenttypes.contenttype",
-    "pk": 10,
+    "model": "auth.permission",
+    "pk": 162,
     "fields": {
-      "app_label": "finances_manager",
-      "model": "financebudget"
+      "name": "Can change finance budget history",
+      "content_type": 41,
+      "codename": "change_financebudgethistory"
     }
   },
   {
-    "model": "contenttypes.contenttype",
-    "pk": 11,
+    "model": "auth.permission",
+    "pk": 163,
     "fields": {
-      "app_label": "finances_manager",
-      "model": "financeexpense"
+      "name": "Can delete finance budget history",
+      "content_type": 41,
+      "codename": "delete_financebudgethistory"
     }
   },
   {
-    "model": "contenttypes.contenttype",
-    "pk": 12,
+    "model": "auth.permission",
+    "pk": 164,
     "fields": {
-      "app_label": "finances_manager",
-      "model": "financeincome"
+      "name": "Can view finance budget history",
+      "content_type": 41,
+      "codename": "view_financebudgethistory"
     }
   },
   {
-    "model": "contenttypes.contenttype",
-    "pk": 13,
+    "model": "auth.permission",
+    "pk": 165,
     "fields": {
-      "app_label": "finances_manager",
-      "model": "financeuserpreferences"
+      "name": "Can add finance credit payment",
+      "content_type": 42,
+      "codename": "add_financecreditpayment"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 166,
+    "fields": {
+      "name": "Can change finance credit payment",
+      "content_type": 42,
+      "codename": "change_financecreditpayment"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 167,
+    "fields": {
+      "name": "Can delete finance credit payment",
+      "content_type": 42,
+      "codename": "delete_financecreditpayment"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 168,
+    "fields": {
+      "name": "Can view finance credit payment",
+      "content_type": 42,
+      "codename": "view_financecreditpayment"
     }
   },
   {
@@ -1501,6 +1540,134 @@
     "fields": {
       "session_data": ".eJxVjEEOwiAQRe_C2hAYCnRcuvcMZAamtmpKUtqV8e7apAvd_vfef6lE2zqmrcmSpqLOyqnT78aUHzLvoNxpvlWd67wuE-td0Qdt-lqLPC-H-3cwUhu_tQXfGy-OMEIZApsQY_ZsDQ9C0VHfIwuiB0HoAnWW0XJ2kA3LABHV-wPSyDeq:1tL4Q3:khIxyzeVb_8txxbu9t5sEwU7utspuidh00ziHxi_W70",
       "expire_date": "2024-12-24T17:53:11.471Z"
+    }
+  },
+  {
+    "model": "finances_manager.financecurrency",
+    "pk": "01f851a6-bec6-4954-a349-bcbf49040a0d",
+    "fields": {
+      "name": "US Dollar (USD)",
+      "symbol": "$"
+    }
+  },
+  {
+    "model": "finances_manager.financecurrency",
+    "pk": "14001543-8eb0-4a71-ae8f-3aa245a4ed84",
+    "fields": {
+      "name": "Svensk Krona (SEK)",
+      "symbol": "Kr"
+    }
+  },
+  {
+    "model": "finances_manager.financecurrency",
+    "pk": "1cebedbe-c238-4987-873e-c19ed1dffc87",
+    "fields": {
+      "name": "Dollar canadien (CAD)",
+      "symbol": "CA$"
+    }
+  },
+  {
+    "model": "finances_manager.financecurrency",
+    "pk": "2a4664b3-30d6-43bf-b1d9-91f891d46fd4",
+    "fields": {
+      "name": "Polski złoty (PLN)",
+      "symbol": "Zł"
+    }
+  },
+  {
+    "model": "finances_manager.financecurrency",
+    "pk": "473b7aba-4999-486d-b29b-ae985f82457e",
+    "fields": {
+      "name": "New Zealand dollar (NZD)",
+      "symbol": "$NZ"
+    }
+  },
+  {
+    "model": "finances_manager.financecurrency",
+    "pk": "52699867-d9ea-4efc-8642-9123ab6b819c",
+    "fields": {
+      "name": "Australian dollar (AUD)",
+      "symbol": "AU$"
+    }
+  },
+  {
+    "model": "finances_manager.financecurrency",
+    "pk": "6a5bcbb1-d952-449f-9dec-84661eff18dc",
+    "fields": {
+      "name": "Norsk krone (NOK)",
+      "symbol": "Kr"
+    }
+  },
+  {
+    "model": "finances_manager.financecurrency",
+    "pk": "841e0094-f82b-4db5-aff9-28bc36dbff0e",
+    "fields": {
+      "name": "Peso Mexicano (MXN)",
+      "symbol": "Mex$"
+    }
+  },
+  {
+    "model": "finances_manager.financecurrency",
+    "pk": "9cbff850-76e9-4e8c-8cd7-2fc03ede6e28",
+    "fields": {
+      "name": "Koruna česká (CZK)",
+      "symbol": "Kč"
+    }
+  },
+  {
+    "model": "finances_manager.financecurrency",
+    "pk": "ae09e447-b2ba-40fe-89a7-11320cfa155a",
+    "fields": {
+      "name": "Dansk Krone (DKK)",
+      "symbol": "Kr."
+    }
+  },
+  {
+    "model": "finances_manager.financecurrency",
+    "pk": "d18f0732-6d22-4980-bf32-1dfcc42a1489",
+    "fields": {
+      "name": "Real brasileiro (BRL)",
+      "symbol": "R$"
+    }
+  },
+  {
+    "model": "finances_manager.financecurrency",
+    "pk": "d900d76c-81d4-4d6b-920c-da6d7ae35490",
+    "fields": {
+      "name": "South African rand (ZAR)",
+      "symbol": "R"
+    }
+  },
+  {
+    "model": "finances_manager.financecurrency",
+    "pk": "d968fa4b-1fc1-4638-b8c7-0e1657c47c0f",
+    "fields": {
+      "name": "Dolar Singapura (SGD)",
+      "symbol": "S$"
+    }
+  },
+  {
+    "model": "finances_manager.financecurrency",
+    "pk": "f0c14a52-4ec8-4511-bf3c-df735486cf06",
+    "fields": {
+      "name": "Schweizer Franken (CHF)",
+      "symbol": "Fr"
+    }
+  },
+  {
+    "model": "finances_manager.financecurrency",
+    "pk": "f8982cee-8e8d-4b69-860b-90fe2872c1b1",
+    "fields": {
+      "name": "Sterling (GBP)",
+      "symbol": "£"
+    }
+  },
+  {
+    "model": "finances_manager.financecurrency",
+    "pk": "fa5f815d-5bb8-489d-bc8b-4e95408d9e31",
+    "fields": {
+      "name": "Euro (EUR)",
+      "symbol": "€"
     }
   },
   {
@@ -1580,7 +1747,10 @@
   {
     "model": "user_profile.notificationtitle",
     "pk": "a5fe8daa-2602-4276-9398-cf6403c420fb",
-    "fields": { "name": "Budget crossed", "translation_text": "__NOTIFICATIONS__.TITLE.BUDGET_CROSSED" }
+    "fields": {
+      "name": "Budget crossed",
+      "translation_text": "__NOTIFICATIONS__.TITLE.BUDGET_CROSSED"
+    }
   },
   {
     "model": "user_profile.notificationtitle",
@@ -1706,6 +1876,16 @@
   },
   {
     "model": "subscriptions.subscriptionstatus",
+    "pk": "21967c71-234c-4442-883c-2943c77c25a7",
+    "fields": { "name": "trial" }
+  },
+  {
+    "model": "subscriptions.subscriptionstatus",
+    "pk": "6bdcc1ca-af9d-4834-952b-76b43fca274d",
+    "fields": { "name": "promo" }
+  },
+  {
+    "model": "subscriptions.subscriptionstatus",
     "pk": "e195a76f-4b85-49d2-b86b-649f9fc6f108",
     "fields": {
       "name": "active"
@@ -1719,6 +1899,41 @@
       "price": "10.00",
       "stripe_module_price_id": "price_1QjRj02aZZaglHG4KB0PGIsq"
     }
+  },
+  {
+    "model": "subscriptions.subscriptionduration",
+    "pk": "152f57e7-1986-4526-b210-0bbe13d9bbb1",
+    "fields": { "duration": "6_months" }
+  },
+  {
+    "model": "subscriptions.subscriptionduration",
+    "pk": "250d6d74-dc65-4e7e-bf62-8278bbe884eb",
+    "fields": { "duration": "2_months" }
+  },
+  {
+    "model": "subscriptions.subscriptionduration",
+    "pk": "8ffa22b1-9153-4dba-ac68-debf5e500ca4",
+    "fields": { "duration": "12_months" }
+  },
+  {
+    "model": "subscriptions.subscriptionduration",
+    "pk": "9b84626d-41bd-4015-8ebb-3d0363812084",
+    "fields": { "duration": "4_weeks" }
+  },
+  {
+    "model": "subscriptions.subscriptionduration",
+    "pk": "ab5234fb-743d-42ed-854e-4979fccf2f6a",
+    "fields": { "duration": "1_month" }
+  },
+  {
+    "model": "subscriptions.subscriptionduration",
+    "pk": "cfe29879-8feb-4849-a352-e511d6b5be87",
+    "fields": { "duration": "2_weeks" }
+  },
+  {
+    "model": "subscriptions.subscriptionduration",
+    "pk": "d08e22cb-a8c8-42f2-bab7-68bd785b4f11",
+    "fields": { "duration": "3_months" }
   },
   {
     "model": "django_celery_beat.crontabschedule",
@@ -2036,6 +2251,62 @@
       "last_run_at": "2025-03-29T17:55:00.009Z",
       "total_run_count": 9,
       "date_changed": "2025-03-29T17:55:35.052Z",
+      "description": ""
+    }
+  },
+  {
+    "model": "django_celery_beat.periodictask",
+    "pk": 11,
+    "fields": {
+      "name": "create-reccuring-incomes-by-day",
+      "task": "apps.finances_manager.tasks.create_reccuring_incomes_by_day",
+      "interval": null,
+      "crontab": 2,
+      "solar": null,
+      "clocked": null,
+      "args": "[]",
+      "kwargs": "{}",
+      "queue": null,
+      "exchange": null,
+      "routing_key": null,
+      "headers": "{}",
+      "priority": null,
+      "expires": null,
+      "expire_seconds": null,
+      "one_off": false,
+      "start_time": null,
+      "enabled": true,
+      "last_run_at": "2025-05-21T17:46:00.011Z",
+      "total_run_count": 5,
+      "date_changed": "2025-05-21T17:46:40.799Z",
+      "description": ""
+    }
+  },
+  {
+    "model": "django_celery_beat.periodictask",
+    "pk": 12,
+    "fields": {
+      "name": "create-reccuring-incomes-everyday",
+      "task": "apps.finances_manager.tasks.create_reccuring_incomes_everyday",
+      "interval": null,
+      "crontab": 2,
+      "solar": null,
+      "clocked": null,
+      "args": "[]",
+      "kwargs": "{}",
+      "queue": null,
+      "exchange": null,
+      "routing_key": null,
+      "headers": "{}",
+      "priority": null,
+      "expires": null,
+      "expire_seconds": null,
+      "one_off": false,
+      "start_time": null,
+      "enabled": true,
+      "last_run_at": "2025-05-21T17:46:00.003Z",
+      "total_run_count": 5,
+      "date_changed": "2025-05-21T17:46:36.079Z",
       "description": ""
     }
   }

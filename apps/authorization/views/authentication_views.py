@@ -5,6 +5,8 @@ import re
 from django.contrib.auth import authenticate
 from django.contrib.auth.models import User
 
+from django.http import HttpRequest
+
 from rest_framework import generics
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
@@ -21,7 +23,7 @@ logger = logging.getLogger('lifie_backend')
 
 class UserLoginView(APIView):
     permission_classes = [AllowAny]
-    def post(self, request):
+    def post(self, request: HttpRequest):
         logger.info(f"User {request.user} accessed {request.path}")
         data = json.loads(request.body.decode('utf-8'))
 
@@ -73,7 +75,7 @@ class UserLoginView(APIView):
 
 class UserRegistrationView(generics.CreateAPIView):
     permission_classes = [AllowAny]
-    def post(self, request):
+    def post(self, request: HttpRequest):
         logger.info(f"User {request.user} accessed {request.path}")
         request_data = json.loads(request.body.decode('utf-8'))
 
@@ -83,6 +85,7 @@ class UserRegistrationView(generics.CreateAPIView):
         password2 = request_data.get('password2')
         lang = request_data.get('lang')
         timezone = request_data.get('timezone')
+        referral_link = request_data.get('referralLink')
 
         if not username:
             return Response({'error': '__RESPONSES__.REQUIRED.USERNAME'}, status=400)
@@ -117,6 +120,7 @@ class UserRegistrationView(generics.CreateAPIView):
         if not username_pattern.match(username):
             return Response({'error': '__RESPONSES__.ERRORS.AUTHORIZATION.USERNAME_DOES_NOT_MEET_REQUIREMENTS'}, status=400)
 
-        UserService.create_user(username, email, password, lang, timezone)
+        
+        UserService.create_user(username, email, password, lang, referral_link, timezone)
 
         return Response({'message'}, status=200)

@@ -1,5 +1,7 @@
 import json
 
+from django.http import HttpRequest
+
 from django.contrib.auth.models import User
 from rest_framework.decorators import api_view, renderer_classes, permission_classes
 from rest_framework.permissions import AllowAny
@@ -18,7 +20,7 @@ class UserViews:
     @staticmethod
     @api_view(['POST'])
     @renderer_classes([JSONRenderer])
-    def delete_user(request):
+    def delete_user(request: HttpRequest):
         logger.info(f"User {request.user} accessed {request.path}")
         data = json.loads(request.body.decode("utf-8"))
 
@@ -33,7 +35,7 @@ class UserViews:
     @api_view(['GET'])
     @renderer_classes([JSONRenderer])
     @permission_classes([AllowAny])
-    def check_username(request):
+    def check_username(request: HttpRequest):
         logger.info(f"User {request.user} accessed {request.path}")
         try:
             user = GetUserService().get_user_by_username(request.GET.get('username'))

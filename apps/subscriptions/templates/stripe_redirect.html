@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Redirecting...</title>
+    <script type="text/javascript">
+      function redirectToApp() {
+        // Fallback if redirect fails after 3 seconds
+        setTimeout(() => {
+          window.location.href = 'https://yourdomain.com/app-not-found'; // Optional fallback
+        }, 3000);
+
+        // Try to open app via deep link
+        window.location.href = '{{ redirect_url }}';
+      }
+    </script>
+  </head>
+  <body onload="redirectToApp()">
+    <h1>Redirecting to url {{ redirect_url }}</h1>
+    <p>If you're not redirected, <a href="{{ redirect_url }}">tap here</a>.</p>
+  </body>
+</html>

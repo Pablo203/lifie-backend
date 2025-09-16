@@ -6,7 +6,8 @@ from rest_framework.decorators import api_view
 from rest_framework.views import APIView
 from rest_framework.response import Response
 
-from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
+from django.http import HttpRequest
+
 from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import csrf_exempt
 
@@ -28,7 +29,7 @@ class FinanceIncomeGet:
 
     @staticmethod
     @api_view(['GET'])
-    def get_total_incomes_from_month(request):
+    def get_total_incomes_from_month(request: HttpRequest):
         logger.info(f"User {request.user} accessed {request.path}")
         user = get_user_by_id(request.user.id)
         
@@ -39,16 +40,22 @@ class FinanceIncomeGet:
 
         incomes = FinanceIncomeService(user).get_incomes_for_user_by_dates_ranges(start_of_month, end_of_month)
 
-        total_incomes = 0
+        total_incomes = {}
 
         for income in incomes:
-            total_incomes += income.amount
+            currency = income.account.currency.name[-4:-1] if income.account.currency is not None else 'empty'
+            if currency in total_incomes:
+                total_incomes[currency] += income.amount
+            else:
+                total_incomes[currency] = income.amount
+
+        total_incomes = dict(sorted(total_incomes.items()))
 
         return ResponseService().get_success_response('__RESPONSES__.FETCHED.INCOMES', total_incomes)
 
     @staticmethod
     @api_view(['GET'])
-    def get_income_from_user_by_id(request, income_id: str) -> Response:
+    def get_income_from_user_by_id(request: HttpRequest, income_id: str) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         try:
             user = get_user_by_id(request.user.id)
@@ -62,7 +69,7 @@ class FinanceIncomeGet:
 
     @staticmethod
     @api_view(['GET'])
-    def get_incomes_by_category(request, category_id: str) -> Response:
+    def get_incomes_by_category(request: HttpRequest, category_id: str) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         data_to_return = []
         user = get_user_by_id(request.user.id)
@@ -82,7 +89,7 @@ class FinanceIncomeGet:
     
     @staticmethod
     @api_view(['GET'])
-    def get_incomes_for_user_from_date_range(request, account_name):
+    def get_incomes_for_user_from_date_range(request: HttpRequest, account_name):
         logger.info(f"User {request.user} accessed {request.path}")
         request_data = request.GET
         date_from = request_data.get('date_from')
@@ -111,6 +118,8 @@ class FinanceIncomeGet:
                 'amount': income.amount,
                 'color': income.category.color,
                 'date': income.date,
+                'account': income.account.name,
+                'accountColor': income.account.color
             } for income in incomes
         ]
 
@@ -118,7 +127,7 @@ class FinanceIncomeGet:
 
     @staticmethod
     @api_view(['GET'])
-    def get_incomes_by_account(request, account_id: str) -> Response:
+    def get_incomes_by_account(request: HttpRequest, account_id: str) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         data_to_return = []
         user = get_user_by_id(request.user.id)
@@ -142,7 +151,7 @@ class FinanceIncomePut:
 
     @staticmethod
     @api_view(['PUT'])
-    def change_incomes_category_on_delete(request) -> Response:
+    def change_incomes_category_on_delete(request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         try:
             data = json.loads(request.body)
@@ -164,7 +173,7 @@ class FinanceIncomePut:
 
     @staticmethod
     @api_view(['PUT'])
-    def change_incomes_category(request) -> Response:
+    def change_incomes_category(request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         try:
             data = json.loads(request.body)
@@ -185,7 +194,7 @@ class FinanceIncomePut:
 
     @staticmethod
     @api_view(['PUT'])
-    def change_incomes_account_on_delete(request) -> Response:
+    def change_incomes_account_on_delete(request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         try:
             data = json.loads(request.body)
@@ -207,7 +216,7 @@ class FinanceIncomePut:
 
     @staticmethod
     @api_view(['PUT'])
-    def change_incomes_account(request) -> Response:
+    def change_incomes_account(request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         try:
             data = json.loads(request.body)
@@ -229,7 +238,7 @@ class FinanceIncomePut:
 
 @method_decorator(csrf_exempt, name='dispatch')
 class FinanceIncomeView(APIView):
-    def get(self, request) -> Response:
+    def get(self, request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         request_data = request.GET
         date_from = request_data.get('date_from')
@@ -261,41 +270,24 @@ class FinanceIncomeView(APIView):
                 'id': income.id,
                 'description': income.description,
                 'category': income.category.name,
-                'amount': income.amount,
+                'categoryColor': income.category.color,
+                'amount': f'{income.amount} {income.account.currency.symbol}' if income.account.currency is not None else f'{income.amount} ',
                 'date': income.date,
             } 
             for income in incomes
         ]
 
-        page = request_data.get('page', 1)
-        per_page = request_data.get('per_page', 10)
+        is_mobile = request.headers.get('X-Client-Type') == 'mobile'
 
-        paginator = Paginator(incomes_list, per_page)
+        return ResponseService().get_pagination_response(
+                                                    is_mobile,
+                                                    '__RESPONSES__.FETCHED.INCOMES',
+                                                    request_data.get('page', 1),
+                                                    request_data.get('per_page', 10),
+                                                    incomes_list
+                                                )
 
-        try:
-            incomes_page = paginator.page(page)
-        except PageNotAnInteger:
-            incomes_page = paginator.page(1)
-        except EmptyPage:
-            incomes_page = paginator.page(paginator.num_pages)
-        
-        return Response({
-                'status': 200,
-                'statusText': 'Success',
-                'message': '__RESPONSES__.FETCHED.INCOMES',
-                'errorMessage': '',
-                'data': incomes_page.object_list,
-                'pagination': {
-                    'current_page': incomes_page.number,
-                    'total_pages': paginator.num_pages,
-                    'total_items': paginator.count,
-                    'items_per_page': paginator.per_page,
-                    'has_next': incomes_page.has_next(),
-                    'has_previous': incomes_page.has_previous()
-                }
-            })
-
-    def post(self, request) -> Response:
+    def post(self, request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         try:
             data = json.loads(request.body.decode("utf-8"))
@@ -328,7 +320,7 @@ class FinanceIncomeView(APIView):
             logger.error(f"Error in FinanceIncomeView post: {str(ex)}")
             return Response({'detail': '__RESPONSES__.ERRORS.INVALID_JSON'}, status=400)
 
-    def put(self, request) -> Response:
+    def put(self, request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         try:
             data = json.loads(request.body)
@@ -369,7 +361,7 @@ class FinanceIncomeView(APIView):
             return Response({'detail': str(ex)}, status=400)
 
 
-    def delete(self, request) -> Response:
+    def delete(self, request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         try:
             income_id = request.GET.get('income_id')

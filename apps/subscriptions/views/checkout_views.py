@@ -6,6 +6,8 @@ import json
 
 from django.views import View
 
+from django.http import HttpRequest
+
 from django.conf import settings
 from ...user_profile.services.notification_services import UserNotificationService
 from ...authorization.services.user_service import GetUserService
@@ -28,14 +30,24 @@ logger = logging.getLogger('lifie_backend')
 
 @method_decorator(csrf_exempt, name='dispatch')
 class CheckoutSessionView(APIView):
-    def post(self, request):
+    def post(self, request: HttpRequest):
         logger.info(f"User {request.user} accessed {request.path}")
         YOUR_DOMAIN = STRIPE_FRONTEND_REDIRECT_URL
 
         data = json.loads(request.body)
         subscription_type_name = data['subscription_type']
+        platform = data.get('platform', 'web')
 
         subscription = SubscriptionService().get_subscription_by_type(subscription_type_name)
+
+        if platform == 'mobile':
+            # success_url = 'Lifie://success'
+            # cancel_url = 'Lifie://cancel'
+            success_url = f'{YOUR_DOMAIN}api/subscriptions/stripe/mobile-success'
+            cancel_url = f'{YOUR_DOMAIN}api/subscriptions/stripe/mobile-cancel'
+        else:
+            success_url = YOUR_DOMAIN + '/subscriptions'
+            cancel_url = YOUR_DOMAIN + '/subscriptions'
 
         checkout_session = stripe.checkout.Session.create(
             payment_method_types=['card'],
@@ -46,15 +58,15 @@ class CheckoutSessionView(APIView):
                     'quantity': 1,
                 },
             ],
-            success_url=YOUR_DOMAIN + '/subscriptions',
-            cancel_url=YOUR_DOMAIN + '/subscriptions',
+            success_url=success_url,
+            cancel_url=cancel_url,
         )
 
-        return Response({'id': checkout_session.id})
+        return Response({'id': checkout_session.id, 'url': checkout_session.url})
     
 @method_decorator(csrf_exempt, name='dispatch')
 class CancelSubscriptionView(APIView):
-    def post(self, request):
+    def post(self, request: HttpRequest):
         logger.info(f"User {request.user} accessed {request.path}")
         try:
             data = json.loads(request.body)
@@ -78,7 +90,7 @@ class CancelSubscriptionView(APIView):
 
 @method_decorator(csrf_exempt, name='dispatch')
 class StripeWebhookView(View):
-    def post(self, request):
+    def post(self, request: HttpRequest):
         logger.info(f"User {request.user} accessed {request.path}")
         payload = request.body
         sig_header = request.META.get('HTTP_STRIPE_SIGNATURE')

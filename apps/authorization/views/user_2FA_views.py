@@ -9,7 +9,9 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from ..models import TwoFactorAuthorizationOption, UserInformation
+from django.http import HttpRequest
+
+from ..models import TwoFactorAuthorizationOption
 from ..services.user_service import GetUserService
 from ..services.user_2FA_service import User2FAService
 import logging
@@ -17,7 +19,7 @@ import logging
 logger = logging.getLogger('lifie_backend')
 
 @api_view(['GET'])
-def get_2FA_methods(request) -> Response:
+def get_2FA_methods(request: HttpRequest) -> Response:
     logger.info(f"User {request.user} accessed {request.path}")
     data_to_return = []
     try:
@@ -41,7 +43,7 @@ def get_2FA_methods(request) -> Response:
             })
 
 class User2FAView(APIView):
-    def get(self, request):
+    def get(self, request: HttpRequest):
         logger.info(f"User {request.user} accessed {request.path}")
         user = GetUserService().get_user_by_id(request.user.id)
 
@@ -64,7 +66,7 @@ class User2FAView(APIView):
                 'data': [data_to_return]
             })
     
-    def put(self, request):
+    def put(self, request: HttpRequest):
         logger.info(f"User {request.user} accessed {request.path}")
         try:
             data = json.loads(request.body)
@@ -88,7 +90,7 @@ class User2FAView(APIView):
             return Response({'detail': str(ex)}, status=400)
 
 class TOPTView(APIView):
-    def get(self, request):
+    def get(self, request: HttpRequest):
         logger.info(f"User {request.user} accessed {request.path}")
         user = GetUserService().get_user_by_id(request.user.id)
         secret = User2FAService(user).generate_topt_secret()
@@ -103,9 +105,9 @@ class TOPTView(APIView):
         
         base64_image = base64.b64encode(buffer.getvalue()).decode('utf-8')
 
-        return Response({'qr_code': base64_image})
+        return Response({'qr_code': base64_image, 'qr_code_data': qr_code_data})
 
-    def post(self, request):
+    def post(self, request: HttpRequest):
         logger.info(f"User {request.user} accessed {request.path}")
         code = request.data.get('code')
         user = GetUserService.get_user_by_id(request.user.id)

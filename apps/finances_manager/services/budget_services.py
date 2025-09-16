@@ -85,7 +85,7 @@ class FinanceBudgetHistoryService:
         now = timezone.now()
         first_day_of_current_month = now.replace(day=1)
         previous_month = first_day_of_current_month - timedelta(days=1)
-        previous_month.month
+
         return FinanceBudgetHistory.objects.create(
             user=self.user,
             amount=amount,
@@ -94,3 +94,21 @@ class FinanceBudgetHistoryService:
             month=previous_month.month,
             year=previous_month.year
         )
+
+    def check_if_budget_history_is_created(self, category: FinanceCategory, budget: FinanceBudget) -> bool:
+        now = timezone.now()
+        first_day_of_current_month = now.replace(day=1)
+        previous_month = first_day_of_current_month - timedelta(days=1)
+
+        try:
+            FinanceBudgetHistory.objects.filter(
+                user=self.user,
+                budget=budget,
+                category=category,
+                month=previous_month.month, 
+                year=previous_month.year
+            )
+            return True
+
+        except FinanceBudgetHistory.DoesNotExist:
+            return False

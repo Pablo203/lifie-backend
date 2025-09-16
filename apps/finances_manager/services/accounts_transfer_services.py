@@ -34,7 +34,8 @@ class FinanceAccountsTransferService:
     def create_account_transfer_for_user(
         self,
         date_of_transfer: datetime,
-        amount: float,
+        amount_from: float,
+        amount_to: float,
         from_account: FinanceAccount,
         to_account: FinanceAccount,
     ) -> FinanceAccountsTransfer:
@@ -42,7 +43,8 @@ class FinanceAccountsTransferService:
         return FinanceAccountsTransfer.objects.create(
             user=self.user,
             date_of_transfer=date_of_transfer,
-            amount=amount,
+            amount_from=amount_from,
+            amount_to=amount_to,
             from_account=from_account,
             to_account=to_account
         )
@@ -51,13 +53,15 @@ class FinanceAccountsTransferService:
     def update_account_transfer_for_user(
         account_transfer: FinanceAccountsTransfer,
         date_of_transfer: datetime,
-        amount: float,
+        amount_from: float,
+        amount_to: float,
         from_account: FinanceAccount,
         to_account: FinanceAccount,
     ) -> FinanceAccountsTransfer:
         logger.info(f'Update account transfer for user {account_transfer.user.username}')
         account_transfer.date_of_transfer = date_of_transfer
-        account_transfer.amount = amount
+        account_transfer.amount_from = amount_from
+        account_transfer.amount_to = amount_to
         account_transfer.from_account = from_account
         account_transfer.to_account = to_account
         account_transfer.save()

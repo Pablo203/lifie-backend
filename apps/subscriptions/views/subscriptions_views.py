@@ -6,23 +6,56 @@ from rest_framework.decorators import api_view
 from rest_framework.views import APIView
 from rest_framework.response import Response
 
+from django.http import HttpRequest
+
 from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import csrf_exempt
 
 from ..models import UserSubscriptions
 
 from ...utils.services import get_user_by_id, ResponseService
-from ..services.subscriptions_services import UserSubscriptionsService, SubscriptionService
+from ..services.subscriptions_services import UserSubscriptionsService, SubscriptionService, \
+    SubscriptionDurationService
 from ...user_profile.services.notification_services import UserNotificationService
 
 from ..serializers.user_subscription_serializers import UserSubscriptionSerializer
+from ..serializers.subscriptions_serializers import SubscriptionTypeSerializer, SubscriptionDurationSerializer
 import logging
 
 logger = logging.getLogger('lifie_backend')
 
+class SubscriptionsGet:
+    def __init__(self) -> None:
+        pass
+
+    @staticmethod
+    @api_view(['GET'])
+    def get_subscriptions_types(request: HttpRequest) -> Response:
+        logger.info(f"User {request.user} accessed {request.path}")
+        subscriptions_types = SubscriptionService().get_subscriptions_types()
+        serializer_data = SubscriptionTypeSerializer(subscriptions_types, many=True).data
+
+        return ResponseService().get_success_response('__RESPONSES__.FETCHED.SUBSCRIPTIONS_TYPES', serializer_data)
+    
+class SubscriptionDurationsGet:
+    def __init__(self) -> None:
+        pass
+
+    @staticmethod
+    @api_view(['GET'])
+    def get_subscription_durations(request: HttpRequest) -> Response:
+        logger.info(f"User {request.user} accessed {request.path}")
+        subscription_durations = SubscriptionDurationService().get_subscription_durations()
+        serializer_data = SubscriptionDurationSerializer(subscription_durations, many=True).data
+
+        for data in serializer_data:
+            data['name'] = data['duration']
+
+        return ResponseService().get_success_response('__RESPONSES__.FETCHED.SUBSCRIPTION_DURATIONS', serializer_data)
+
 @method_decorator(csrf_exempt, name='dispatch')
 class UserSubscriptionsView(APIView):
-    def get(self, request) -> Response:
+    def get(self, request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         try:
             user = get_user_by_id(request.user.id)
@@ -35,7 +68,7 @@ class UserSubscriptionsView(APIView):
         return ResponseService().get_success_response('__RESPONSES__.FETCHED.USER_PREFERENCES', user_subscriptions)
 
     
-    def post(self, request) -> Response:
+    def post(self, request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         try:
             data = json.loads(request.body.decode('utf-8'))
@@ -56,7 +89,7 @@ class UserSubscriptionsView(APIView):
 
 
             subscription = SubscriptionService().get_subscription_by_type(subscription_type_name)
-            subscription_status = SubscriptionService().get_subscription_status_by_name('cancelled')
+            subscription_status = SubscriptionService().get_subscription_status_by_name('trial')
 
             UserSubscriptionsService(user).create_trial_user_subscription(
                 subscription,
@@ -94,7 +127,7 @@ def get_trial_user_subscription_by_type(request, subscription_type: str) -> Resp
     return ResponseService().get_success_response('__RESPONSES__.FETCHED.USER_TRIAL_SUBSCRIPTION', serializer_data)
 
 @api_view(['GET'])
-def get_user_subscriptions(request) -> Response:
+def get_user_subscriptions(request: HttpRequest) -> Response:
     logger.info(f"User {request.user} accessed {request.path}")
     try:
         user = get_user_by_id(request.user.id)
@@ -106,7 +139,7 @@ def get_user_subscriptions(request) -> Response:
     return ResponseService().get_success_response('__RESPONSES__.FETCHED.USER_PREFERENCES', user_subscriptions)
 
 @api_view(['POST'])
-def cancel_all_user_subscriptions(request) -> Response:
+def cancel_all_user_subscriptions(request: HttpRequest) -> Response:
     logger.info(f"User {request.user} accessed {request.path}")
     try:
         user = get_user_by_id(request.user.id)

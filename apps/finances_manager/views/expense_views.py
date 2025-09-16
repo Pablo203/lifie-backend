@@ -6,7 +6,8 @@ from rest_framework.decorators import api_view
 from rest_framework.views import APIView
 from rest_framework.response import Response
 
-from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
+from django.http import HttpRequest
+
 from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import csrf_exempt
 
@@ -31,7 +32,7 @@ class FinanceExpenseGet:
 
     @staticmethod
     @api_view(['GET'])
-    def get_expense_from_user_by_id(request, expense_id: str) -> Response:
+    def get_expense_from_user_by_id(request: HttpRequest, expense_id: str) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         try:
             user = get_user_by_id(request.user.id)
@@ -45,7 +46,7 @@ class FinanceExpenseGet:
 
     @staticmethod
     @api_view(['GET'])
-    def get_expenses_by_category(request, category_id: str) -> Response:
+    def get_expenses_by_category(request: HttpRequest, category_id: str) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         data_to_return = []
         try:
@@ -62,7 +63,7 @@ class FinanceExpenseGet:
     
     @staticmethod
     @api_view(['GET'])
-    def get_expenses_by_account(request, account_id: str) -> Response:
+    def get_expenses_by_account(request: HttpRequest, account_id: str) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         data_to_return = []
         try:
@@ -79,7 +80,7 @@ class FinanceExpenseGet:
 
     @staticmethod
     @api_view(['GET'])
-    def get_expenses_for_user_from_date_range(request, account_name):
+    def get_expenses_for_user_from_date_range(request: HttpRequest, account_name):
         logger.info(f"User {request.user} accessed {request.path}")
         request_data = request.GET
         date_from = request_data.get('date_from')
@@ -101,6 +102,8 @@ class FinanceExpenseGet:
                 'amount': expense.amount,
                 'color': expense.category.color,
                 'date': expense.date,
+                'account': expense.account.name,
+                'accountColor': expense.account.color
             } for expense in expenses
         ]
 
@@ -108,7 +111,7 @@ class FinanceExpenseGet:
 
     @staticmethod
     @api_view(['GET'])
-    def get_total_expenses_from_month(request):
+    def get_total_expenses_from_month(request: HttpRequest):
         logger.info(f"User {request.user} accessed {request.path}")
         user = get_user_by_id(request.user.id)
         
@@ -119,15 +122,21 @@ class FinanceExpenseGet:
 
         expenses = FinanceExpenseService(user).get_expenses_for_user_by_dates_ranges(start_of_month, end_of_month)
 
-        total_expenses = 0
+        total_expenses = {}
 
         for expense in expenses:
-            total_expenses += expense.amount
+            currency = expense.account.currency.name[-4:-1] if expense.account.currency is not None else 'empty'
+            if currency in total_expenses:
+                total_expenses[currency] += expense.amount
+            else:
+                total_expenses[currency] = expense.amount
+        
+        total_expenses = dict(sorted(total_expenses.items()))
         return ResponseService().get_success_response('__RESPONSES__.FETCHED.EXPENSES', total_expenses)
 
     @staticmethod
     @api_view(['GET'])
-    def get_total_expenses_from_month_by_category(request, category_id: str):
+    def get_total_expenses_from_month_by_category(request: HttpRequest, category_id: str):
         logger.info(f"User {request.user} accessed {request.path}")
         try:
             user = get_user_by_id(request.user.id)
@@ -158,7 +167,7 @@ class FinanceExpensePut:
 
     @staticmethod
     @api_view(['PUT'])
-    def change_expenses_category_on_delete(request) -> Response:
+    def change_expenses_category_on_delete(request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         try:
             data = json.loads(request.body)
@@ -181,7 +190,7 @@ class FinanceExpensePut:
 
     @staticmethod
     @api_view(['PUT'])
-    def change_expenses_category(request) -> Response:
+    def change_expenses_category(request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         try:
             data = json.loads(request.body)
@@ -202,7 +211,7 @@ class FinanceExpensePut:
 
     @staticmethod
     @api_view(['PUT'])
-    def change_expenses_account_on_delete(request) -> Response:
+    def change_expenses_account_on_delete(request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         try:
             data = json.loads(request.body)
@@ -224,7 +233,7 @@ class FinanceExpensePut:
 
     @staticmethod
     @api_view(['PUT'])
-    def change_expenses_account(request) -> Response:
+    def change_expenses_account(request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         try:
             data = json.loads(request.body)
@@ -246,7 +255,7 @@ class FinanceExpensePut:
 
 @method_decorator(csrf_exempt, name='dispatch')
 class FinanceExpenseView(APIView):
-    def get(self, request) -> Response:
+    def get(self, request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         request_data = request.GET
         date_from = request_data.get('date_from')
@@ -278,41 +287,24 @@ class FinanceExpenseView(APIView):
                 'id': expense.id,
                 'description': expense.description,
                 'category': expense.category.name,
-                'amount': expense.amount,
+                'categoryColor': expense.category.color,
+                'amount': f'{expense.amount} {expense.account.currency.symbol}' if expense.account.currency is not None else f'{expense.amount} ',
                 'date': expense.date,
             }
             for expense in expenses
         ]
 
-        page = request_data.get('page', 1)
-        per_page = request_data.get('per_page', 10)
+        is_mobile = request.headers.get('X-Client-Type') == 'mobile'
 
-        paginator = Paginator(expenses_list, per_page)
+        return ResponseService().get_pagination_response(
+                                                    is_mobile,
+                                                    '__RESPONSES__.FETCHED.EXPENSES',
+                                                    request_data.get('page', 1),
+                                                    request_data.get('per_page', 10),
+                                                    expenses_list
+                                                )
 
-        try:
-            expenses_page = paginator.page(page)
-        except PageNotAnInteger:
-            expenses_page = paginator.page(1)
-        except EmptyPage:
-            expenses_page = paginator.page(paginator.num_pages)
-
-        return Response({
-                'status': 200,
-                'statusText': 'Success',
-                'message': '__RESPONSES__.FETCHED.EXPENSES',
-                'errorMessage': '',
-                'data': expenses_page.object_list,
-                'pagination': {
-                    'current_page': expenses_page.number,
-                    'total_pages': paginator.num_pages,
-                    'total_items': paginator.count,
-                    'items_per_page': paginator.per_page,
-                    'has_next': expenses_page.has_next(),
-                    'has_previous': expenses_page.has_previous()
-                }
-            })
-    
-    def post(self, request) -> Response:
+    def post(self, request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         try:
             data = json.loads(request.body.decode("utf-8"))
@@ -363,7 +355,7 @@ class FinanceExpenseView(APIView):
             logger.error(f"Error in FinanceExpenseView post: {str(ex)}")
             return Response({'detail': '__RESPONSES__.ERRORS.INVALID_JSON'}, status=400)
         
-    def put(self, request) -> Response:
+    def put(self, request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         try:
             data = json.loads(request.body)
@@ -399,7 +391,7 @@ class FinanceExpenseView(APIView):
             logger.error(f"Error in FinanceExpenseView put: {str(ex)}")
             return Response({'detail': str(ex)}, status=400)
         
-    def delete(self, request) -> Response:
+    def delete(self, request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         try:
             expense_id = request.GET.get('expense_id')

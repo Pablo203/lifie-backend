@@ -1,7 +1,7 @@
 from rest_framework import serializers
 from ..models import FinanceCategory, FinanceIncome, \
     FinanceAccount, FinanceExpense, FinanceBudget, FinanceCredit, \
-    FinanceReccuringExpense, FinanceAccountsTransfer
+    FinanceReccuringExpense, FinanceAccountsTransfer, FinanceReccuringIncome
 
 class FinanceCategorySerializer(serializers.ModelSerializer):
     class Meta:
@@ -21,7 +21,7 @@ class FinanceExpenseSerializer(serializers.ModelSerializer):
 class FinanceAccountSerializer(serializers.ModelSerializer):
     class Meta:
         model = FinanceAccount
-        fields = ['name', 'exclude_from_total_balance', 'color']
+        fields = ['name', 'exclude_from_total_balance', 'color', 'currency']
 
 class FinanceBudgetSerializer(serializers.ModelSerializer):
     class Meta:
@@ -41,4 +41,9 @@ class FinanceReccuringExpenseSerializer(serializers.ModelSerializer):
 class FinanceAccountsTransferSerializer(serializers.ModelSerializer):
     class Meta:
         model = FinanceAccountsTransfer
-        fields = ['from_account', 'to_account', 'date_of_transfer', 'amount']
+        fields = ['from_account', 'to_account', 'date_of_transfer', 'amount_from', 'amount_to']
+
+class FinanceReccuringIncomeSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = FinanceReccuringIncome
+        fields = ['amount', 'name', 'account', 'category', 'day_of_month_to_charge', 'is_active', 'add_everyday']

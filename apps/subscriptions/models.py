@@ -38,3 +38,42 @@ class UserSubscriptions(models.Model):
 
     def __str__(self):
         return f'{self.user.username} {self.subscription_id.subscription_type_id.name} {self.subscription_status.name}'
+
+class SubscriptionDuration(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False, unique=True)
+    duration = models.CharField(max_length=50)
+
+    def __str__(self):
+        return self.duration
+
+class ReferralLink(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False, unique=True)
+    name = models.CharField(max_length=50)
+    registered_users = models.IntegerField(default=0)
+    enabled = models.BooleanField(default=True)
+    expiry_date = models.DateField()
+    subscription_type = models.ForeignKey(SubscriptionType, on_delete=models.CASCADE, null=True, default=None)
+    duration = models.ForeignKey(SubscriptionDuration, on_delete=models.CASCADE, null=True, default=None)
+
+    def __str__(self):
+        return f'{self.name} - Registered: {self.registered_users} - Expires at: {self.expiry_date}'
+
+class PremiumCode(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False, unique=True)
+    code = models.CharField(max_length=15)
+    registered_users = models.IntegerField(default=0)
+    enabled = models.BooleanField(default=True)
+    expiry_date = models.DateField()
+    subscription_type = models.ForeignKey(SubscriptionType, on_delete=models.CASCADE, null=True, default=None)
+    duration = models.ForeignKey(SubscriptionDuration, on_delete=models.CASCADE, null=True, default=None)
+
+    def __str__(self):
+        return f'{self.code} - Enabled: {self.enabled} - Expires: {self.expiry_date} - Subscription: {self.subscription_type}'
+
+class UsedPremiumCode(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False, unique=True)
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    premium_code = models.ForeignKey(PremiumCode, on_delete=models.CASCADE)
+
+    def __str__(self):
+        return f'{self.user} - {self.premium_code}'

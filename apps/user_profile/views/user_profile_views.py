@@ -4,6 +4,8 @@ from rest_framework.decorators import api_view
 from rest_framework.views import APIView
 from rest_framework.response import Response
 
+from django.http import HttpRequest
+
 from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import csrf_exempt
 
@@ -19,7 +21,7 @@ class UserPreferencesPut:
 
     @staticmethod
     @api_view(['PUT'])
-    def update_user_profile_picture(request) -> Response:
+    def update_user_profile_picture(request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         try:
             user = get_user_by_id(request.user.id)
@@ -39,7 +41,7 @@ class UserPreferencesPut:
 
 @method_decorator(csrf_exempt, name='dispatch')
 class UserPreferencesView(APIView):
-    def get(self, request) -> Response:
+    def get(self, request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         user = get_user_by_id(request.user.id)
         user_preferences = UserPreferencesService(user).get_user_preferences()
@@ -50,7 +52,7 @@ class UserPreferencesView(APIView):
 
         return ResponseService().get_success_response('__RESPONSES__.FETCHED.USER_PREFERENCES', [response_user_prefrences])
 
-    def put(self, request):
+    def put(self, request: HttpRequest):
         logger.info(f"User {request.user} accessed {request.path}")
         try:
             ALLOWED_LANGUAGES = ['pl', 'en']

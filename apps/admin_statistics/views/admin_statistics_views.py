@@ -1,6 +1,8 @@
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
+from django.http import HttpRequest
+
 from ..services.admin_statistics_services import AdminStatisticService
 
 from ...utils.services import get_user_by_id, ResponseService
@@ -16,7 +18,7 @@ class AdminStatisticGet:
 
     @staticmethod
     @api_view(['GET'])
-    def check_if_user_is_admin(request) -> Response:
+    def check_if_user_is_admin(request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         user = get_user_by_id(request.user.id)
 
@@ -24,7 +26,7 @@ class AdminStatisticGet:
     
     @staticmethod
     @api_view(['GET'])
-    def get_admin_dashboard_data(request) -> Response:
+    def get_admin_dashboard_data(request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         user = get_user_by_id(request.user.id)
 

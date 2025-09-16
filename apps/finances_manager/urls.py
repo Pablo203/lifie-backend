@@ -8,10 +8,12 @@ from .views.summaries_views import FinanceSummariesGet
 from .views.credit_views import FinanceCreditView, FinanceCreditGet, FinanceCreditPut, \
     FinanceCreditPaymentView
 from .views.accounts_transfer_views import FinanceAccountsTransferView, FinanceAccountsTransferGet
+from .views.currency_views import FinanceCurrencyGet
     
 from .views.budget_views import FinanceBudgetView, FinanceBudgetGet, FinanceBudgetHistoryGet
 
 from .views.reccuring_expense_views import FinanceReccuringExpenseView, FinanceReccuringExpenseGet
+from .views.reccuring_incomes_views import FinanceReccuringIncomeView, FinanceReccuringIncomeGet
 
 from .views.user_preferences_views import FinanceUserPreferencesView
 
@@ -82,12 +84,16 @@ urlpatterns = [
     path('reccuring-expenses/<str:reccuring_expense_id>/', FinanceReccuringExpenseGet.get_reccuring_expense_from_user_by_id, name='get_reccuring_expense'),
     path('reccuring-expenses/', FinanceReccuringExpenseView.as_view(), name='reccuring_expenses_view'),
 
+    path('reccuring-incomes/<str:reccuring_income_id>/', FinanceReccuringIncomeGet.get_reccuring_income_from_user_by_id, name='get_reccuring_income'),
+    path('reccuring-incomes/', FinanceReccuringIncomeView.as_view(), name='reccuring_incomes_view'),
+
     path('accounts-transfers/<str:account_transfer_id>/', FinanceAccountsTransferGet.get_user_account_transfer_by_id, name='get_account_transfer'),
     path('accounts-transfers/', FinanceAccountsTransferView.as_view(), name='accounts_transfers_view'),
 
     path('dropdowns/categories/', FinanceCategoryGet.get_user_categories, name='get_user_categories'),
     path('dropdowns/accounts/', FinanceAccountGet.get_user_accounts, name='get_user_accounts'),
     path('dropdowns/days-of-month/', FinanceCreditGet.get_days_of_month, name='get_days_of_month'),
+    path('dropdowns/currencies/', FinanceCurrencyGet.get_currencies, name='get_currencies'),
 
     path('details/account/<str:account_id>/', FinanceAccountGet.get_user_account_details, name='get_user_account_details'),
     path('details/budget/', FinanceBudgetHistoryGet.as_view(), name='get_user_budget_history'),

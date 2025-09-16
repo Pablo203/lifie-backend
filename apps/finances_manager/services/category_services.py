@@ -23,7 +23,7 @@ class FinanceCategoryService:
             FinanceCategory(user=self.user, name=categories_names['communications'], color='rgb(192, 192, 192)'),
             FinanceCategory(user=self.user, name=categories_names['eating_out'], color='rgb(0, 255, 255)'),
             FinanceCategory(user=self.user, name=categories_names['entertainment'], color='rgb(255, 165, 0)'),
-            FinanceCategory(user=self.user, name=categories_names['food'], color='rgb(255,105,180)'),
+            FinanceCategory(user=self.user, name=categories_names['food'], color='rgb(255, 105, 180)'),
             FinanceCategory(user=self.user, name=categories_names['gifts'], color='rgb(0, 255, 255)'),
             FinanceCategory(user=self.user, name=categories_names['health'], color='rgb(255, 0, 0)'),
             FinanceCategory(user=self.user, name=categories_names['house'], color='rgb(198, 226, 255)'),

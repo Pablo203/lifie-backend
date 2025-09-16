@@ -3,6 +3,8 @@ import json
 from rest_framework.views import APIView
 from rest_framework.response import Response
 
+from django.http import HttpRequest
+
 from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import csrf_exempt
 from ..services.notification_services import UserNotificationService
@@ -13,7 +15,7 @@ logger = logging.getLogger('lifie_backend')
 
 @method_decorator(csrf_exempt, name='dispatch')
 class NotificationView(APIView):
-    def get(self, request) -> Response:
+    def get(self, request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         request_data = request.GET
 
@@ -41,7 +43,7 @@ class NotificationView(APIView):
 
         return ResponseService().get_success_response('__RESPONSES__.FETCHED.NOTIFICATIONS', notifications_list)
     
-    def post(self, request) -> Response:
+    def post(self, request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         try:
             data = json.loads(request.body.decode("utf-8"))
@@ -62,7 +64,7 @@ class NotificationView(APIView):
             logger.error(f"Error in NotificationView post: {str(ex)}")
             return Response({'detail': '__RESPONSES__.ERRORS.INVALID_JSON'}, status=400)
     
-    def put(self, request) -> Response:
+    def put(self, request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         try:
             user_id = request.user.id

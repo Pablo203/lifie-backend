@@ -4,6 +4,8 @@ from rest_framework.decorators import api_view
 from rest_framework.views import APIView
 from rest_framework.response import Response
 
+from django.http import HttpRequest
+
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import csrf_exempt
@@ -27,7 +29,7 @@ class FinanceCreditGet:
 
     @staticmethod
     @api_view(['GET'])
-    def get_credit_from_user_by_id(request, credit_id: str) -> Response:
+    def get_credit_from_user_by_id(request: HttpRequest, credit_id: str) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         try:
             user = get_user_by_id(request.user.id)
@@ -42,17 +44,17 @@ class FinanceCreditGet:
     
     @staticmethod
     @api_view(['GET'])
-    def get_days_of_month(request) -> Response:
+    def get_days_of_month(request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         days_of_month = [
-            {'id': i, 'name': str(i)}
+            {'id': str(i), 'name': str(i)}
             for i in range(1, 32)
         ]
         return ResponseService().get_success_response('__RESPONSES__.FETCHED.DAYS_OF_MONTH', days_of_month)
     
     @staticmethod
     @api_view(['GET'])
-    def get_user_credit_details(request, credit_id: str) -> Response:
+    def get_user_credit_details(request: HttpRequest, credit_id: str) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         try:
             user_id = request.user.id
@@ -74,7 +76,7 @@ class FinanceCreditGet:
     
     @staticmethod
     @api_view(['GET'])
-    def get_credits_data(request) -> Response:
+    def get_credits_data(request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         request_data = request.GET
 
@@ -100,7 +102,7 @@ class FinanceCreditPut:
 
     @staticmethod
     @api_view(['PUT'])
-    def mark_credits_as_paid_for_month(request) -> Response:
+    def mark_credits_as_paid_for_month(request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         try:
             data = json.loads(request.body)
@@ -122,7 +124,7 @@ class FinanceCreditPut:
 
 @method_decorator(csrf_exempt, name='dispatch')
 class FinanceCreditView(APIView):
-    def get(self, request) -> Response:
+    def get(self, request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         request_data = request.GET
         user = get_user_by_id(request.user.id)
@@ -147,36 +149,18 @@ class FinanceCreditView(APIView):
             }
             for credit in credits
         ]
+        
+        is_mobile = request.headers.get('X-Client-Type') == 'mobile'
 
-        page = request_data.get('page', 1)
-        per_page = request_data.get('per_page', 10)
+        return ResponseService().get_pagination_response(
+                                                    is_mobile,
+                                                    '__RESPONSES__.FETCHED.CREDITS',
+                                                    request_data.get('page', 1),
+                                                    request_data.get('per_page', 10),
+                                                    credits_list
+                                                )
 
-        paginator = Paginator(credits_list, per_page)
-
-        try:
-            credits_page = paginator.page(page)
-        except PageNotAnInteger:
-            credits_page = paginator.page(1)
-        except EmptyPage:
-            credits_page = paginator.page(paginator.num_pages)
-
-        return Response({
-                'status': 200,
-                'statusText': 'Success',
-                'message': '__RESPONSES__.FETCHED.CREDITS',
-                'errorMessage': '',
-                'data': credits_page.object_list,
-                'pagination': {
-                    'current_page': credits_page.number,
-                    'total_pages': paginator.num_pages,
-                    'total_items': paginator.count,
-                    'items_per_page': paginator.per_page,
-                    'has_next': credits_page.has_next(),
-                    'has_previous': credits_page.has_previous()
-                }
-            })
-
-    def post(self, request) -> Response:
+    def post(self, request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         try:
             data = json.loads(request.body.decode('utf-8'))
@@ -211,7 +195,7 @@ class FinanceCreditView(APIView):
             return Response({'detail': '__RESPONSES__.ERRORS.INVALID_JSON'}, status=400)
 
 
-    def put(self, request) -> Response:
+    def put(self, request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         try:
             data = json.loads(request.body.decode('utf-8'))
@@ -247,7 +231,7 @@ class FinanceCreditView(APIView):
             logger.error(f"Error in FinanceCreditView put: {str(ex)}")
             return Response({'detail': '__RESPONSES__.ERRORS.INVALID_JSON'}, status=400)
 
-    def delete(self, request) -> Response:
+    def delete(self, request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         try:
             credit_id = request.GET.get('credit_id')
@@ -266,7 +250,7 @@ class FinanceCreditView(APIView):
         
 @method_decorator(csrf_exempt, name='dispatch')
 class FinanceCreditPaymentView(APIView):
-    def get(self, request) -> Response:
+    def get(self, request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         request_data = request.GET
         credit_id = request_data.get('credit_id')
@@ -293,6 +277,25 @@ class FinanceCreditPaymentView(APIView):
             }
             for payment in credit_payments
         ]
+
+        is_mobile = request.headers.get('X-Client-Type') == 'mobile'
+
+        if is_mobile:
+            return Response({
+                'status': 200,
+                'statusText': 'Success',
+                'message': '__RESPONSES__.FETCHED.CREDIT_PAYMENTS',
+                'errorMessage': '',
+                'data': credit_payments_list,
+                'pagination': {
+                    'current_page': 1,
+                    'total_pages': 1,
+                    'total_items': len(credit_payments_list),
+                    'items_per_page': len(credit_payments_list),
+                    'has_next': False,
+                    'has_previous': False
+                }
+            })
 
         page = request_data.get('page', 1)
         per_page = request_data.get('per_page', 10)

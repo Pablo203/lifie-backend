@@ -4,7 +4,8 @@ from rest_framework.decorators import api_view
 from rest_framework.views import APIView
 from rest_framework.response import Response
 
-from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
+from django.http import HttpRequest
+
 from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import csrf_exempt
 
@@ -26,7 +27,7 @@ class FinanceReccuringExpenseGet:
 
     @staticmethod
     @api_view(['GET'])
-    def get_reccuring_expense_from_user_by_id(request, reccuring_expense_id: str) -> Response:
+    def get_reccuring_expense_from_user_by_id(request: HttpRequest, reccuring_expense_id: str) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         try:
             user = get_user_by_id(request.user.id)
@@ -37,11 +38,13 @@ class FinanceReccuringExpenseGet:
         
         serializer_data = FinanceReccuringExpenseSerializer(reccuring_expense, many=True).data
 
+        serializer_data[0]['day_of_month_to_charge'] = str(serializer_data[0]['day_of_month_to_charge'])
+
         return ResponseService().get_success_response('__RESPONSES__.FETCHED.RECCURING_EXPENSE', serializer_data)
 
 @method_decorator(csrf_exempt, name='dispatch')
 class FinanceReccuringExpenseView(APIView):
-    def get(self, request) -> Response:
+    def get(self, request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         request_data = request.GET
         user = get_user_by_id(request.user.id)
@@ -66,35 +69,17 @@ class FinanceReccuringExpenseView(APIView):
             for reccuring_expense in reccuring_expenses
         ]
 
-        page = request_data.get('page', 1)
-        per_page = request_data.get('per_page', 10)
+        is_mobile = request.headers.get('X-Client-Type') == 'mobile'
 
-        paginator = Paginator(reccuring_expenses_list, per_page)
+        return ResponseService().get_pagination_response(
+                                                    is_mobile,
+                                                    '__RESPONSES__.FETCHED.RECCURING_EXPENSE',
+                                                    request_data.get('page', 1),
+                                                    request_data.get('per_page', 10),
+                                                    reccuring_expenses_list
+                                                )
 
-        try:
-            reccuring_expenses_page = paginator.page(page)
-        except PageNotAnInteger:
-            reccuring_expenses_page = paginator.page(1)
-        except EmptyPage:
-            reccuring_expenses_page = paginator.page(paginator.num_pages)
-
-        return Response({
-            'status': 200,
-                'statusText': 'Success',
-                'message': '__RESPONSES__.FETCHED.RECCURING_EXPENSE',
-                'errorMessage': '',
-                'data': reccuring_expenses_page.object_list,
-                'pagination': {
-                    'current_page': reccuring_expenses_page.number,
-                    'total_pages': paginator.num_pages,
-                    'total_items': paginator.count,
-                    'items_per_page': paginator.per_page,
-                    'has_next': reccuring_expenses_page.has_next(),
-                    'has_previous': reccuring_expenses_page.has_previous()
-                }
-        })
-
-    def post(self, request) -> Response:
+    def post(self, request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         try:
             data = json.loads(request.body.decode("utf-8"))
@@ -128,7 +113,7 @@ class FinanceReccuringExpenseView(APIView):
             logger.error(f"Error in FinanceReccuringExpenseView post: {str(ex)}")
             return Response({'detial': '__RESPONSES__.ERRORS.INVALID_JSON'}, status=400)
         
-    def put(self, request) -> Response:
+    def put(self, request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         try:
             data = json.loads(request.body)
@@ -164,7 +149,7 @@ class FinanceReccuringExpenseView(APIView):
             logger.error(f"Error in FinanceReccuringExpenseView put: {str(ex)}")
             return Response({'detial': '__RESPONSES__.ERRORS.INVALID_JSON'}, status=400)
         
-    def delete(self, request) -> Response:
+    def delete(self, request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         try:
             reccuring_expense_id = request.GET.get('reccuring_expense_id')

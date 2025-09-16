@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" style="margin: 0; padding: 0">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Zresetuj swoje hasło</title>
+    <style type="text/css">
+      @media only screen and (min-device-width: 481px) {
+        div[id='main'] {
+          width: 480px !important;
+        }
+      }
+    </style>
+    <style>
+      * {
+        border: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      table {
+        border-collapse: collapse;
+      }
+    </style>
+  </head>
+  <body
+    topmargin="0"
+    leftmargin="0"
+    rightmargin="0"
+    bottommargin="0"
+    marginheight="0"
+    marginwidth="0"
+    style="
+      -webkit-font-smoothing: antialiased;
+      width: 100% !important;
+      -webkit-text-size-adjust: none;
+      margin: 0;
+      padding: 0;
+      font-family: SpotifyMixUI, Helvetica, Arial, sans-serif;
+    "
+  >
+    <table
+      style="
+        max-width: 480px;
+        width: 100%;
+        border: 0;
+        background-color: #ffffff;
+        margin: 0 auto;
+        word-break: break-word;
+      "
+      cellpadding="0"
+      cellspacing="0"
+      dir="auto"
+    >
+      <tbody>
+        <tr>
+          <td>
+            <div id="main">
+              <table style="width: 100%; background-color: #ffffff">
+                <tbody>
+                  <tr>
+                    <td style="padding: 24px 24px 24px 24px">
+                      <p
+                        style="
+                          background-color: #ffffff;
+                          color: #000000;
+                          font-family: spotifymixuititle, helvetica, arial, sans-serif;
+                          font-size: 28px;
+                          margin: 0;
+                          text-align: left;
+                        "
+                      >
+                        <b
+                          >Hi {{ user }},
+                          <b></b>
+                        </b>
+                      </p>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <table style="width: 100%; background-color: #ffffff">
+                <tbody>
+                  <tr>
+                    <td style="padding: 8px 24px 24px 24px">
+                      <p
+                        style="background-color: #ffffff; color: #000000; font-size: 16px; margin: 0; text-align: left"
+                      >
+                        We’d like to let you know that Lifie will be temporarily unavailable on <b>{{ date }}</b>,
+                        between <b>{{ hour_start }}</b> – <b>{{ hour_end }}</b> due to scheduled maintenance.<br /><br />
+
+                        We're taking this time to make some technical improvements and ensure the app runs even more
+                        smoothly going forward. We understand that downtime isn’t ideal, and we’ll do our best to keep
+                        it short.<br /><br />
+
+                        If you have any questions, feel free to reach out at kontakt@lifie.pl<br />
+                        Thanks for your patience and for being with us.<br /><br />
+
+                        All the best,<br />
+                        The Lifie Team
+                      </p>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </body>
+</html>

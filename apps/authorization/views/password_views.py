@@ -3,6 +3,8 @@ import re
 
 from django.contrib.auth.models import User
 
+from django.http import HttpRequest
+
 from rest_framework import status
 from rest_framework.decorators import api_view
 from rest_framework.permissions import AllowAny
@@ -24,7 +26,7 @@ class PasswordViews:
     
     @staticmethod
     @api_view(['POST'])
-    def change_password(request):
+    def change_password(request: HttpRequest):
         logger.info(f"User {request.user} accessed {request.path}")
         data = json.loads(request.body.decode("utf-8"))
 
@@ -41,7 +43,7 @@ class PasswordViews:
         
 class PasswordResetRequestView(APIView):
     permission_classes = [AllowAny]
-    def post(self, request):
+    def post(self, request: HttpRequest):
         logger.info(f"User {request.user} accessed {request.path}")
         request_data = request.data
         email = request_data.get('email')

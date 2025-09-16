@@ -1,4 +1,5 @@
-from ..models import FinanceAccount, FinanceExpense, FinanceIncome, FinanceAccountsTransfer
+from ..models import FinanceAccount, FinanceExpense, FinanceIncome, FinanceAccountsTransfer, \
+    FinanceCurrency
 from django.contrib.auth.models import User
 import logging
 
@@ -23,20 +24,18 @@ class FinanceAccountService:
     def get_accounts_state(self) -> float:
         user_accounts = FinanceAccount.objects.filter(user=self.user, exclude_from_total_balance=False)
 
-        total_expenses = 0
-        total_incomes = 0
+        states = {}
 
         for account in user_accounts:
-            expenses = FinanceExpense.objects.filter(user=self.user, account=account)
-            incomes = FinanceIncome.objects.filter(user=self.user, account=account)
+            currency = account.currency.name[-4:-1] if account.currency is not None else 'empty'
 
-            for expense in expenses:
-                total_expenses += expense.amount
-            
-            for income in incomes:
-                total_incomes += income.amount
+            account_state = self.get_account_state(account)
+            if currency in states.keys():
+                states[currency] += account_state
+            else:
+                states[currency] = account_state
 
-        return total_incomes - total_expenses
+        return states
     
     def get_account_by_id(self, account_id: str) -> FinanceAccount:
         logger.info(f'Get account by id for user {self.user}')
@@ -70,13 +69,22 @@ class FinanceAccountService:
             total_expenses += expense.amount
         
         for transfer_from in transfers_from:
-            total_expenses += transfer_from.amount
+            total_expenses += transfer_from.amount_from
 
         for income in incomes:
             total_incomes += income.amount
 
         for transfer_to in transfers_to:
-                total_incomes += transfer_to.amount
+            to_currency = transfer_to.to_account.currency.symbol if transfer_to.to_account.currency is not None else ''
+            from_currency = transfer_to.from_account.currency.symbol if transfer_to.from_account.currency is not None else ''
+
+            if to_currency != from_currency:
+                if transfer_to.amount_to is not None:
+                    total_incomes += transfer_to.amount_to
+                else:
+                    total_incomes += transfer_to.amount_from
+            else:
+                total_incomes += transfer_to.amount_from
 
         return total_incomes - total_expenses
 
@@ -91,14 +99,16 @@ class FinanceAccountService:
         self,
         name: str,
         exclude_from_total_balance: bool,
-        color: str
+        color: str,
+        currency: FinanceCurrency
     ) -> FinanceAccount:
         logger.info(f'Create account for user {self.user}')
         return FinanceAccount.objects.create(
             user=self.user,
             name=name,
             exclude_from_total_balance=exclude_from_total_balance,
-            color=color
+            color=color,
+            currency=currency
         )
 
     @staticmethod
@@ -106,12 +116,14 @@ class FinanceAccountService:
         account: FinanceAccount,
         name: str,
         exclude_from_total_balance: bool,
-        color: str
+        color: str,
+        currency: FinanceCurrency,
     ) -> FinanceAccount:
         logger.info(f'Update account for user {account.user.username}')
         account.name = name
         account.exclude_from_total_balance = exclude_from_total_balance
         account.color = color
+        account.currency = currency
         account.save()
         return account
 

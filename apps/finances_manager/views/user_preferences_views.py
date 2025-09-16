@@ -3,6 +3,8 @@ import json
 from rest_framework.views import APIView
 from rest_framework.response import Response
 
+from django.http import HttpRequest
+
 from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import csrf_exempt
 
@@ -17,7 +19,7 @@ logger = logging.getLogger('lifie_backend')
 
 @method_decorator(csrf_exempt, name='dispatch')
 class FinanceUserPreferencesView(APIView):
-    def get(self, request) -> Response:
+    def get(self, request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         user = get_user_by_id(request.user.id)
         user_preferences = FinanceUserPreferencesService(user).get_user_preferences()
@@ -27,7 +29,7 @@ class FinanceUserPreferencesView(APIView):
         }]
         return ResponseService().get_success_response('__RESPONSES__.FETCHED.USER_PREFERENCES', user_preferences_values)
     
-    def put(self, request):
+    def put(self, request: HttpRequest):
         logger.info(f"User {request.user} accessed {request.path}")
         try:   
             data = json.loads(request.body)

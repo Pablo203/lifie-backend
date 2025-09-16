@@ -26,7 +26,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = config('DJANGO_SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 ALLOWED_HOSTS = [
     '127.0.0.1',
@@ -38,7 +38,7 @@ ALLOWED_HOSTS = [
     'lifie.adminhost.pl'
 ]
 
-ADMIN_NAME = 'a4ch3r'
+ADMIN_NAME = config('ADMIN_NAME')
 
 # Application definition
 
@@ -52,8 +52,9 @@ INSTALLED_APPS = [
     'corsheaders',
     'rest_framework',
     'rest_framework_simplejwt',
-    'apps.finances_manager',
+    'apps.admin_statistics',
     'apps.authorization',
+    'apps.finances_manager',
     'apps.user_profile',
     'apps.subscriptions',
     'django_celery_results',

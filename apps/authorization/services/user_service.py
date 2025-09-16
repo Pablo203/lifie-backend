@@ -45,13 +45,17 @@ class GetUserService:
     def get_user_email(self, user: User) -> str:
         user_information = UserInformation.objects.get(user=user)
         return user_information.email
+    
+    def get_user_referral_link(self, user: User) -> str:
+        user_information = UserInformation.objects.get(user=user)
+        return user_information.referral_link
 
 class UserService:
     def __init__(self, user: User) -> None:
         self.user = user
 
     @staticmethod
-    def create_user(username: str, email: str, password: str, lang: str, user_timezone: str='UTC') -> User:
+    def create_user(username: str, email: str, password: str, lang: str,  referral_link: str, user_timezone: str='UTC') -> User:
         logger.info('Create user')
         user = User.objects.create(
             username=username
@@ -63,7 +67,8 @@ class UserService:
         user.save()
 
         user_information = UserInformation.objects.create(
-            user=user
+            user=user,
+            referral_link=referral_link
         )
 
         user_information.email = email

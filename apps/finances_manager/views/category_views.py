@@ -5,6 +5,8 @@ from rest_framework.decorators import api_view
 from rest_framework.views import APIView
 from rest_framework.response import Response
 
+from django.http import HttpRequest
+
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import csrf_exempt
@@ -31,7 +33,7 @@ class FinanceCategoryGet:
 
     @staticmethod
     @api_view(['GET'])
-    def get_user_category_by_id(request, category_id: str) -> Response:
+    def get_user_category_by_id(request: HttpRequest, category_id: str) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         try:
             user = get_user_by_id(request.user.id)
@@ -45,11 +47,11 @@ class FinanceCategoryGet:
 
     @staticmethod
     @api_view(['GET'])
-    def get_user_categories(request) -> Response:
+    def get_user_categories(request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         user = get_user_by_id(request.user.id)
         try:
-            categories = FinanceCategoryService(user).get_categories_for_user()
+            categories = FinanceCategoryService(user).get_categories_for_user(['name'])
         except FinanceCategory.DoesNotExist as ex:
             logger.error(f"Error in get_user_categories: {str(ex)}")
             return ResponseService().get_error_response('__RESPONSES__.ERROR.NOT_FOUND.CATEGORY', [])
@@ -60,7 +62,7 @@ class FinanceCategoryGet:
 
     @staticmethod
     @api_view(['GET'])
-    def get_user_category_by_name(request, category_name) -> Response:
+    def get_user_category_by_name(request: HttpRequest, category_name) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         data_to_return = []
         user = get_user_by_id(request.user.id)
@@ -76,7 +78,7 @@ class FinanceCategoryGet:
     
     @staticmethod
     @api_view(['GET'])
-    def get_user_category_details(request, category_id: str) -> Response:
+    def get_user_category_details(request: HttpRequest, category_id: str) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         try:
             user_id = request.user.id
@@ -113,7 +115,7 @@ class FinanceCategoryGet:
 @method_decorator(csrf_exempt, name='dispatch')
 class FinanceCategoryView(APIView):
 
-    def get(self, request) -> Response:
+    def get(self, request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         request_data = request.GET
         user = get_user_by_id(request.user.id)
@@ -132,35 +134,17 @@ class FinanceCategoryView(APIView):
             } for category in categories
         ]
 
-        page = request_data.get('page', 1)
-        per_page = request_data.get('per_page', 10)
+        is_mobile = request.headers.get('X-Client-Type') == 'mobile'
 
-        paginator = Paginator(category_list, per_page)
+        return ResponseService().get_pagination_response(
+                                                    is_mobile,
+                                                    '__RESPONSES__.FETCHED.CATEGORIES',
+                                                    request_data.get('page', 1),
+                                                    request_data.get('per_page', 10),
+                                                    category_list
+                                                )
 
-        try:
-            category_page = paginator.page(page)
-        except PageNotAnInteger:
-            category_page = paginator.page(1)
-        except EmptyPage:
-            category_page = paginator.page(paginator.num_pages)
-
-        return Response({
-                'status': 200,
-                'statusText': 'Success',
-                'message': '__RESPONSES__.FETCHED.CATEGORIES',
-                'errorMessage': '',
-                'data': category_page.object_list,
-                'pagination': {
-                    'current_page': category_page.number,
-                    'total_pages': paginator.num_pages,
-                    'total_items': paginator.count,
-                    'items_per_page': paginator.per_page,
-                    'has_next': category_page.has_next(),
-                    'has_previous': category_page.has_previous()
-                }
-            })
-
-    def post(self, request) -> Response:
+    def post(self, request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         try:
             data = json.loads(request.body.decode("utf-8"))
@@ -181,7 +165,7 @@ class FinanceCategoryView(APIView):
             logger.error(f"Error in FinanceCategoryView post: {str(ex)}")
             return Response({'detail': '__RESPONSES__.ERRORS.INVALID_JSON'}, status=400)
         
-    def put(self, request) -> Response:
+    def put(self, request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         try:
             data = json.loads(request.body)
@@ -210,7 +194,7 @@ class FinanceCategoryView(APIView):
             logger.error(f"Error in FinanceCategoryView put: {str(ex)}")
             return Response({'detail': str(ex)}, status=400)
 
-    def delete(self, request) -> Response:
+    def delete(self, request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         try:
             category_id = request.GET.get('category_id')
@@ -230,7 +214,7 @@ class FinanceCategoryView(APIView):
         
 @method_decorator(csrf_exempt, name='dispatch')
 class FinanceCategoryExpensesView(APIView):
-    def get(self, request) -> Response:
+    def get(self, request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         request_data = request.GET
 
@@ -292,7 +276,7 @@ class FinanceCategoryExpensesView(APIView):
     
 @method_decorator(csrf_exempt, name='dispatch')
 class FinanceCategoryIncomesView(APIView):
-    def get(self, request) -> Response:
+    def get(self, request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         request_data = request.GET
 

@@ -1,7 +1,7 @@
 from celery import shared_task
 from celery.schedules import crontab
 from collections import defaultdict
-from datetime import timedelta
+from datetime import timedelta, datetime
 
 import logging
 
@@ -15,10 +15,12 @@ from ..authorization.services.user_service import GetUserService
 from .services.budget_services import FinanceBudgetService, FinanceBudgetHistoryService
 from .services.credit_services import FinanceCreditService
 from .services.reccuring_expense_services import FinanceReccuringExpenseService
+from .services.reccuring_incomes_services import FinanceReccuringIncomeService
 from .translations import credits_translations
 from ..utils.tasks import send_email_task
 from ..user_profile.services.user_profile_services import UserPreferencesService
 from ..subscriptions.services.subscriptions_services import UserSubscriptionsService
+from django_celery_beat.models import PeriodicTask
 
 logger = logging.getLogger('lifie_backend')
 
@@ -63,6 +65,12 @@ def send_credit_payment_reminder() -> None:
 
 @shared_task
 def reset_payments_for_credits_on_new_month() -> None:
+    try:
+        last_run = PeriodicTask.objects.only('last_run_at').get(task='reset-payments-for-credits-on-new-month').last_run_at
+    except PeriodicTask.DoesNotExist:
+        return
+    if last_run is not None and last_run.month == datetime.now().month:
+        return
     FinanceCreditService.set_paid_for_month_to_false()
 
 
@@ -71,15 +79,34 @@ def create_reccuring_expenses() -> None:
     FinanceReccuringExpenseService.create_reccuring_expenses()
 
 @shared_task
+def create_reccuring_incomes_by_day() -> None:
+    FinanceReccuringIncomeService.create_reccuring_incomes_by_day()
+
+@shared_task
+def create_reccuring_incomes_everyday() -> None:
+    FinanceReccuringIncomeService.create_reccuring_incomes_everyday()
+
+@shared_task
 def create_budget_histories() -> None:
     budgets = FinanceBudgetService.get_all_budgets()
 
     for budget in budgets:
-        FinanceBudgetHistoryService(budget.user).create_budget_history_for_user(
+        finance_budget_history_service = FinanceBudgetHistoryService(budget.user)
+        is_created = finance_budget_history_service.check_if_budget_history_is_created(
+            category=budget.category,
+            budget=budget
+        )
+
+        if is_created:
+            continue
+
+        finance_budget_history_service.create_budget_history_for_user(
             amount=budget.amount,
             category=budget.category,
             budget=budget
         )
+
+
 
 
 app.conf.beat_schedule = {
@@ -93,6 +120,14 @@ app.conf.beat_schedule = {
     },
     'create-reccuring-expenses': {
         'task': 'apps.finances_manager.tasks.create_reccuring_expenses',
+        'schedule': crontab(minute=0, hour=0)
+    },
+    'create-reccuring-incomes-by-day': {
+        'task': 'apps.finances_manager.tasks.create_reccuring_incomes_by_day',
+        'schedule': crontab(minute=0, hour=0)
+    },
+    'create-reccuring-incomes-everyday': {
+        'task': 'apps.finances_manager.tasks.create_reccuring_incomes_everyday',
         'schedule': crontab(minute=0, hour=0)
     },
     'create-budget-histories': {

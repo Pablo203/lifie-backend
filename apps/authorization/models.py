@@ -7,6 +7,7 @@ from ..utils.services import encrypt_data, decrypt_data
 class UserInformation(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False, unique=True)
     user = models.ForeignKey(User, on_delete=models.CASCADE)
+    referral_link = models.CharField(max_length=50, default='')
     encrypted_email = models.TextField(default='')
 
     @property

@@ -1,6 +1,8 @@
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
+from django.http import HttpRequest
+
 from ...utils.services import get_user_by_id, ResponseService
 from ..services.summaries_services import FinanceSummaryService
 import logging
@@ -13,7 +15,7 @@ class FinanceSummariesGet:
 
     @staticmethod
     @api_view(['GET'])
-    def get_expenses_for_accounts_from_date_range(request) -> Response:
+    def get_expenses_for_accounts_from_date_range(request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         request_data = request.GET
 
@@ -29,7 +31,7 @@ class FinanceSummariesGet:
     
     @staticmethod
     @api_view(['GET'])
-    def get_incomes_for_accounts_from_date_range(request) -> Response:
+    def get_incomes_for_accounts_from_date_range(request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         request_data = request.GET
 
@@ -45,7 +47,7 @@ class FinanceSummariesGet:
     
     @staticmethod
     @api_view(['GET'])
-    def get_expenses_for_categories_from_date_range(request) -> Response:
+    def get_expenses_for_categories_from_date_range(request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         request_data = request.GET
 
@@ -61,7 +63,7 @@ class FinanceSummariesGet:
     
     @staticmethod
     @api_view(['GET'])
-    def get_incomes_for_categories_from_date_range(request) -> Response:
+    def get_incomes_for_categories_from_date_range(request: HttpRequest) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
         request_data = request.GET
 

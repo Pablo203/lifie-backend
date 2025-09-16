@@ -1,5 +1,6 @@
 from django.contrib.auth.models import User
-from ..models import UserSubscriptions, Subscription, SubscriptionStatus, SubscriptionType
+from ..models import UserSubscriptions, Subscription, SubscriptionStatus, SubscriptionType, \
+SubscriptionDuration
 from datetime import datetime
 import stripe
 import logging
@@ -115,6 +116,7 @@ class UserSubscriptionsService:
     def update_subscription_expiration(self, user_subscription: UserSubscriptions, expiration: datetime, stripe_subscription_id: str) -> UserSubscriptions:
         user_subscription.subscription_expires = expiration
         user_subscription.stripe_subscription_id = stripe_subscription_id
+        user_subscription.save()
         return user_subscription
 
     @staticmethod
@@ -156,3 +158,19 @@ class SubscriptionService:
     
     def get_subscription_type_by_name(self, name: str) -> SubscriptionType:
         return SubscriptionType.objects.get(name=name)
+    
+    def get_subscription_type_by_id(self, id: str) -> SubscriptionType:
+        return SubscriptionType.objects.get(id=id)
+    
+    def get_subscriptions_types(self) -> list[SubscriptionType]:
+        return SubscriptionType.objects.all().order_by('name')
+    
+class SubscriptionDurationService:
+    def __init__(self) -> None:
+        pass
+
+    def get_subscription_duration_by_id(self, id: str) -> SubscriptionDuration:
+        return SubscriptionDuration.objects.get(id=id)
+
+    def get_subscription_durations(self) -> list[SubscriptionDuration]:
+        return SubscriptionDuration.objects.all().order_by('duration')

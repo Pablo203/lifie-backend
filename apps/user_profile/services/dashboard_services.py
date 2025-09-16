@@ -1,13 +1,16 @@
-from datetime import datetime, timedelta
+from datetime import datetime
 import calendar
 from itertools import groupby
 
+from ...finances_manager.services.account_services import FinanceAccountService
 from ...finances_manager.services.expense_service import FinanceExpenseService
 from ...finances_manager.services.income_services import FinanceIncomeService
 from typing import List
+from ..translations import dashboard_translations
 
 from django.contrib.auth.models import User
 import logging
+from decimal import Decimal
 
 logger = logging.getLogger('lifie_backend')
 
@@ -30,29 +33,75 @@ class DashboardService:
         months_list = self.__get_months_list(current_date, lang)
         months_list.reverse()
         
-        expenses = FinanceExpenseService(self.user).get_expenses_for_user_by_dates_ranges(start_date, end_date)
-        incomes = FinanceIncomeService(self.user).get_incomes_for_user_by_dates_ranges(start_date, end_date)
+        dashboard_translation = dashboard_translations.get(lang, dashboard_translations['pl'])
 
-        expenses_array = [0] * len(months_list)
-        incomes_array = [0] * len(months_list)
+        expense_translation = dashboard_translation['expenses']
+        income_tranlsation = dashboard_translation['incomes']
 
-        grouped_expenses = {}
-        for (year, month, amount), group in groupby(expenses, key=lambda r: (r.date.year, r.date.month, r.amount)):
-            key = f"{self.months_translations[lang][month]} {year}"
-            grouped_expenses[key] = grouped_expenses.get(key, 0) + amount
+        datasets_to_return = []
 
-        grouped_incomes = {}
-        for (year, month, amount), group in groupby(incomes, key=lambda r: (r.date.year, r.date.month, r.amount)):
-            key = f"{self.months_translations[lang][month]} {year}"
-            grouped_incomes[key] = grouped_incomes.get(key, 0) + amount
+        user_accounts = FinanceAccountService(self.user).get_accounts_for_user()
 
-        for i, month in enumerate(months_list):
-            if month in grouped_expenses:
-                expenses_array[i] = grouped_expenses[month]
-            if month in grouped_incomes:
-                incomes_array[i] = grouped_incomes[month]
+        for account in user_accounts:
+            expenses = FinanceExpenseService(self.user).get_expenses_for_user_by_dates_ranges_and_account(start_date, end_date, account)
+            incomes = FinanceIncomeService(self.user).get_incomes_for_user_by_dates_ranges_and_account(start_date, end_date, account)
 
-        return [[expenses_array, incomes_array], months_list, lang]
+            expenses_array = [0] * len(months_list)
+            grouped_expenses = {}
+            for (year, month, amount), group in groupby(expenses, key=lambda r: (r.date.year, r.date.month, r.amount)):
+                key = f"{self.months_translations[lang][month]} {year}"
+                grouped_expenses[key] = grouped_expenses.get(key, 0) + amount
+
+            
+            incomes_array = [0] * len(months_list)
+            grouped_incomes = {}
+            for (year, month, amount), group in groupby(incomes, key=lambda r: (r.date.year, r.date.month, r.amount)):
+                key = f"{self.months_translations[lang][month]} {year}"
+                grouped_incomes[key] = grouped_incomes.get(key, 0) + amount
+
+
+            for i, month in enumerate(months_list):
+                if month in grouped_expenses:
+                    expenses_array[i] = grouped_expenses[month]
+                if month in grouped_incomes:
+                    incomes_array[i] = grouped_incomes[month]
+
+            currency = account.currency.name[-4:-1] if account.currency is not None else ''
+
+            expenses_to_return = {
+                'datasetData': expenses_array,
+                'datasetLabel': f'{expense_translation} {currency}',
+                'datasetColor': 'rgb(255, 0, 0)'
+            }
+
+            incomes_to_return = {
+                'datasetData': incomes_array,
+                'datasetLabel': f'{income_tranlsation} {currency}',
+                'datasetColor': 'rgb(0, 255, 0)'
+            }
+
+            datasets_to_return.append(expenses_to_return)
+            datasets_to_return.append(incomes_to_return)
+
+        merged_data = {}
+
+        for entry in datasets_to_return:
+            label = entry['datasetLabel']
+            data_list = entry['datasetData']
+            
+            if label not in merged_data:
+                merged_data[label] = {
+                    'datasetLabel': label,
+                    'datasetColor': entry['datasetColor'],
+                    'datasetData': [Decimal(0) if isinstance(x, Decimal) else 0 for x in data_list]
+                }
+
+            for i in range(len(data_list)):
+                merged_data[label]['datasetData'][i] += data_list[i]
+
+        result = [entry for entry in merged_data.values() if any(x != 0 for x in entry['datasetData'])]
+        return [result, months_list, lang]
+        # return [[expenses_array, incomes_array], months_list, lang]
 
     def __get_months_list(self, current_date: datetime, lang: str) -> List[str]:
         months_list = []

@@ -22,6 +22,7 @@ urlpatterns = [
     path('delete-user/',  UserViews.delete_user, name='delete_user'),
     path('user-2fa/', User2FAView.as_view(), name='user-2fa'),
     path('topt/', TOPTView.as_view(), name='topt'),
+    path('send-technical-pause-email/', EmailViews.send_technical_pause_email, name='send-technical-pause-email'),
 
     path('dropdowns/options-2fa/', get_2FA_methods, name='get-2fa-options')
 ]
