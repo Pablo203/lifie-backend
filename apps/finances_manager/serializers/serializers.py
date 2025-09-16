@@ -3,11 +3,6 @@ from ..models import FinanceCategory, FinanceIncome, \
     FinanceAccount, FinanceExpense, FinanceBudget, FinanceCredit, \
     FinanceReccuringExpense, FinanceAccountsTransfer, FinanceReccuringIncome
 
-class FinanceCategorySerializer(serializers.ModelSerializer):
-    class Meta:
-        model = FinanceCategory
-        fields = ['user', 'name']
-
 class FinanceIncomeSerializer(serializers.ModelSerializer):
     class Meta:
         model = FinanceIncome

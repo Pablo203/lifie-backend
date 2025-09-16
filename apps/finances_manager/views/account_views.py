@@ -15,7 +15,7 @@ from ..models import FinanceAccount, FinanceCurrency
 from ..serializers.serializers import FinanceAccountSerializer
 from ..serializers.serializers_dropdowns import FinanceAccountDropdownSerializer
 
-from ...utils.services import get_user_by_id, ResponseService
+from ...utils.services import get_user_by_id, ResponseService, get_bool_from_string
 
 from ..services.account_services import FinanceAccountService
 from ..services.currency_services import FinanceCurrencyService
@@ -188,14 +188,9 @@ class FinanceAccountView(APIView):
             user_id = request.user.id
             name = data.get('name')
             color = data.get('color')
-            exclude_from_total_balance = data.get('exclude_from_total_balance')
+            exclude_from_total_balance = get_bool_from_string(data.get('exclude_from_total_balance'))
             currency_id = data.get('currency')
             currency = None
-
-            if (exclude_from_total_balance == 'true'):
-                exclude_from_total_balance = True
-            elif (exclude_from_total_balance == 'false'):
-                exclude_from_total_balance = False
 
             if not user_id or not name or not color or not currency_id:
                 return Response({'detail': '__RESPONSES__.ERRORS.REQUIRED.USER_ID_NAME_CURRENCY_ID'}, status=400)
@@ -229,14 +224,9 @@ class FinanceAccountView(APIView):
             account_id = data.get('id')
             name = data.get('name')
             color = data.get('color')
-            exclude_from_total_balance = data.get('exclude_from_total_balance')
+            exclude_from_total_balance = get_bool_from_string(data.get('exclude_from_total_balance'))
             currency_id = data.get('currency')
             currency = None
-
-            if (exclude_from_total_balance == 'true'):
-                exclude_from_total_balance = True
-            elif (exclude_from_total_balance == 'false'):
-                exclude_from_total_balance = False
 
             if not account_id or not name or not color or not currency_id:
                 return Response({'detail': '__RESPONSES__.ERRORS.REQUIRED.ACC_ID_NAME_CURRENCY_ID'}, status=400)
@@ -251,7 +241,7 @@ class FinanceAccountView(APIView):
             except FinanceCurrency.DoesNotExist as ex:
                 logger.error(f"Error in FinanceAccountView put: {str(ex)}")
                 return Response({'detail': '__RESPONSES__.ERRORS.NOT_FOUND.CURRENCY'}, status=404)
-
+            
             account = FinanceAccountService.update_account_for_user(
                 account,
                 name,

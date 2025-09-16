@@ -38,13 +38,15 @@ class AdminStatisticService:
     
     def get_last_month_subscription_by_type(self, type: str) -> int:
         subscription_id = SubscriptionService().get_subscription_by_type(type)
+        subscription_status = SubscriptionService().get_subscription_status_by_name('active')
         today = date.today()
         first_day = today.replace(day=1) - relativedelta(months=1)
         last_day = today.replace(day=1) - relativedelta(days=1)
         return UserSubscriptions.objects.filter(
             subscription_expires__range=[first_day, last_day],
             is_trial=False,
-            subscription_id=subscription_id
+            subscription_id=subscription_id,
+            subscription_status=subscription_status
         ).count()
     
     def get_current_trial_subscription_by_type(self, type: str) -> int:
@@ -60,11 +62,12 @@ class AdminStatisticService:
     
     def get_current_subscription_by_type(self, type: str) -> int:
         subscription_id = SubscriptionService().get_subscription_by_type(type)
-
+        subscription_status = SubscriptionService().get_subscription_status_by_name('active')
         first_day = date.today().replace(day=1)
         last_day = date.today()
         return UserSubscriptions.objects.filter(
             subscription_expires__range=[first_day, last_day],
             is_trial=False,
-            subscription_id=subscription_id
+            subscription_id=subscription_id,
+            subscription_status=subscription_status
         ).count()

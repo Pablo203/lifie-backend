@@ -89,8 +89,7 @@ class FinanceExpenseGet:
         user = get_user_by_id(request.user.id)
 
         if account_name == '__COMPONENTS__.EXPENSES_INCOMES.ALL_ACCOUNTS':
-            excluded_accounts = FinanceAccountService(user).get_excluded_accounts()
-            expenses = FinanceExpenseService(user).get_expenses_for_user_by_dates_ranges(date_from, date_to, excluded_accounts)
+            expenses = FinanceExpenseService(user).get_expenses_for_user_by_dates_ranges(date_from, date_to)
         else:
             account = FinanceAccountService(user).get_account_by_name(account_name)
             expenses = FinanceExpenseService(user).get_expenses_for_user_by_dates_ranges_and_account(date_from, date_to, account)

@@ -9,6 +9,8 @@ __pycache__/
 
 apps/__pycache__
 
+tmp/
+
 apps/authorization/__pycache__
 apps/subscriptions/__pycache__
 apps/user_profile/__pycache__

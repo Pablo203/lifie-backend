@@ -1,10 +1,11 @@
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
-from django.http import HttpRequest
+from django.http import HttpRequest, HttpResponse
 
-from ...utils.services import get_user_by_id, ResponseService
-from ..services.summaries_services import FinanceSummaryService
+from ...utils.services import get_user_by_id, ResponseService, PDFService
+from ..services.summaries_services import FinanceSummaryService, FinanceSummaryPDFService
+from datetime import datetime
 import logging
 
 logger = logging.getLogger('lifie_backend')
@@ -76,3 +77,11 @@ class FinanceSummariesGet:
         
         incomes_for_categories = FinanceSummaryService(user, date_from, date_to, lang).get_incomes_from_categories_for_user_by_dates_ranges()
         return ResponseService().get_success_response('__RESPONSES__.FETCHED.CATEGORIES_INCOMES_SUMMARY', [incomes_for_categories])
+    
+    @staticmethod
+    @api_view(['GET'])
+    def get_summary(request: HttpRequest) -> HttpResponse:
+        user = get_user_by_id(request.user.id)
+        request_data = request.GET
+
+        return ResponseService().get_blob_response(FinanceSummaryPDFService(user, request).generate_summary(request_data))

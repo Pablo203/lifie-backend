@@ -1,11 +1,72 @@
 from ..models import FinanceAccount, FinanceCategory, FinanceExpense, FinanceIncome
 from django.contrib.auth.models import User
 from datetime import timedelta, datetime
+from ...utils.services import PDFService
 from django.db.models.manager import BaseManager
+from django.http import HttpRequest
+from ..translations import summary_pdf_translations
+from typing import Any
+from ...user_profile.services.user_profile_services import UserPreferencesService
+from django.templatetags.static import static
+from lifie_backend.settings import BACKEND_DOMAIN
+from django.contrib.staticfiles.storage import staticfiles_storage
+from ...subscriptions.services.subscriptions_services import UserSubscriptionsService
 
 import logging
 
 logger = logging.getLogger('lifie_backend')
+
+class FinanceSummaryPDFService:
+    def __init__(self, user: User, request: HttpRequest):
+        self.user = user
+        self.request = request
+
+    def change_date_format(self, date_string: str) -> str:
+        date = datetime.fromisoformat(date_string)
+        return f'{date.day}-{date.month}-{date.year}'
+
+    def generate_summary(self, summary_params: Any) -> bytes:
+        filters = {}
+        filters['date__range'] = (summary_params['date_from'], summary_params['date_to'])
+        if summary_params['sort_by_account'] == 'true':
+            try:
+                account = FinanceAccount.objects.get(id=summary_params['account'])
+                filters['account'] = account
+            except FinanceAccount.DoesNotExist:
+                pass
+            
+        if summary_params['sort_by_category'] == 'true':
+            try:
+                category = FinanceCategory.objects.get(id=summary_params['category'])
+                filters['category'] = category
+            except FinanceCategory.DoesNotExist:
+                pass
+        
+        expenses = FinanceExpense.objects.filter(**filters)
+        incomes = FinanceIncome.objects.filter(**filters)
+
+        user_prefrences = UserPreferencesService(self.user).get_user_preferences()
+        lang = user_prefrences.preferences['language']
+
+        summary_pdf_translation = summary_pdf_translations.get(lang, summary_pdf_translations['pl'])
+
+        now = datetime.now()
+
+        image_path = 'images/logo.png'
+        image_url = BACKEND_DOMAIN + static(image_path)
+
+        context = {
+            'show_expenses': summary_params['expenses'] == 'true',
+            'show_incomes': summary_params['incomes'] == 'true',
+            'expenses': expenses,
+            'incomes': incomes,
+            'translations': summary_pdf_translation,
+            'summary_date': f'{now.day}-{now.month}-{now.year}',
+            'date_from': self.change_date_format(summary_params['date_from']),
+            'date_to': self.change_date_format(summary_params['date_to']),
+            'img_path': image_url
+        }
+        return PDFService(self.request, 'finances_summary.html', context).generate_pdf()
 
 class FinanceSummaryService:
     def __init__(self, user: User, date_from: str, date_to: str, lang: str) -> None:

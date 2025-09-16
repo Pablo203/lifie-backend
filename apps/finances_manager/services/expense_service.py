@@ -14,13 +14,10 @@ class FinanceExpenseService:
         self,
         date_from: datetime,
         date_to: datetime,
-        excluded_accounts: Optional[list[FinanceAccount]] = None,
         order_fields: list[str] = ['-date'],
     ) -> list[FinanceExpense]:
         logger.info(f'Get expenses by dates ranges for user {self.user}')
         query = FinanceExpense.objects.filter(user=self.user, date__range=[date_from, date_to])
-        if excluded_accounts:
-            query = query.exclude(account__in=excluded_accounts)
 
         if order_fields is None:
             return query.order_by('-date')

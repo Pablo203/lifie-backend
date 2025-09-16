@@ -49,7 +49,7 @@ class FinanceBudgetGet:
         try:
             user = get_user_by_id(request.user.id)
             category = FinanceCategoryService(user).get_category_by_id(category_id)
-            budget = FinanceBudgetService(user).get_budget_for_category(category)
+            budget = FinanceBudgetService(user).filter_budget_for_category(category)
 
         except FinanceBudget.DoesNotExist as ex:
             logger.error(f"Error in get_budget_from_user_by_category_id: {str(ex)}")
@@ -57,6 +57,34 @@ class FinanceBudgetGet:
     
         serializer_data = FinanceBudgetSerializer(budget, many=True).data
         return ResponseService().get_success_response('__RESPONSES__.FETCHED.BUDGET', serializer_data)
+    
+    @staticmethod
+    @api_view(['GET'])
+    def check_if_budget_is_exceeded(request: HttpRequest, category_id: str) -> Response:
+        logger.info(f"User {request.user} accessed {request.path}")
+        data_to_return = {'is_exceeded': False, 'category_name': ''}
+        
+        try:
+            user = get_user_by_id(request.user.id)
+            category = FinanceCategoryService(user).get_category_by_id(category_id)
+            budget = FinanceBudgetService(user).get_budget_for_category(category)
+            now = datetime.now()
+            start_of_month = now.replace(day=1)
+            end_of_month = now.replace(day=calendar.monthrange(now.year, now.month)[1])
+
+            expenses = FinanceExpenseService(user).get_expenses_for_user_by_dates_ranges_and_category(start_of_month, end_of_month, category)
+        except FinanceBudget.DoesNotExist as ex:
+            logger.error(f"Error in get_budget_from_user_by_category_id: {str(ex)}")
+            return ResponseService().get_success_response('__RESPONSES__.FETCHED.BUDGET', data_to_return)
+
+        total_expenses = 0
+
+        for expense in expenses:
+            total_expenses += expense.amount
+
+        data_to_return['is_exceeded'] = total_expenses > budget.amount
+        data_to_return['category_name'] = category.name
+        return ResponseService().get_success_response('__RESPONSES__.FETCHED.BUDGET', data_to_return)
 
 
 @method_decorator(csrf_exempt, name='dispatch')

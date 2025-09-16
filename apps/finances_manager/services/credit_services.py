@@ -2,8 +2,16 @@ from ..models import FinanceCredit, FinanceAccount, FinanceCategory, FinanceCred
 from .expense_service import FinanceExpenseService
 from django.contrib.auth.models import User
 from datetime import datetime
-from django.db.models import F
 from ...user_profile.services.notification_services import UserNotificationService
+from collections import defaultdict
+from django.template.loader import render_to_string
+from lifie_backend.settings import EMAIL_HOST_USER
+from ...authorization.services.user_service import GetUserService
+from ..translations import credits_translations
+from ...utils.tasks import send_email_task
+from ...user_profile.services.user_profile_services import UserPreferencesService
+from ...subscriptions.services.subscriptions_services import UserSubscriptionsService
+
 import logging
 
 logger = logging.getLogger('lifie_backend')
@@ -130,18 +138,55 @@ class FinanceCreditService:
         return FinanceCredit.objects.filter(day_of_month_to_charge=day_of_month, is_paid_for_month=False).order_by('user')
     
     @staticmethod
+    def get_credits_from_first_week() -> list[FinanceCredit]:
+        logger.info('Get credits from first week')
+        return FinanceCredit.objects.filter(day_of_month_to_charge__in=[1, 2, 3, 4, 5, 6, 7], is_paid_for_month=False).order_by('user')
+    
+    @staticmethod
     def set_paid_for_month_to_false() -> list[FinanceCredit]:
         logger.info('Set paid to false for month')
-        return FinanceCredit.objects.all().update(is_paid_for_month=False)
+        return FinanceCredit.objects.update(is_paid_for_month=False)
     
 class FinanceCreditPaymentService:
     def __init__(self, user: User) -> None:
         self.user = user
 
-    def get_credit_payments_for_user(self, credit: FinanceCredit, order_fields:  list[str] | None = None) -> list[FinanceCreditPayment]:
+    def get_credit_payments_for_user(self, credit: FinanceCredit) -> list[FinanceCreditPayment]:
         logger.info(f'Get credit payments for user {self.user}')
-        query = FinanceCreditPayment.objects.filter(user=self.user, credit=credit)
-        if order_fields is not None:
-            return query.order_by(*order_fields)
+        return FinanceCreditPayment.objects.filter(user=self.user, credit=credit).order_by('date_of_payment')
+    
+    @staticmethod
+    def send_reminder_about_credits_payments(credits: list[FinanceCredit]) -> None:
+        grouped_credits = defaultdict(list)
+        for credit in credits:
+            email = GetUserService().get_user_email(credit.user)
+            grouped_credits[email].append(credit)
 
-        return query
+        for email, credits in grouped_credits.items():
+            user = GetUserService().get_user_by_email(email)
+            have_subscription = UserSubscriptionsService(user).get_user_subscriptions()[0]['finances']
+
+            if not have_subscription:
+                continue
+
+            if len(credits) == 0:
+                continue
+
+            user_prefrences = UserPreferencesService(credits[0].user).get_user_preferences()
+            lang = user_prefrences.preferences['language']
+            template_name = f'email_credit_reminder_template_{lang}.html'
+            credits_translation = credits_translations.get(lang, credits_translations['pl'])
+
+            EMAIL_SUBJECT = credits_translation['credit_reminder_email_subject']
+            FALLBACK_EMAIL_BODY = f'Hi, you have following credits upcoming {credits}'
+            EMAIL_BODY = render_to_string(template_name, {
+                'credits': credits
+            })
+
+            send_email_task.delay(
+                EMAIL_SUBJECT,
+                FALLBACK_EMAIL_BODY,
+                EMAIL_HOST_USER,
+                [email],
+                html_message=EMAIL_BODY
+            )

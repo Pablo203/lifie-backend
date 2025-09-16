@@ -1,7 +1,7 @@
 from django.urls import path
 from .views.notification_views import NotificationView
 from .views.user_profile_views import UserPreferencesView, UserPreferencesPut
-from .views.dashboard_views import get_dashboard_finance_chart_info
+from .views.dashboard_views import get_dashboard_finance_chart_info, get_dashboard_calendar_events
 
 urlpatterns = [
     path('notifications/', NotificationView.as_view(), name='notification_view'),
@@ -15,5 +15,6 @@ urlpatterns = [
         'dashboard/finance-chart/',
         get_dashboard_finance_chart_info,
         name='get_dashboard_chart_info'
-    )
+    ),
+    path('dashboard/calendar-events/', get_dashboard_calendar_events, name='get_dashboard_calendar_events')
 ]

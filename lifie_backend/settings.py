@@ -26,7 +26,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = config('DJANGO_SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 
 ALLOWED_HOSTS = [
     '127.0.0.1',
@@ -54,11 +54,14 @@ INSTALLED_APPS = [
     'rest_framework_simplejwt',
     'apps.admin_statistics',
     'apps.authorization',
+    'apps.car',
     'apps.finances_manager',
     'apps.user_profile',
     'apps.subscriptions',
+    'apps.utils',
     'django_celery_results',
     'django_celery_beat',
+    'storages'
 ]
 
 REST_FRAMEWORK = {
@@ -105,6 +108,7 @@ TEMPLATES = [
             'apps/authorization/templates',
             'apps/subscriptions/templates',
             'apps/finances_manager/templates',
+            'apps/car/templates',
         ],
         'APP_DIRS': True,
         'OPTIONS': {
@@ -170,7 +174,9 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/4.2/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
+STATICFILES_DIRS = [BASE_DIR / 'static']  # where your dev static files live
+STATIC_ROOT = BASE_DIR / 'staticfiles'    # for collectstatic in production
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.2/ref/settings/#default-auto-field
@@ -185,6 +191,8 @@ CORS_ALLOWED_ORIGINS = [
 ]
 CORS_ALLOW_ALL_ORIGINS = False
 
+BACKEND_DOMAIN = config('BACKEND_DOMAIN')
+
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = config('EMAIL_HOST')
 EMAIL_PORT = config('EMAIL_PORT')
@@ -197,6 +205,12 @@ STRIPE_SECRET_KEY = config('STRIPE_SECRET_KEY')
 STRIPE_PUBLISHABLE_KEY = config('STRIPE_PUBLISHABLE_KEY')
 STRIPE_WEBHOOK_KEY = config('STRIPE_WEBHOOK_KEY')
 STRIPE_FRONTEND_REDIRECT_URL = config('STRIPE_FRONTEND_REDIRECT_URL')
+
+AWS_ACCESS_KEY_ID = config("AWS_ACCESS_KEY_ID")
+AWS_SECRET_ACCESS_KEY = config("AWS_SECRET_ACCESS_KEY")
+AWS_STORAGE_BUCKET_NAME = config("AWS_STORAGE_BUCKET_NAME")
+AWS_S3_REGION_NAME = "eu-north-1"
+AWS_DEFAULT_ACL = None
 
 CELERY_BROKER_URL = config('CELERY_BROKER_URL')
 CELERY_RESULT_BACKEND  = config('CELERY_BROKER_URL')

@@ -75,7 +75,7 @@ class PremiumCodeService:
         subscription = Subscription.objects.get(subscription_type_id=premium_code.subscription_type)
         subscription_status = SubscriptionService().get_subscription_status_by_name('promo')
         subscription_duration = premium_code.duration.duration
-        
+
         duration = datetime.now()
 
         match subscription_duration:
@@ -93,6 +93,10 @@ class PremiumCodeService:
                 duration = duration + relativedelta(months=6)
             case '12_months':
                 duration = duration + relativedelta(months=12)
+
+        new_registered_users = premium_code.registered_users + 1
+        premium_code.registered_users = new_registered_users
+        premium_code.save()
                 
         UserSubscriptionsService(user).create_user_subscription(
                 subscription,

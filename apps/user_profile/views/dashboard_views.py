@@ -20,3 +20,18 @@ def get_dashboard_finance_chart_info(request: HttpRequest) -> Response:
             '__RESPONSES__.FETCHED.DATA',
             DashboardService(user).get_dashboard_chart_data(lang)
         )
+
+@api_view(['GET'])
+def get_dashboard_calendar_events(request: HttpRequest) -> Response:
+    logger.info(f"User {request.user} accessed {request.path}")
+    user = get_user_by_id(request.user.id)
+    request_data = request.GET
+
+    lang = request_data.get('lang')
+    date_from = request_data.get('date_from')
+    date_to = request_data.get('date_to')
+    current_month = request_data.get('current_month')
+    return ResponseService().get_success_response(
+            '__RESPONSES__.FETCHED.DATA',
+            DashboardService(user).get_dashboard_calendar_events(lang, date_from, date_to, current_month)
+        )

@@ -99,8 +99,7 @@ class FinanceIncomeGet:
 
         try:
             if account_name == '__COMPONENTS__.EXPENSES_INCOMES.ALL_ACCOUNTS':
-                excluded_accounts = FinanceAccountService(user).get_excluded_accounts()
-                incomes = FinanceIncomeService(user).get_incomes_for_user_by_dates_ranges(date_from, date_to, excluded_accounts)
+                incomes = FinanceIncomeService(user).get_incomes_for_user_by_dates_ranges(date_from, date_to)
             else:
                 account = FinanceAccountService(user).get_account_by_name(account_name)
                 incomes = FinanceIncomeService(user).get_incomes_for_user_by_dates_ranges_and_account(date_from, date_to, account)

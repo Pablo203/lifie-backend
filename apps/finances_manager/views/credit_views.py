@@ -261,19 +261,14 @@ class FinanceCreditPaymentView(APIView):
         except FinanceCredit.DoesNotExist as ex:
             logger.error(f"Error in FinanceCreditPaymentView get: {str(ex)}")
             return ResponseService().get_error_response('__RESPONSES__.ERRORS.NOT_FOUND.CREDIT')
-
-        order_fields = request_data.get('order_fields')
-
-        if order_fields is not None:
-            order_fields = order_fields.split(', ')
         
-        credit_payments = FinanceCreditPaymentService(user).get_credit_payments_for_user(credit, order_fields)
+        credit_payments = FinanceCreditPaymentService(user).get_credit_payments_for_user(credit)
 
         credit_payments_list = [
             {
                 'id': payment.id,
                 'amount': payment.expense.amount,
-                'date': payment.date_of_payment
+                'date_of_payment': payment.date_of_payment
             }
             for payment in credit_payments
         ]

@@ -5,6 +5,9 @@ from datetime import datetime
 import stripe
 import logging
 
+from ...utils.services import CacheService
+from ...utils.constants import CacheModules, CacheTypes
+
 logger = logging.getLogger('lifie_backend')
 
 class UserSubscriptionsService:
@@ -13,16 +16,22 @@ class UserSubscriptionsService:
 
     def get_user_subscriptions(self):
         logger.info(f'Fetch user subscriptions for user {self.user.username}')
-        user_subscriptions = UserSubscriptions.objects.filter(
-            user=self.user,
-            subscription_expires__gt=datetime.now()
-        )
-        subscriptions = Subscription.objects.all()
-        subscription_info = {}
+        CACHE_SERVICE = CacheService(self.user, CacheModules.SUBSCRIPTIONS, CacheTypes.SUBSCRIPTIONS)
+        subscription_info = CACHE_SERVICE.get_data_from_cache()
 
-        for subscription in subscriptions:
-            is_user_subscription = bool(user_subscriptions.filter(subscription_id=subscription))
-            subscription_info[subscription.subscription_type_id.name] = is_user_subscription
+        if subscription_info is None:
+            user_subscriptions = UserSubscriptions.objects.filter(
+                user=self.user,
+                subscription_expires__gt=datetime.now()
+            )
+            subscriptions = Subscription.objects.all()
+            subscription_info = {}
+
+            for subscription in subscriptions:
+                is_user_subscription = bool(user_subscriptions.filter(subscription_id=subscription))
+                subscription_info[subscription.subscription_type_id.name] = is_user_subscription
+            
+            CACHE_SERVICE.set_data_to_cache(subscription_info, 3600)
 
         return [subscription_info]
     
@@ -87,6 +96,7 @@ class UserSubscriptionsService:
         stripe_subscription_id: str
     ) -> UserSubscriptions:
         logger.info(f'Create subscription for user {self.user.username}')
+        CacheService(self.user, CacheModules.SUBSCRIPTIONS, CacheTypes.SUBSCRIPTIONS).clear_cache_data_by_key()
         return UserSubscriptions.objects.create(
             user=self.user,
             subscription_id=subscription_id,
@@ -104,6 +114,7 @@ class UserSubscriptionsService:
         subscription_status: SubscriptionStatus,
     ) -> UserSubscriptions:
         logger.info(f'Create trial subscription for user {self.user.username}')
+        CacheService(self.user, CacheModules.SUBSCRIPTIONS, CacheTypes.SUBSCRIPTIONS).clear_cache_data_by_key()
         return UserSubscriptions.objects.create(
             user=self.user,
             subscription_id=subscription_id,
@@ -114,6 +125,7 @@ class UserSubscriptionsService:
         )
     
     def update_subscription_expiration(self, user_subscription: UserSubscriptions, expiration: datetime, stripe_subscription_id: str) -> UserSubscriptions:
+        CacheService(self.user, CacheModules.SUBSCRIPTIONS, CacheTypes.SUBSCRIPTIONS).clear_cache_data_by_key()
         user_subscription.subscription_expires = expiration
         user_subscription.stripe_subscription_id = stripe_subscription_id
         user_subscription.save()
@@ -127,6 +139,7 @@ class UserSubscriptionsService:
         user_subscription.save()
         try:
             stripe.Subscription.delete(stripe_subscription_id)
+            CacheService(user_subscription.user, CacheModules.SUBSCRIPTIONS, CacheTypes.SUBSCRIPTIONS).clear_cache_data_by_key()
         except stripe.error.StripeError as e:
             logger.error(str(e))
 

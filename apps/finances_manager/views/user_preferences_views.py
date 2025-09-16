@@ -23,11 +23,8 @@ class FinanceUserPreferencesView(APIView):
         logger.info(f"User {request.user} accessed {request.path}")
         user = get_user_by_id(request.user.id)
         user_preferences = FinanceUserPreferencesService(user).get_user_preferences()
-        user_preferences_values = [{
-            'finance_category': user_preferences.default_finance_category.id,
-            'finance_account': user_preferences.default_finance_account.id
-        }]
-        return ResponseService().get_success_response('__RESPONSES__.FETCHED.USER_PREFERENCES', user_preferences_values)
+
+        return ResponseService().get_success_response('__RESPONSES__.FETCHED.USER_PREFERENCES', [user_preferences])
     
     def put(self, request: HttpRequest):
         logger.info(f"User {request.user} accessed {request.path}")

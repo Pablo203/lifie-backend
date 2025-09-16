@@ -13,6 +13,7 @@ from django.views.decorators.csrf import csrf_exempt
 
 from ..models import FinanceCategory
 from ..serializers.serializers_dropdowns import FinanceCategoryDropdownSerializer
+from ..serializers.serializers_gets import FinanceCategorySerializer
 from ...utils.services import get_user_by_id, ResponseService
 
 from ..services.category_services import FinanceCategoryService
@@ -126,13 +127,7 @@ class FinanceCategoryView(APIView):
             order_fields = order_fields.split(', ')
 
         categories = FinanceCategoryService(user).get_categories_for_user(order_fields)
-        category_list = [
-            {
-                'id': category.id,
-                'name': category.name,
-                'color': category.color
-            } for category in categories
-        ]
+        categories_data = FinanceCategorySerializer(categories, many=True).data
 
         is_mobile = request.headers.get('X-Client-Type') == 'mobile'
 
@@ -141,7 +136,7 @@ class FinanceCategoryView(APIView):
                                                     '__RESPONSES__.FETCHED.CATEGORIES',
                                                     request_data.get('page', 1),
                                                     request_data.get('per_page', 10),
-                                                    category_list
+                                                    categories_data
                                                 )
 
     def post(self, request: HttpRequest) -> Response:

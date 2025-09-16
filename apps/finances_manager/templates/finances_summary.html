@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      body {
+        font-family: sans-serif;
+        margin: 2em;
+      }
+      h1 {
+        color: #333;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1em;
+      }
+      th,
+      td {
+        border: 1px solid #aaa;
+        padding: 0.5em;
+        text-align: left;
+      }
+      tr {
+        page-break-inside: avoid;
+      }
+
+      thead {
+        display: table-header-group;
+      }
+
+      tfoot {
+        display: table-footer-group;
+      }
+      @page {
+        size: A4;
+        margin: 2cm;
+
+        @bottom-center {
+          content: '{{ translations.disclaimer }}';
+          font-size: 12px;
+          color: #555;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <table>
+      <tr>
+        <td style="border: none">
+          <img src="{{ img_path }}" alt="Logo" style="width: 250px; height: auto; margin-bottom: 20px" />
+        </td>
+        <td style="border: none">
+          <p>{{ translations.summary_for_the_period }}:<br />{{ date_from }} - {{ date_to }}</p>
+          <p>{{ translations.summary_date }}: {{ summary_date }}</p>
+        </td>
+      </tr>
+    </table>
+
+    <table>
+      <tr>
+        {% if show_expenses and show_incomes %}
+        <th>{{ translations.type_of_operation }}</th>
+        {% endif %}
+        <th>{{ translations.description }}</th>
+        <th>{{ translations.amount }}</th>
+        <th>{{ translations.date }}</th>
+        <th>{{ translations.category }}</th>
+        <th>{{ translations.account }}</th>
+      </tr>
+      {% if show_expenses %} {% for expense in expenses %}
+      <tr>
+        {% if show_expenses and show_incomes %}
+        <td><b>{{ translations.expense }}</b></td>
+        {% endif %}
+        <td>{{ expense.description }}</td>
+        <td>{{ expense.amount }}</td>
+        <td>{{ expense.date }}</td>
+        <td>{{ expense.category.name }}</td>
+        <td>{{ expense.account.name }}</td>
+      </tr>
+      {% endfor %} {% endif %} {% if show_incomes %} {% for income in incomes %}
+      <tr>
+        {% if show_expenses and show_incomes %}
+        <td><b>{{ translations.income }}</b></td>
+        {% endif %}
+        <td>{{ income.description }}</td>
+        <td>{{ income.amount }}</td>
+        <td>{{ income.date }}</td>
+        <td>{{ income.category.name }}</td>
+        <td>{{ income.account.name }}</td>
+      </tr>
+      {% endfor %} {% endif %}
+    </table>
+  </body>
+</html>

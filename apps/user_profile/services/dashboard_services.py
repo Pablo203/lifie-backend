@@ -2,9 +2,10 @@ from datetime import datetime
 import calendar
 from itertools import groupby
 
-from ...finances_manager.services.account_services import FinanceAccountService
-from ...finances_manager.services.expense_service import FinanceExpenseService
-from ...finances_manager.services.income_services import FinanceIncomeService
+from ...finances_manager.services import FinanceAccountService, FinanceExpenseService, \
+    FinanceIncomeService
+from ...finances_manager.models import FinanceCredit, FinanceReccuringExpense, FinanceReccuringIncome
+
 from typing import List
 from ..translations import dashboard_translations
 
@@ -23,6 +24,48 @@ class DashboardService:
             'pl': {1: "Sty", 2: "Lut", 3: "Mar", 4: "Kwi", 5: "Maj", 6: "Cze",
                    7: "Lip", 8: "Sie", 9: "Wrz", 10: "Paź", 11: "Lis", 12: "Gru"},
         }
+
+    def get_dashboard_calendar_events(self, lang: str, date_from: str, date_to: str, current_month: int):
+        now = datetime.now()
+        events = []
+
+        try:
+            user_credits = FinanceCredit.objects.filter(user=self.user)
+            for credit in user_credits:
+                color = '#4caf50'
+                if credit.is_paid_for_month:
+                    color = '#cc2323'
+                events.append({
+                    'title': credit.name,
+                    'date': f'{now.year}-{str(current_month).zfill(2)}-{str(credit.day_of_month_to_charge).zfill(2)}',
+                    'color': color
+                })
+        except FinanceCredit.DoesNotExist:
+            pass
+
+        try:
+            user_reccuring_expenses = FinanceReccuringExpense.objects.filter(user=self.user)
+            for reccuring_expense in user_reccuring_expenses:
+                events.append({
+                    'title': reccuring_expense.name,
+                    'date': f'{now.year}-{str(current_month).zfill(2)}-{str(reccuring_expense.day_of_month_to_charge).zfill(2)}',
+                    'color': '#cc2323'
+                })
+        except FinanceReccuringExpense.DoesNotExist:
+            pass
+
+        try:
+            user_reccuring_incomes = FinanceReccuringIncome.objects.filter(user=self.user)
+            for reccuring_income in user_reccuring_incomes:
+                events.append({
+                    'title': reccuring_income.name,
+                    'date': f'{now.year}-{str(current_month).zfill(2)}-{str(reccuring_income.day_of_month_to_charge).zfill(2)}',
+                    'color': '#cc2323'
+                })
+        except FinanceReccuringIncome.DoesNotExist:
+            pass
+
+        return events
 
     def get_dashboard_chart_data(self, lang: str):
         logger.info(f'Fetching dashboard data for user {self.user.username}')
@@ -101,7 +144,6 @@ class DashboardService:
 
         result = [entry for entry in merged_data.values() if any(x != 0 for x in entry['datasetData'])]
         return [result, months_list, lang]
-        # return [[expenses_array, incomes_array], months_list, lang]
 
     def __get_months_list(self, current_date: datetime, lang: str) -> List[str]:
         months_list = []

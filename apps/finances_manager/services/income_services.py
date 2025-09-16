@@ -14,13 +14,10 @@ class FinanceIncomeService:
         self,
         date_from: datetime,
         date_to: datetime,
-        excluded_accounts: Optional[list[FinanceAccount]] = None,
         order_fields: list[str] = ['-date'],
     ) -> list[FinanceIncome]:
         logger.info(f'Get incomes by dates ranges for user {self.user}')
         query = FinanceIncome.objects.filter(user=self.user, date__range=[date_from, date_to])
-        if excluded_accounts:
-            query = query.exclude(account__in=excluded_accounts)
 
         if order_fields is None:
             return query.order_by('-date')

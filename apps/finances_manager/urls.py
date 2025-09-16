@@ -66,6 +66,7 @@ urlpatterns = [
     path('accounts/by-name/<str:account_name>/', FinanceAccountGet.get_user_account_by_name, name='get_account_by_name'),
     path('accounts/', FinanceAccountView.as_view(), name='account_view'),
 
+    path('budgets/check-budget/<str:category_id>/', FinanceBudgetGet.check_if_budget_is_exceeded, name='check_if_budget_is_exceeded'),
     path('budgets/category/<str:category_id>/', FinanceBudgetGet.get_budget_from_user_by_category_id, name='get_budget_by_category'),
     path('budgets/<str:budget_id>/', FinanceBudgetGet.get_budget_from_user_by_id, name='get_budget'),
     path('budgets/', FinanceBudgetView.as_view(), name='budget_view'),
@@ -80,6 +81,7 @@ urlpatterns = [
     path('summaries/accounts-incomes/', FinanceSummariesGet.get_incomes_for_accounts_from_date_range, name='get_incomes_for_accounts_from_date_range'),
     path('summaries/categories-expenses/', FinanceSummariesGet.get_expenses_for_categories_from_date_range, name='get_expenses_for_categories_from_date_range'),
     path('summaries/categories-incomes/', FinanceSummariesGet.get_incomes_for_categories_from_date_range, name='get_incomes_for_categories_from_date_range'),
+    path('summaries/generate-summary/', FinanceSummariesGet.get_summary, name='get_summary'),
 
     path('reccuring-expenses/<str:reccuring_expense_id>/', FinanceReccuringExpenseGet.get_reccuring_expense_from_user_by_id, name='get_reccuring_expense'),
     path('reccuring-expenses/', FinanceReccuringExpenseView.as_view(), name='reccuring_expenses_view'),

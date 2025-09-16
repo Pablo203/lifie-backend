@@ -28,9 +28,13 @@ class FinanceBudgetService:
         logger.info(f'Create budget for user {self.user}')
         return FinanceBudget.objects.create(user=self.user, amount=amount, category=category)
     
-    def get_budget_for_category(self, category: FinanceCategory) -> list[FinanceBudget]:
+    def filter_budget_for_category(self, category: FinanceCategory) -> list[FinanceBudget]:
         logger.info(f'Fetch budgets for category for user {self.user}')
         return FinanceBudget.objects.filter(user=self.user, category=category)
+    
+    def get_budget_for_category(self, category: FinanceCategory) -> FinanceBudget:
+        logger.info(f'Fetch budgets for category for user {self.user}')
+        return FinanceBudget.objects.get(user=self.user, category=category)
     
     def get_budget_by_id(self, budget_id: str) -> list[FinanceBudget]:
         logger.info(f'Get budget by id for user {self.user}')

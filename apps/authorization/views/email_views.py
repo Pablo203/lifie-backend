@@ -23,6 +23,8 @@ from ...finances_manager.services.account_services import FinanceAccountService
 from ...finances_manager.services.category_services import FinanceCategoryService
 from ...finances_manager.services.user_preferences_services import FinanceUserPreferencesService
 
+from ...car.services.user_preferences_services import CarUserPreferencesService
+
 from ...user_profile.services.user_profile_services import UserPreferencesService
 from ...subscriptions.services.referral_link_services import ReferralLinkService
 from ...user_profile.models import UserPreferences
@@ -71,6 +73,7 @@ class EmailViews:
             account = FinanceAccountService(user).create_account_for_new_user(language)
             categories = FinanceCategoryService(user).create_categories_for_new_user(language)
             FinanceUserPreferencesService(user).create_user_preferences(account, categories[0])
+            CarUserPreferencesService(user).create_user_preferences(account, categories[0])
             TOKEN_SERVICE.delete_email_verification_token()
 
             referral_link = GetUserService().get_user_referral_link(user)

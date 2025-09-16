@@ -2,7 +2,7 @@ from django.db import models
 from django.contrib.auth.models import User
 from django.utils.timezone import now, timedelta
 import uuid
-from ..utils.services import encrypt_data, decrypt_data
+from ..utils.services import CryptoService
 
 class UserInformation(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False, unique=True)
@@ -12,11 +12,11 @@ class UserInformation(models.Model):
 
     @property
     def email(self):
-        return decrypt_data(self.encrypted_email)
+        return CryptoService().decrypt_data(self.encrypted_email)
     
     @email.setter
     def email(self, value):
-        self.encrypted_email = encrypt_data(value)
+        self.encrypted_email = CryptoService().encrypt_data(value)
 
 
 class EmailVerificationToken(models.Model):

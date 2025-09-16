@@ -11,6 +11,6 @@ class FinanceCurrencyService:
         logger.info('Get currencies')
         return FinanceCurrency.objects.all().order_by('name')
     
-    def get_currency_by_id(self, currency_id) -> FinanceCurrency:
+    def get_currency_by_id(self, currency_id: str) -> FinanceCurrency:
         logger.info('Get currency by id')
         return FinanceCurrency.objects.get(id=currency_id)
