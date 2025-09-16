@@ -22,7 +22,6 @@ class FinanceReccuringExpenseService:
 
         for reccuring_expense in reccuring_expenses:
             have_subscription = UserSubscriptionsService(reccuring_expense.user).get_user_subscriptions()[0]['finances']
-            logger.info(have_subscription)
             if not have_subscription:
                 continue
             FinanceExpenseService(reccuring_expense.user).create_expense_for_user(

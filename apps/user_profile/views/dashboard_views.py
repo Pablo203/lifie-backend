@@ -13,7 +13,6 @@ def get_dashboard_finance_chart_info(request) -> Response:
     user = get_user_by_id(request.user.id)
 
     lang = request.GET.get('lang')
-    logger.info(lang)
 
     return ResponseService().get_success_response(
             '__RESPONSES__.FETCHED.DATA',

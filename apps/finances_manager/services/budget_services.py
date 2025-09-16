@@ -36,6 +36,18 @@ class FinanceBudgetService:
         logger.info(f'Get budget by id for user {self.user}')
         return FinanceBudget.objects.filter(id=budget_id, user=self.user)
     
+    def check_if_expenses_over_budget(
+            self,
+            category: FinanceCategory,
+            total_expenses_amount: float
+        ) -> bool:
+        try:
+            budget = FinanceBudget.objects.get(user=self.user, category=category)
+
+            return total_expenses_amount > budget.amount
+        except FinanceBudget.DoesNotExist:
+            return False
+    
     @staticmethod
     def update_budget_for_user(
         budget: FinanceBudget,

@@ -294,8 +294,6 @@ class FinanceCreditPaymentView(APIView):
             for payment in credit_payments
         ]
 
-        logger.info(credit_payments_list)
-
         page = request_data.get('page', 1)
         per_page = request_data.get('per_page', 10)
 

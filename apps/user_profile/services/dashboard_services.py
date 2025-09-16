@@ -52,7 +52,7 @@ class DashboardService:
             if month in grouped_incomes:
                 incomes_array[i] = grouped_incomes[month]
 
-        return [[expenses_array, incomes_array], months_list]
+        return [[expenses_array, incomes_array], months_list, lang]
 
     def __get_months_list(self, current_date: datetime, lang: str) -> List[str]:
         months_list = []

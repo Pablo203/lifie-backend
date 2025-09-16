@@ -15,9 +15,12 @@ from ..serializers.serializers import FinanceExpenseSerializer
 from ..models import FinanceExpense, FinanceAccount, FinanceCategory
 
 from ...utils.services import get_user_by_id, ResponseService
+from ..services.budget_services import FinanceBudgetService
 from ..services.category_services import FinanceCategoryService
 from ..services.account_services import FinanceAccountService
 from ..services.expense_service import FinanceExpenseService
+
+from ...user_profile.services.notification_services import UserNotificationService
 import logging
 
 logger = logging.getLogger('lifie_backend')
@@ -208,7 +211,7 @@ class FinanceExpensePut:
             old_account = FinanceAccountService(user).get_account_by_id(data.get('old_account_id'))
             new_account = FinanceAccountService(user).get_account_by_id(data.get('new_account_id'))
 
-            FinanceExpenseService.update_expenses_account_by_account(old_account, new_account, user)
+            FinanceExpenseService(user).update_expenses_account_by_account(old_account, new_account)
 
         except json.JSONDecodeError as ex:
             logger.error(f"Error in change_expenses_account_on_delete: {str(ex)}")
@@ -336,6 +339,24 @@ class FinanceExpenseView(APIView):
                 return Response({'detail': '__RESPONSES__.ERRORS.NOT_FOUND.ACCOUNT'}, status=404)
 
             expense = FinanceExpenseService(user).create_expense_for_user(description, category, amount, date, account)
+
+            now = datetime.now()
+
+            start_of_month = now.replace(day=1)
+            end_of_month = now.replace(day=calendar.monthrange(now.year, now.month)[1])
+
+            expenses = FinanceExpenseService(user).get_expenses_for_user_by_dates_ranges_and_category(start_of_month, end_of_month, category)
+
+            total_expenses = 0
+
+            for expense in expenses:
+                total_expenses += expense.amount
+
+            budget_crossed = FinanceBudgetService(user).check_if_expenses_over_budget(category, float(total_expenses)+float(amount))
+
+            if (budget_crossed):
+                UserNotificationService(user).create_notification('budget_limit_exceeded', category.name)
+
             return Response({'detail': '__RESPONSES__.SUCCESS.CREATED.EXPENSE', 'expense_id': expense.id}, status=201)
 
         except json.JSONDecodeError as ex:

@@ -68,8 +68,6 @@ class FinanceAccountsTransferView(APIView):
             for account_transfer in accounts_transfers
         ]
 
-        logger.info(accounts_transfers_list)
-
         page = request_data.get('page', 1)
         per_page = request_data.get('per_page', 10)
 
@@ -134,7 +132,7 @@ class FinanceAccountsTransferView(APIView):
         try:
             logger.info(f"User {request.user} accessed {request.path}")
             data = json.loads(request.body)
-            logger.info(data)
+
             account_transfer_id = data.get('id')
             date_of_transfer = data.get('date_of_transfer')
             amount = data.get('amount')
