@@ -1,16 +1,6 @@
 from django.contrib.auth.models import User
 from rest_framework.response import Response
 from typing import Any
-from lifie_backend.settings import ENCRYPTION_KEY
-from cryptography.fernet import Fernet
-
-cipher = Fernet(ENCRYPTION_KEY)
-
-def encrypt_data(data: str) -> str:
-    return cipher.encrypt(data.encode()).decode()
-
-def decrypt_data(encrypted_data: str) -> str:
-    return cipher.decrypt(encrypted_data.encode()).decode()
 
 def get_user_by_id(user_id: int) -> User:
     """
@@ -19,6 +9,11 @@ def get_user_by_id(user_id: int) -> User:
     if (user_id == ''):
         return None
     return User.objects.get(id=user_id)
+
+def get_user_by_email(email: str) -> User:
+    if email == '':
+        return None
+    return User.objects.get(email=email)
 
 class ResponseService:
     def __init__(self):

@@ -9,10 +9,7 @@ from kombu.exceptions import OperationalError
 from rest_framework_simplejwt.tokens import RefreshToken
 from lifie_backend.settings import EMAIL_HOST_USER, URL
 from ..translations import email_translations
-from ..models import EmailVerificationToken, PasswordResetToken, UserInformation
-from datetime import datetime
-from django.utils.timezone import localtime, now, timedelta
-from pytz import timezone
+from ..models import EmailVerificationToken, PasswordResetToken
 
 from ...utils.tasks import send_email_task
 import logging
@@ -24,7 +21,7 @@ class EmailService:
         pass
 
     @staticmethod
-    def send_verification_email(user: User, lang: str, expiry_time: datetime):
+    def send_verification_email(user: User, lang: str):
         logger.info(f'Send verification email for user {user}')
         email_translation = email_translations.get(lang, email_translations['pl'])
 
@@ -34,11 +31,8 @@ class EmailService:
 
         EmailVerificationToken.objects.create(
             user=user,
-            token=token,
-            expires_at=expiry_time
+            token=token
         )
-        
-        user_information = UserInformation.objects.get(user=user)
 
         EMAIL_SUBJECT = email_translation['verification_email_subject']
         FALLBACK_EMAIL_BODY = f'Hi { user.username }, Please click the link below to verify your email: https://{ URL }/verify-email/{ uid }/{ token }  Thank you!'
@@ -53,14 +47,14 @@ class EmailService:
                 EMAIL_SUBJECT,
                 FALLBACK_EMAIL_BODY,
                 EMAIL_HOST_USER,
-                [user_information.email],
+                [user.email],
                 html_message=EMAIL_BODY
             )
         except OperationalError:
             logger.error(f'Redis is down. Task submission failed for user {user}')
 
     @staticmethod
-    def send_password_reset_email(user: User, email: str, lang: str, user_timezone: str='UTC'):
+    def send_password_reset_email(user: User, email: str, lang: str):
         logger.info(f'Send password reset email for user {user}')
         email_translation = email_translations.get(lang, email_translations['pl'])
 
@@ -68,12 +62,9 @@ class EmailService:
         reset_url = f'{URL}/password-reset-confirm/{token}'
         template_name = f'password_reset_template_{lang}.html'
 
-        time_of_expiration = localtime(now() + timedelta(minutes=10), timezone(user_timezone))
-
         PasswordResetToken.objects.create(
             user=user,
-            token=token,
-            expires_at=time_of_expiration
+            token=token
         )
 
         EMAIL_SUBJECT = email_translation['password_reset_email_subject']
@@ -99,8 +90,6 @@ class EmailService:
         email_translation = email_translations.get(lang, email_translations['pl'])
 
         template_name = f'email_otp_template_{lang}.html'
-        
-        user_information = UserInformation.objects.get(user=user)
 
         EMAIL_SUBJECT = email_translation['email_otp_email_subject']
         FALLBACK_EMAIL_BODY = f'Your verification code is: {otp}'
@@ -113,7 +102,7 @@ class EmailService:
                 EMAIL_SUBJECT,
                 FALLBACK_EMAIL_BODY,
                 EMAIL_HOST_USER,
-                [user_information.email],
+                [user.email],
                 html_message=EMAIL_BODY
             )
         except OperationalError:

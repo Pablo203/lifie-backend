@@ -41,7 +41,6 @@ class UserNotification(models.Model):
     notification = models.ForeignKey(Notification, on_delete=models.CASCADE)
     is_read = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
-    extra_information = models.CharField(max_length=300, default='')
 
     def __str__(self):
         return f"{self.notification.type} for {self.user.username}: {self.notification.message.name[:20]}"

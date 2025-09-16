@@ -10,7 +10,7 @@ class UserNotificationService:
 
     def get_notifications_for_user(self) -> list[UserNotification]:
         logger.info(f'Fetch notifications for user {self.user.username}')
-        return UserNotification.objects.filter(user=self.user).order_by('-created_at')
+        return UserNotification.objects.filter(user=self.user)
 
     def get_unread_notifications_for_user(self) -> list[UserNotification]:
         logger.info(f'Fetch unread notifications for user {self.user.username}')
@@ -20,11 +20,10 @@ class UserNotificationService:
         logger.info(f'Set unread notifications as read for user {self.user.username}')
         return UserNotification.objects.filter(user=self.user, is_read=False).update(is_read=True)
     
-    def create_notification(self, notification_symbol: str, extra_info: str = '') -> UserNotification:
+    def create_notification(self, notification_symbol: str) -> UserNotification:
         logger.info(f'Create notification for user {self.user.username}')
         notification = Notification.objects.get(symbol=notification_symbol)
         return UserNotification.objects.create(
             user=self.user,
-            notification=notification,
-            extra_information=extra_info
+            notification=notification
         )

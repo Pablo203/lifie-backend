@@ -1,0 +1,17 @@
+For name fields:
+    - rename column "name" to column "encrypted_name"
+    - create migration and migrate
+    - add property and setter (see model FinanceAccount)
+    - encrypt all data with command "python manage.py encrypt_existing_accounts"
+
+For amount fields:
+    - add new column "encrypted_amount"
+    - create migration and migrate
+    - encrypt amounts with command "python manage.py encrypt_existing_amounts_(model_name)"
+    - add property and setter (see model FinanceIncome)
+    - remove old amount column
+
+
+stripe cli 
+user id with pawelrosa686@gmail.com email cus_SIaCmPXRps3hE8
+invoice id in_1RNz36FLohAvAkvQwb0vhpuo

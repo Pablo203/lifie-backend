@@ -8,7 +8,7 @@ from django.views import View
 
 from django.conf import settings
 from ...user_profile.services.notification_services import UserNotificationService
-from ...authorization.services.user_service import GetUserService
+from ...utils.services import get_user_by_email
 from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import csrf_exempt
 
@@ -17,7 +17,7 @@ from lifie_backend.settings import STRIPE_FRONTEND_REDIRECT_URL
 
 from rest_framework.views import APIView
 from rest_framework.response import Response
-from ..models import UserSubscriptions
+
 from ..services.subscriptions_services import UserSubscriptionsService, SubscriptionService
 
 stripe.api_key = settings.STRIPE_SECRET_KEY
@@ -81,51 +81,54 @@ class StripeWebhookView(View):
     def post(self, request):
         logger.info(f"User {request.user} accessed {request.path}")
         payload = request.body
+        logger.info(payload)
         sig_header = request.META.get('HTTP_STRIPE_SIGNATURE')
 
         try:
             event = stripe.Webhook.construct_event(
                 payload, sig_header, settings.STRIPE_WEBHOOK_KEY
             )
+            logger.info(event)
         except ValueError as ex:
             logger.error(f"Error in StripeWebhookView post: {str(ex)}")
             return JsonResponse({'error': '__RESPONSES__.ERRORS.INVALID_PAYLOAD'}, status=400)
         except stripe.error.SignatureVerificationError as ex:
             logger.error(f"Error in StripeWebhookView post: {str(ex)}")
             return JsonResponse({'error': '__RESPONSES__.ERRORS.INVALID_SIGNATURE'}, status=400)
-
+        
+        logger.info(event['type'])
 
         if event['type'] == 'invoice.payment_succeeded':
             session = event['data']['object']
-            user = GetUserService().get_user_by_email(session['customer_email'])
+            logger.info(session)
+
+            user = get_user_by_email(session['customer_email'])
+            logger.info(user)
 
             price_id = session['lines']['data'][0]['plan']['id']
+            logger.info(price_id)
 
-            subscription = SubscriptionService().get_subscription_by_stripe_price_id(price_id)
+            subscription_id = SubscriptionService().get_subscription_by_stripe_price_id(price_id)
             subscription_status = SubscriptionService().get_subscription_status_by_name('active')
 
-            try:
-                user_subscription = UserSubscriptionsService(user).get_user_active_subscription(subscription)
-                UserSubscriptionsService(user).update_subscription_expiration(
-                    user_subscription,
-                    datetime.fromtimestamp(int(session['created'])) + relativedelta(months=1, days=8),
-                    session['subscription']
-                )
-            except UserSubscriptions.DoesNotExist:
-                UserSubscriptionsService(user).create_user_subscription(
-                    subscription,
-                    datetime.fromtimestamp(int(session['created'])) + relativedelta(months=1, days=8),
-                    datetime.now(),
-                    subscription_status,
-                    session['subscription']
-                )
+            UserSubscriptionsService(user).create_user_subscription(
+                subscription_id,
+                datetime.fromtimestamp(int(session['created'])) + relativedelta(months=1),
+                datetime.now(),
+                subscription_status,
+                session['subscription']
+            )
+            logger.info('Subscription created')
 
-                UserNotificationService(user).create_notification('subscription_started')
+            UserNotificationService(user).create_notification('subscription_started')
+            logger.info('Subscription started')
             
         if event['type'] == 'customer.subscription.deleted':
             session = event['data']['object']
+            logger.info(session)
 
             UserSubscriptionsService.cancel_user_subscription(session['items']['data'][0]['subscription'])
+            logger.info('Subscription cancelled')
 
         return JsonResponse({'status': 'success'})
     

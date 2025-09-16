@@ -60,8 +60,6 @@ class UserLoginView(APIView):
         refresh = RefreshToken.for_user(user)
         access = refresh.access_token
 
-        UserService(user).log_last_login_time()
-
         return Response({
             'username': user.username,
             'access': str(access),
@@ -82,7 +80,6 @@ class UserRegistrationView(generics.CreateAPIView):
         password = request_data.get('password')
         password2 = request_data.get('password2')
         lang = request_data.get('lang')
-        timezone = request_data.get('timezone')
 
         if not username:
             return Response({'error': '__RESPONSES__.REQUIRED.USERNAME'}, status=400)
@@ -96,7 +93,7 @@ class UserRegistrationView(generics.CreateAPIView):
             if email_user:
                 return Response({'error': '__RESPONSES__.ERRORS.AUTHORIZATION.EMAIL_ALREADY_USED'} ,status=400)
         except User.DoesNotExist as ex:
-            logger.info(f"User don't exist in UserRegistrationView post: {str(ex)}")
+            logger.error(f"Error in UserRegistrationView post: {str(ex)}")
             pass
 
         if len(password) < 8:
@@ -117,6 +114,6 @@ class UserRegistrationView(generics.CreateAPIView):
         if not username_pattern.match(username):
             return Response({'error': '__RESPONSES__.ERRORS.AUTHORIZATION.USERNAME_DOES_NOT_MEET_REQUIREMENTS'}, status=400)
 
-        UserService.create_user(username, email, password, lang, timezone)
+        UserService.create_user(username, email, password, lang)
 
         return Response({'message'}, status=200)

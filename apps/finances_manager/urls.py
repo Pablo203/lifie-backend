@@ -1,15 +1,12 @@
 from django.urls import path
-from .views.category_views import FinanceCategoryView, FinanceCategoryGet, \
-    FinanceCategoryExpensesView, FinanceCategoryIncomesView
+from .views.category_views import FinanceCategoryView, FinanceCategoryGet
 from .views.account_views import FinanceAccountView, FinanceAccountGet, FinanceAccountPut
 from .views.expense_views import FinanceExpenseView, FinanceExpenseGet, FinanceExpensePut
 from .views.income_views import FinanceIncomeView, FinanceIncomeGet, FinanceIncomePut
 from .views.summaries_views import FinanceSummariesGet
-from .views.credit_views import FinanceCreditView, FinanceCreditGet, FinanceCreditPut, \
-    FinanceCreditPaymentView
-from .views.accounts_transfer_views import FinanceAccountsTransferView, FinanceAccountsTransferGet
+from .views.credit_views import FinanceCreditView, FinanceCreditGet, FinanceCreditPut
     
-from .views.budget_views import FinanceBudgetView, FinanceBudgetGet, FinanceBudgetHistoryGet
+from .views.budget_views import FinanceBudgetView, FinanceBudgetGet
 
 from .views.reccuring_expense_views import FinanceReccuringExpenseView, FinanceReccuringExpenseGet
 
@@ -20,8 +17,6 @@ from .views.user_preferences_views import FinanceUserPreferencesView
 urlpatterns = [
     path('user-preferences/', FinanceUserPreferencesView.as_view(), name='user_finance_preferences_view'),
     path('categories/by-id/<str:category_id>/', FinanceCategoryGet.get_user_category_by_id, name='get_category'),
-    path('categories/expenses/', FinanceCategoryExpensesView.as_view(), name='get_expenses_by_category'),
-    path('categories/incomes/', FinanceCategoryIncomesView.as_view(), name='get_incomes_by_category'),
     path('categories/by-name/<str:category_name>/', FinanceCategoryGet.get_user_category_by_name, name='get_category_by_name'),
     path('categories/', FinanceCategoryView.as_view(), name='category_view'),
 
@@ -58,7 +53,6 @@ urlpatterns = [
     path('expenses/<str:expense_id>/', FinanceExpenseGet.get_expense_from_user_by_id, name='get_expense'),
     path('expenses/', FinanceExpenseView.as_view(), name='expense_view'),
 
-    path('accounts/get_total_state/', FinanceAccountGet.get_accounts_states, name='get_total_state'),
     path('accounts/exclude-from-balance/', FinanceAccountPut.update_account_exclude_from_total_balance, name='change_exclude'),
     path('accounts/by-id/<str:account_id>/', FinanceAccountGet.get_account_from_user_by_id, name='get_account'),
     path('accounts/by-name/<str:account_name>/', FinanceAccountGet.get_user_account_by_name, name='get_account_by_name'),
@@ -69,8 +63,6 @@ urlpatterns = [
     path('budgets/', FinanceBudgetView.as_view(), name='budget_view'),
 
     path('credits/paid-for-month/mark/', FinanceCreditPut.mark_credits_as_paid_for_month, name='mark_credits_as_paid'),
-    path('credits/payments/', FinanceCreditPaymentView.as_view(), name='get_credit_payments'),
-    path('credits/details/', FinanceCreditGet.get_credits_data, name='filter_credits_by_ids'),
     path('credits/<str:credit_id>/', FinanceCreditGet.get_credit_from_user_by_id, name='get_credit'),
     path('credits/', FinanceCreditView.as_view(), name='credit_view'),
 
@@ -82,15 +74,7 @@ urlpatterns = [
     path('reccuring-expenses/<str:reccuring_expense_id>/', FinanceReccuringExpenseGet.get_reccuring_expense_from_user_by_id, name='get_reccuring_expense'),
     path('reccuring-expenses/', FinanceReccuringExpenseView.as_view(), name='reccuring_expenses_view'),
 
-    path('accounts-transfers/<str:account_transfer_id>/', FinanceAccountsTransferGet.get_user_account_transfer_by_id, name='get_account_transfer'),
-    path('accounts-transfers/', FinanceAccountsTransferView.as_view(), name='accounts_transfers_view'),
-
     path('dropdowns/categories/', FinanceCategoryGet.get_user_categories, name='get_user_categories'),
     path('dropdowns/accounts/', FinanceAccountGet.get_user_accounts, name='get_user_accounts'),
-    path('dropdowns/days-of-month/', FinanceCreditGet.get_days_of_month, name='get_days_of_month'),
-
-    path('details/account/<str:account_id>/', FinanceAccountGet.get_user_account_details, name='get_user_account_details'),
-    path('details/budget/', FinanceBudgetHistoryGet.as_view(), name='get_user_budget_history'),
-    path('details/category/<str:category_id>/', FinanceCategoryGet.get_user_category_details, name='get_user_category_details'),
-    path('details/credit/<str:credit_id>/', FinanceCreditGet.get_user_credit_details, name='get_user_credit_detail')
+    path('dropdowns/days-of-month/', FinanceCreditGet.get_days_of_month, name='get_days_of_month')
 ]

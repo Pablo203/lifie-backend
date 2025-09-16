@@ -1,8 +1,7 @@
 from django.contrib import admin
-from .models import EmailVerificationToken, PasswordResetToken, TwoFactorAuthorizationOption, User2FA, OTP, UserInformation
+from .models import EmailVerificationToken, PasswordResetToken, TwoFactorAuthorizationOption, User2FA, OTP
 
 # Register your models here.
-admin.site.register(UserInformation)
 admin.site.register(EmailVerificationToken)
 admin.site.register(PasswordResetToken)
 admin.site.register(TwoFactorAuthorizationOption)

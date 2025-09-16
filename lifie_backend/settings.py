@@ -26,7 +26,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = config('DJANGO_SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 ALLOWED_HOSTS = [
     '127.0.0.1',
@@ -38,7 +38,6 @@ ALLOWED_HOSTS = [
     'lifie.adminhost.pl'
 ]
 
-ADMIN_NAME = 'a4ch3r'
 
 # Application definition
 
@@ -203,8 +202,6 @@ CELERY_ACCEPT_CONTENT = ['application/json']
 CELERY_RESULT_SERIALIZER = 'json'
 CELERY_TASK_SERIALIZER = 'json'
 CELERY_BEAT_SCHEDULER = 'django_celery_beat.schedulers:DatabaseScheduler'
-
-ENCRYPTION_KEY = f"{config('ENCRYPTION_KEY')}=".encode()
 
 CACHES = {
     'default': {

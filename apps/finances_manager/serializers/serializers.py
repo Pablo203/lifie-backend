@@ -1,7 +1,7 @@
 from rest_framework import serializers
 from ..models import FinanceCategory, FinanceIncome, \
     FinanceAccount, FinanceExpense, FinanceBudget, FinanceCredit, \
-    FinanceReccuringExpense, FinanceAccountsTransfer
+    FinanceReccuringExpense
 
 class FinanceCategorySerializer(serializers.ModelSerializer):
     class Meta:
@@ -37,8 +37,3 @@ class FinanceReccuringExpenseSerializer(serializers.ModelSerializer):
     class Meta:
         model = FinanceReccuringExpense
         fields = ['amount', 'name', 'account', 'category', 'day_of_month_to_charge', 'is_active']
-
-class FinanceAccountsTransferSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = FinanceAccountsTransfer
-        fields = ['from_account', 'to_account', 'date_of_transfer', 'amount']

@@ -46,7 +46,6 @@ class PasswordResetRequestView(APIView):
         request_data = request.data
         email = request_data.get('email')
         lang = request_data.get('lang')
-        timezone = request_data.get('timezone')
 
         if not email:
             return Response({'error': '__RESPONSES__.ERRORS.REQUIRED.EMAIL'}, status=status.HTTP_400_BAD_REQUEST)
@@ -56,7 +55,7 @@ class PasswordResetRequestView(APIView):
             logger.error(f"Error in PasswordResetRequestView post: {str(ex)}")
             return Response({'error': '__RESPONSES__.ERRORS.AUTHORIZATION.WRONG_EMAIL'}, status=status.HTTP_400_BAD_REQUEST)
 
-        EmailService.send_password_reset_email(user, email, lang, timezone)
+        EmailService.send_password_reset_email(user, email, lang)
         
         return Response({'message': '__RESPONSES__.SUCCESS.AUTHORIZATION.PASSWORD_RESET_EMAIL_SENT'}, status=status.HTTP_200_OK)
 

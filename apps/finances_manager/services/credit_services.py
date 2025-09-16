@@ -1,4 +1,4 @@
-from ..models import FinanceCredit, FinanceAccount, FinanceCategory, FinanceCreditPayment
+from ..models import FinanceCredit, FinanceAccount, FinanceCategory
 from .expense_service import FinanceExpenseService
 from django.contrib.auth.models import User
 from datetime import datetime
@@ -19,10 +19,6 @@ class FinanceCreditService:
             return query.order_by(*order_fields)
 
         return query
-    
-    def filter_credits_for_user_by_id(self, credits_ids: list[str]) -> list[FinanceCredit]:
-        logger.info(f'Filter credits for user {self.user} by id')
-        return FinanceCredit.objects.filter(user=self.user, id__in=credits_ids)
     
     def create_credit_for_user(
         self,
@@ -56,33 +52,20 @@ class FinanceCreditService:
         logger.info(f'Mark credits as paid for user {self.user}')
         finance_credits = FinanceCredit.objects.filter(id__in=credits_ids, user=self.user)
 
-        updated_credits = []
+        updated_count = finance_credits.update(
+            is_paid_for_month=True,
+            payments_left=F('payments_left') - 1
+        )
 
         for credit in finance_credits:
-            if credit.is_paid_for_month:
-                continue
-            expense = FinanceExpenseService(credit.user).create_expense_for_user(
+            FinanceExpenseService(credit.user).create_expense_for_user(
                 credit.name,
                 credit.category,
                 credit.amount,
                 datetime.now(),
-                credit.account,
+                credit.account
             )
-            FinanceCreditPayment.objects.create(
-                user=self.user,
-                credit=credit,
-                expense=expense,
-                date_of_payment=datetime.now()
-            )
-            credit.is_paid_for_month=True
-            credit.payments_left = credit.payments_left - 1
-            credit.save()
-            updated_credits.append(credit)
-
-        return updated_credits
-    
-    def get_credit_payments(self, credit: FinanceCredit) -> list[FinanceCreditPayment]:
-        return FinanceCreditPayment.objects.filter(user=self.user, credit=credit)
+        return updated_count
     
     def delete_paid_credits(self, credits_ids: list[str]) -> None:
         logger.info(f'Delete paid credits for user {self.user}')
@@ -133,15 +116,3 @@ class FinanceCreditService:
     def set_paid_for_month_to_false() -> list[FinanceCredit]:
         logger.info('Set paid to false for month')
         return FinanceCredit.objects.all().update(is_paid_for_month=False)
-    
-class FinanceCreditPaymentService:
-    def __init__(self, user: User) -> None:
-        self.user = user
-
-    def get_credit_payments_for_user(self, credit: FinanceCredit, order_fields:  list[str] | None = None) -> list[FinanceCreditPayment]:
-        logger.info(f'Get credit payments for user {self.user}')
-        query = FinanceCreditPayment.objects.filter(user=self.user, credit=credit)
-        if order_fields is not None:
-            return query.order_by(*order_fields)
-
-        return query

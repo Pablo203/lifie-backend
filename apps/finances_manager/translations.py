@@ -69,21 +69,3 @@ credits_translations = {
         "credit_reminder_email_subject": "Credits payments reminder"
     }
 }
-
-account_details_translations = {
-    "pl": {
-        "remaining_accounts": "Pozostałe konta"
-    },
-    "en": {
-        "remaining_accounts": "Remaining accounts"
-    }
-}
-
-category_details_translations = {
-    "pl": {
-        "remaining_categories": "Pozostałe kategorie",
-    },
-    "en": {
-        "remaining_categories": "Remaining categories",
-    }
-}

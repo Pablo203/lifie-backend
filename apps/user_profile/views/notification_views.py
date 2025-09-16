@@ -34,8 +34,7 @@ class NotificationView(APIView):
                 'type': user_notification.notification.type.name,
                 'message': user_notification.notification.message.translation_text,
                 'title': user_notification.notification.title.translation_text,
-                'date': user_notification.created_at,
-                'extra_info': user_notification.extra_information
+                'date': user_notification.created_at
             } for user_notification in user_notifications
         ]
 

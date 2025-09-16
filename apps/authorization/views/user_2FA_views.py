@@ -9,7 +9,7 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from ..models import TwoFactorAuthorizationOption, UserInformation
+from ..models import TwoFactorAuthorizationOption
 from ..services.user_service import GetUserService
 from ..services.user_2FA_service import User2FAService
 import logging
@@ -93,8 +93,7 @@ class TOPTView(APIView):
         user = GetUserService().get_user_by_id(request.user.id)
         secret = User2FAService(user).generate_topt_secret()
         totp = pyotp.TOTP(secret)
-        email = GetUserService().get_user_email(user)
-        qr_code_data = totp.provisioning_uri(email, issuer_name='Lifie')
+        qr_code_data = totp.provisioning_uri(user.email, issuer_name='Lifie')
 
         qr = qrcode.make(qr_code_data)
         buffer = BytesIO()
