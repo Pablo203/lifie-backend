@@ -2,6 +2,7 @@ from celery import shared_task
 from celery.schedules import crontab
 from collections import defaultdict
 from datetime import timedelta
+
 import logging
 
 from django.template.loader import render_to_string
@@ -10,11 +11,12 @@ from django.utils.timezone import now
 from lifie_backend.celery import app
 from lifie_backend.settings import EMAIL_HOST_USER
 
+from ..authorization.services.user_service import GetUserService
+from .services.budget_services import FinanceBudgetService, FinanceBudgetHistoryService
 from .services.credit_services import FinanceCreditService
 from .services.reccuring_expense_services import FinanceReccuringExpenseService
 from .translations import credits_translations
 from ..utils.tasks import send_email_task
-from ..utils.services import get_user_by_email
 from ..user_profile.services.user_profile_services import UserPreferencesService
 from ..subscriptions.services.subscriptions_services import UserSubscriptionsService
 
@@ -27,10 +29,11 @@ def send_credit_payment_reminder() -> None:
 
     grouped_credits = defaultdict(list)
     for credit in credits:
-        grouped_credits[credit.user.email].append(credit)
+        email = GetUserService().get_user_email(credit.user)
+        grouped_credits[email].append(credit)
 
     for email, credits in grouped_credits.items():
-        user = get_user_by_email(email)
+        user = GetUserService().get_user_by_email(email)
         have_subscription = UserSubscriptionsService(user).get_user_subscriptions()[0]['finances']
 
         if not have_subscription:
@@ -67,6 +70,18 @@ def reset_payments_for_credits_on_new_month() -> None:
 def create_reccuring_expenses() -> None:
     FinanceReccuringExpenseService.create_reccuring_expenses()
 
+@shared_task
+def create_budget_histories() -> None:
+    budgets = FinanceBudgetService.get_all_budgets()
+
+    for budget in budgets:
+        FinanceBudgetHistoryService(budget.user).create_budget_history_for_user(
+            amount=budget.amount,
+            category=budget.category,
+            budget=budget
+        )
+
+
 app.conf.beat_schedule = {
     'send-credit-payment-remainder': {
         'task': 'apps.finances_manager.tasks.send_credit_payment_reminder',
@@ -79,5 +94,9 @@ app.conf.beat_schedule = {
     'create-reccuring-expenses': {
         'task': 'apps.finances_manager.tasks.create_reccuring_expenses',
         'schedule': crontab(minute=0, hour=0)
+    },
+    'create-budget-histories': {
+        'task': 'apps.finances_manager.tasks.create_budget_histories',
+        'schedule': crontab(minute='*/1')
     }
 }

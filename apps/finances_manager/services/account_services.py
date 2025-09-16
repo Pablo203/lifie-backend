@@ -1,4 +1,4 @@
-from ..models import FinanceAccount
+from ..models import FinanceAccount, FinanceExpense, FinanceIncome, FinanceAccountsTransfer
 from django.contrib.auth.models import User
 import logging
 
@@ -8,7 +8,7 @@ class FinanceAccountService:
     def __init__(self, user: User) -> None:
         self.user = user
 
-    def get_accounts_for_user(self, order_fields: list[str] | None = None,) -> list[FinanceAccount]:
+    def get_accounts_for_user(self, order_fields: list[str] | None = None) -> list[FinanceAccount]:
         logger.info(f'Fetch accounts for user {self.user}')
         query = FinanceAccount.objects.filter(user=self.user)
 
@@ -19,6 +19,24 @@ class FinanceAccountService:
     def filter_account_by_id(self, account_id: str) -> list[FinanceAccount]:
         logger.info(f'Filter account by id for user {self.user}')
         return FinanceAccount.objects.filter(id=account_id, user=self.user)
+    
+    def get_accounts_state(self) -> float:
+        user_accounts = FinanceAccount.objects.filter(user=self.user, exclude_from_total_balance=False)
+
+        total_expenses = 0
+        total_incomes = 0
+
+        for account in user_accounts:
+            expenses = FinanceExpense.objects.filter(user=self.user, account=account)
+            incomes = FinanceIncome.objects.filter(user=self.user, account=account)
+
+            for expense in expenses:
+                total_expenses += expense.amount
+            
+            for income in incomes:
+                total_incomes += income.amount
+
+        return total_incomes - total_expenses
     
     def get_account_by_id(self, account_id: str) -> FinanceAccount:
         logger.info(f'Get account by id for user {self.user}')
@@ -38,6 +56,29 @@ class FinanceAccountService:
         for account in accounts:
             account.exclude_from_total_balance = not account.exclude_from_total_balance
             account.save()
+
+    def get_account_state(self, account: FinanceAccount) -> float:
+        expenses = FinanceExpense.objects.filter(user=self.user, account=account)
+        incomes = FinanceIncome.objects.filter(user=self.user, account=account)
+        transfers_from = FinanceAccountsTransfer.objects.filter(user=self.user, from_account=account)
+        transfers_to = FinanceAccountsTransfer.objects.filter(user=self.user, to_account=account)
+
+        total_expenses = 0
+        total_incomes = 0
+
+        for expense in expenses:
+            total_expenses += expense.amount
+        
+        for transfer_from in transfers_from:
+            total_expenses += transfer_from.amount
+
+        for income in incomes:
+            total_incomes += income.amount
+
+        for transfer_to in transfers_to:
+                total_incomes += transfer_to.amount
+
+        return total_incomes - total_expenses
 
     def create_account_for_new_user(self, lang: str) -> FinanceAccount:
         logger.info(f'Create account for new user {self.user}')

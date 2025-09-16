@@ -1,3 +1,4 @@
+from datetime import date
 import json
 
 from rest_framework.decorators import api_view
@@ -14,7 +15,15 @@ from ..serializers.serializers import FinanceAccountSerializer
 from ..serializers.serializers_dropdowns import FinanceAccountDropdownSerializer
 
 from ...utils.services import get_user_by_id, ResponseService
+
 from ..services.account_services import FinanceAccountService
+from ..services.expense_service import FinanceExpenseService
+from ..services.income_services import FinanceIncomeService
+
+from ...user_profile.services.user_profile_services import UserPreferencesService
+
+from ..translations import account_details_translations
+
 import logging
 
 logger = logging.getLogger('lifie_backend')
@@ -27,13 +36,9 @@ class FinanceAccountGet:
     @api_view(['GET'])
     def get_user_accounts(request) -> Response:
         logger.info(f"User {request.user} accessed {request.path}")
-        try:
-            user_id = request.user.id
-            user = get_user_by_id(user_id)
-            accounts = FinanceAccountService(user).get_accounts_for_user()
-        except FinanceAccount.DoesNotExist as ex:
-            logger.error(f"Error in get_user_accounts: {str(ex)}")
-            return ResponseService().get_error_response('__RESPONSES__.ERRORS.NOT_FOUND.ACCOUNT')
+        user_id = request.user.id
+        user = get_user_by_id(user_id)
+        accounts = FinanceAccountService(user).get_accounts_for_user()
 
         serializer_data = FinanceAccountDropdownSerializer(accounts, many=True).data
         return ResponseService().get_success_response('__RESPONSES__.FETCHED.ACCOUNTS', serializer_data)
@@ -68,6 +73,51 @@ class FinanceAccountGet:
         serializer_data = FinanceAccountSerializer(account, many=True).data
         return ResponseService().get_success_response('__RESPONSES__.FETCHED.ACCOUNT', serializer_data)
     
+    @staticmethod
+    @api_view(['GET'])
+    def get_accounts_states(request) -> Response:
+        logger.info(f"User {request.user} accessed {request.path}")
+        user = get_user_by_id(request.user.id)
+        state = FinanceAccountService(user).get_accounts_state()
+
+        return ResponseService().get_success_response('__RESPONSES__.FETCHED.ACCOUNT', state)
+    
+    @staticmethod
+    @api_view(['GET'])
+    def get_user_account_details(request, account_id: str) -> Response:
+        logger.info(f"User {request.user} accessed {request.path}")
+        try:
+            user_id = request.user.id
+            user = get_user_by_id(user_id)
+            finance_account_service = FinanceAccountService(user)
+            account = finance_account_service.get_account_by_id(account_id)
+        except FinanceAccount.DoesNotExist as ex:
+            logger.error(f"Error in get_user_account_details: {str(ex)}")
+            return ResponseService().get_error_response('__RESPONSES__.ERRORS.NOT_FOUND.ACCOUNT')
+        
+        user_prefrences = UserPreferencesService(user).get_user_preferences()
+        lang = user_prefrences.preferences['language']
+        first_day = date.today().replace(day=1)
+        last_day = date.today()
+
+        account_details_translation = account_details_translations.get(lang, account_details_translations['pl'])
+
+        finance_income_service = FinanceIncomeService(user)
+        finance_expense_service = FinanceExpenseService(user)
+        data_to_return = {}
+
+        data_to_return['state'] = finance_account_service.get_account_state(account)
+        data_to_return['expenses'] = finance_expense_service.get_total_expenses_for_user_by_dates_and_account(first_day, last_day, account)
+        data_to_return['incomes'] = finance_income_service.get_total_incomes_for_user_by_dates_and_account(first_day, last_day, account)
+
+
+        data_to_return['percentage_expense'] = finance_expense_service.get_percentage_expense_for_account_from_total_in_dates_ranges(first_day, last_day, account)
+        data_to_return['percentage_income'] = finance_income_service.get_percentage_income_for_account_from_total_in_dates_ranges(first_day, last_day, account)
+
+        data_to_return['remaining_accounts_name'] = account_details_translation['remaining_accounts']
+
+        return ResponseService().get_success_response('__RESPONSES__.FETCHED.ACCOUNTS', data_to_return)
+
 class FinanceAccountPut:
     def __init__(self) -> None:
         pass
@@ -101,14 +151,17 @@ class FinanceAccountView(APIView):
 
         if order_fields is not None:
             order_fields = order_fields.split(', ')
+
+        account_service = FinanceAccountService(user)
         
-        accounts = FinanceAccountService(user).get_accounts_for_user(order_fields)
+        accounts = account_service.get_accounts_for_user(order_fields)
         accounts_list = [
             {
                 'id': account.id,
                 'name': account.name,
                 'exclude_from_total_balance': account.exclude_from_total_balance,
-                'color': account.color
+                'color': account.color,
+                'state':  account_service.get_account_state(account)
             } for account in accounts
         ]
 

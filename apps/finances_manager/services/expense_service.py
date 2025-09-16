@@ -55,6 +55,85 @@ class FinanceExpenseService:
             return query.order_by(*order_fields)
         return query
     
+    def get_total_expenses_for_user_by_dates_and_category(
+        self,
+        date_from: datetime,
+        date_to: datetime,
+        category: FinanceCategory,
+    ) -> float:
+        logger.info(f'Get total expenses by dates ranges and category for user {self.user}')
+        expenses = FinanceExpense.objects.filter(user=self.user, date__range=[date_from, date_to], category=category)
+
+        total_expenses = 0
+
+        for expense in expenses:
+            total_expenses += expense.amount
+
+        return total_expenses
+    
+    def get_percentage_expense_for_category_from_total_in_dates_ranges(
+        self,
+        date_from: datetime,
+        date_to: datetime,
+        category: FinanceCategory,
+    ) -> float:
+        logger.info(f'Get percentage income by dates ranges and category for user {self.user}')
+        expenses_from_month = FinanceExpense.objects.filter(user=self.user, date__range=[date_from, date_to])
+
+        total_expense_for_category = 0
+        total_expense_for_rest = 0
+
+        for expense in expenses_from_month:
+            if expense.category == category:
+                total_expense_for_category += expense.amount
+            else:
+                total_expense_for_rest += expense.amount
+
+        if ((total_expense_for_category + total_expense_for_rest) == 0):
+            return 0
+
+        return total_expense_for_category / (total_expense_for_category + total_expense_for_rest) * 100
+    
+    def get_total_expenses_for_user_by_dates_and_account(
+        self,
+        date_from: datetime,
+        date_to: datetime,
+        account: FinanceAccount,
+    ) -> float:
+        logger.info(f'Get total expenses by dates ranges and account for user {self.user}')
+        expenses = FinanceExpense.objects.filter(user=self.user, date__range=[date_from, date_to], account=account)
+
+        total_expenses = 0
+
+        for expense in expenses:
+            total_expenses += expense.amount
+
+        return total_expenses
+    
+    def get_percentage_expense_for_account_from_total_in_dates_ranges(
+        self,
+        date_from: datetime,
+        date_to: datetime,
+        account: FinanceAccount,
+    ) -> float:
+        logger.info(f'Get percentage income by dates ranges and account for user {self.user}')
+        expenses_from_month = FinanceExpense.objects.filter(user=self.user, date__range=[date_from, date_to])
+
+        total_expense_for_account = 0
+        total_expense_for_rest = 0
+
+        for expense in expenses_from_month:
+            if expense.account == account:
+                total_expense_for_account += expense.amount
+            else:
+                total_expense_for_rest += expense.amount
+
+        if ((total_expense_for_account + total_expense_for_rest) == 0):
+            return 0
+
+        return total_expense_for_account / (total_expense_for_account + total_expense_for_rest) * 100
+
+    
     def get_expenses_for_user_by_account(self, account: FinanceAccount) -> list[FinanceExpense]:
         logger.info(f'Get expenses by account for user {self.user}')
         return FinanceExpense.objects.filter(user=self.user, account=account)
@@ -69,10 +148,19 @@ class FinanceExpenseService:
         category: FinanceCategory,
         amount: float,
         date: datetime,
-        account: FinanceAccount
+        account: FinanceAccount,
+        is_reccuring_expense: bool = False,
     ) -> FinanceExpense:
         logger.info(f'Create expense for user {self.user}')
-        return FinanceExpense.objects.create(user=self.user, description=description, category=category, amount=amount, date=date, account=account)
+        return FinanceExpense.objects.create(
+            user=self.user,
+            description=description,
+            category=category,
+            amount=amount,
+            date=date,
+            account=account,
+            is_reccuring_expense=is_reccuring_expense,
+        )
 
     def get_expense_list_by_id(self, expense_id: str) -> list[FinanceExpense]:
         logger.info(f'Get expense list by id for user {self.user}')

@@ -3,6 +3,11 @@ from django.contrib.auth.models import User
 from django.utils.http import urlsafe_base64_decode
 from django.utils.encoding import force_str
 
+from django.utils.timezone import localtime, now, timedelta
+from pytz import timezone
+
+from ..models import UserInformation
+
 from .email_service import EmailService
 from typing import Union
 import logging
@@ -26,22 +31,30 @@ class GetUserService:
     
     def get_user_by_email(self, email):
         logger.info('Get user by email')
-        return User.objects.get(email=email)
+        user_informations = UserInformation.objects.all()
+        for user_information in user_informations:
+            if user_information.email == email:
+                return user_information.user
+            
+        raise User.DoesNotExist
 
     def get_user_by_username(self, username: str):
         logger.info('Get user by username')
         return User.objects.get(username=username)
+    
+    def get_user_email(self, user: User) -> str:
+        user_information = UserInformation.objects.get(user=user)
+        return user_information.email
 
 class UserService:
     def __init__(self, user: User) -> None:
         self.user = user
 
     @staticmethod
-    def create_user(username: str, email: str, password: str, lang: str) -> User:
+    def create_user(username: str, email: str, password: str, lang: str, user_timezone: str='UTC') -> User:
         logger.info('Create user')
         user = User.objects.create(
-            username=username,
-            email=email
+            username=username
         )
 
         user.is_active = False
@@ -49,9 +62,22 @@ class UserService:
 
         user.save()
 
-        EmailService.send_verification_email(user, lang)
+        user_information = UserInformation.objects.create(
+            user=user
+        )
+
+        user_information.email = email
+        user_information.save()
+
+        expiry_time = localtime(now() + timedelta(days=1), timezone(user_timezone))
+
+        EmailService.send_verification_email(user, lang, expiry_time)
 
         return user
+    
+    def log_last_login_time(self):
+        self.user.last_login = now()
+        self.user.save()
     
     def activate_user(self):
         logger.info('Activate user')

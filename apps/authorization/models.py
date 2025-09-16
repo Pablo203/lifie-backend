@@ -2,14 +2,28 @@ from django.db import models
 from django.contrib.auth.models import User
 from django.utils.timezone import now, timedelta
 import uuid
+from ..utils.services import encrypt_data, decrypt_data
 
-# Create your models here.
+class UserInformation(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False, unique=True)
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    encrypted_email = models.TextField(default='')
+
+    @property
+    def email(self):
+        return decrypt_data(self.encrypted_email)
+    
+    @email.setter
+    def email(self, value):
+        self.encrypted_email = encrypt_data(value)
+
+
 class EmailVerificationToken(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False, unique=True)
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     token = models.CharField(max_length=750)
     created_at = models.DateTimeField(auto_now_add=True)
-    expires_at = models.DateTimeField(default=now() + timedelta(days=3, hours=2))
+    expires_at = models.DateTimeField()
 
     def is_valid(self):
         return now() < self.expires_at
@@ -19,7 +33,7 @@ class PasswordResetToken(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     token = models.CharField(max_length=750)
     created_at = models.DateTimeField(auto_now_add=True)
-    expires_at = models.DateTimeField(default=now() + timedelta(days=3, hours=2))
+    expires_at = models.DateTimeField()
 
     def is_valid(self):
         return now() < self.expires_at

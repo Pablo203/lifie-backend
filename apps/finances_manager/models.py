@@ -1,5 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import User
+import decimal
 import django.utils.timezone
 import uuid
 
@@ -14,7 +15,7 @@ class FinanceCategory(models.Model):
     
 class FinanceAccount(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False, unique=True)
-    name = models.CharField(max_length=100)
+    name = models.CharField(max_length=300)
     exclude_from_total_balance = models.BooleanField(default=False)
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='accounts')
     color = models.CharField(max_length=18)
@@ -32,7 +33,7 @@ class FinanceIncome(models.Model):
     amount = models.DecimalField(decimal_places=2, max_digits=9)
 
     def __str__(self) -> str:
-        return f'{self.user} - {self.category.name} - {self.amount}'
+        return f'{self.user} - {self.category.name}'
     
 class FinanceExpense(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False, unique=True)
@@ -42,9 +43,10 @@ class FinanceExpense(models.Model):
     account = models.ForeignKey(FinanceAccount, on_delete=models.CASCADE)
     date = models.DateField(default=django.utils.timezone.now)
     amount = models.DecimalField(decimal_places=2, max_digits=9)
+    is_reccuring_expense = models.BooleanField(default=False)
 
     def __str__(self) -> str:
-        return f'{self.user} - {self.category.name} - {self.amount}'
+        return f'{self.user} - {self.category.name}'
     
 class FinanceBudget(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False, unique=True)
@@ -53,7 +55,19 @@ class FinanceBudget(models.Model):
     amount = models.DecimalField(decimal_places=2, max_digits=9)
 
     def __str__(self) -> str:
-        return f'{self.user} - {self.category.name} - {self.amount}'
+        return f'{self.user} - {self.category.name}'
+    
+class FinanceBudgetHistory(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False, unique=True)
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='budget_history')
+    category = models.ForeignKey(FinanceCategory, on_delete=models.CASCADE)
+    budget = models.ForeignKey(FinanceBudget, on_delete=models.CASCADE)
+    amount = models.DecimalField(decimal_places=2, max_digits=9)
+    month = models.IntegerField()
+    year = models.IntegerField()
+
+    def __str__(self) -> str:
+        return f'{self.user} - {self.category.name} for period {str(self.month).zfill(2)}.{self.year}'
     
 class FinanceUserPreferences(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False, unique=True)
@@ -78,6 +92,16 @@ class FinanceCredit(models.Model):
     def __str__(self) -> str:
         return f'{self.user.username} - {self.name} - day to charge {self.day_of_month_to_charge}'
     
+class FinanceCreditPayment(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False, unique=True)
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='finances_credit_payments')
+    credit = models.ForeignKey(FinanceCredit, on_delete=models.CASCADE, null=True)
+    expense = models.ForeignKey(FinanceExpense, on_delete=models.CASCADE, null=True)
+    date_of_payment = models.DateField()
+
+    def __str__(self) -> str:
+        return f'Credit {self.credit.name} for user {self.user.username} paid {self.date_of_payment}'
+
 class FinanceReccuringExpense(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False, unique=True)
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='finances_reccuring_expenses')
@@ -90,3 +114,14 @@ class FinanceReccuringExpense(models.Model):
 
     def __str__(self) -> str:
         return f'{self.user.username} - {self.name} - day to charge {self.day_of_month_to_charge}'
+    
+class FinanceAccountsTransfer(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False, unique=True)
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='finances_accounts_transfers')
+    from_account = models.ForeignKey(FinanceAccount, on_delete=models.SET_NULL, null=True, default=None, related_name='finances_accounts_transfers_account_from')
+    to_account = models.ForeignKey(FinanceAccount, on_delete=models.SET_NULL, null=True, default=None, related_name='finances_accounts_transfers_account_to')
+    date_of_transfer = models.DateField(default=django.utils.timezone.now)
+    amount = models.DecimalField(decimal_places=2, max_digits=9)
+
+    def __str__(self) -> str:
+        return f'Transfer from account {self.from_account} to {self.to_account} for {self.user} - {self.date_of_transfer}'

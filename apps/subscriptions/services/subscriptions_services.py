@@ -24,6 +24,15 @@ class UserSubscriptionsService:
             subscription_info[subscription.subscription_type_id.name] = is_user_subscription
 
         return [subscription_info]
+    
+    def get_user_active_subscription(self, subscription: Subscription) -> UserSubscriptions:
+        subscription_status = SubscriptionService().get_subscription_status_by_name('active')
+        return UserSubscriptions.objects.get(
+            user=self.user,
+            subscription_id=subscription,
+            subscription_status=subscription_status,
+            subscription_expires__gt=datetime.now()
+        )
 
     def get_user_subscriptions_for_table(self) -> UserSubscriptions:
         logger.info(f'Fetch user subscriptions for table for user {self.user.username}')
@@ -102,6 +111,11 @@ class UserSubscriptionsService:
             subscription_status=subscription_status,
             is_trial=True
         )
+    
+    def update_subscription_expiration(self, user_subscription: UserSubscriptions, expiration: datetime, stripe_subscription_id: str) -> UserSubscriptions:
+        user_subscription.subscription_expires = expiration
+        user_subscription.stripe_subscription_id = stripe_subscription_id
+        return user_subscription
 
     @staticmethod
     def cancel_user_subscription(stripe_subscription_id: str) -> Subscription:

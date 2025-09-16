@@ -1,5 +1,5 @@
 import calendar
-from datetime import datetime, timedelta
+from datetime import datetime
 import json
 
 from rest_framework.decorators import api_view
@@ -14,7 +14,7 @@ from ..models import FinanceCategory, FinanceBudget
 
 from ..serializers.serializers import FinanceBudgetSerializer
 
-from ..services.budget_services import FinanceBudgetService
+from ..services.budget_services import FinanceBudgetService, FinanceBudgetHistoryService
 from ..services.category_services import FinanceCategoryService
 from ..services.expense_service import FinanceExpenseService
 from ...utils.services import get_user_by_id, ResponseService
@@ -202,3 +202,80 @@ class FinanceBudgetView(APIView):
         except Exception as ex:
             logger.error(f"Error in FinanceBudgetView delete: {str(ex)}")
             return Response({'detail': str(ex)}, status=400)
+        
+@method_decorator(csrf_exempt, name='dispatch')
+class FinanceBudgetHistoryGet(APIView):
+    def get(self, request) -> Response:
+        logger.info(f"User {request.user} accessed {request.path}")
+        request_data = request.GET
+        budget_id = request_data.get('budget_id')
+        try:
+            user = get_user_by_id(request.user.id)
+            budget = FinanceBudgetService(user).get_budget_by_id(budget_id)[0]
+        except FinanceBudget.DoesNotExist as ex:
+            logger.error(f"Error in get_budget_history_for_budget: {str(ex)}")
+            return ResponseService().get_error_response('__RESPONSES__.ERRORS.NOT_FOUND.BUDGET')
+
+        order_fields = request_data.get('order_fields')
+
+        if order_fields is not None:
+            order_fields = order_fields.split(', ')
+
+        budgets_history = FinanceBudgetHistoryService(user).get_budget_histories_for_user(budget, order_fields)
+        
+        budgets_list = []
+
+        for budget in budgets_history:
+            year, month = budget.year, budget.month
+            first_day = datetime(year, month, 1)
+            last_day = datetime(year, month, calendar.monthrange(year, month)[1])
+
+
+            expenses = FinanceExpenseService(user).get_expenses_for_user_by_dates_ranges_and_category(first_day, last_day, budget.category)
+            total_expenses = 0
+            for expense in expenses:
+                total_expenses += expense.amount
+
+            percentage = 0
+            if total_expenses != 0 and budget.amount != 0:
+                percentage = round((total_expenses / budget.amount) * 100, 1)
+
+            budgets_list.append({
+                'id': budget.id,
+                'date': f'{str(month).zfill(2)}-{year}',
+                'category': budget.category.name,
+                'amount': budget.amount,
+                'progress': percentage
+            })
+
+        if order_fields is None:
+            budgets_list = sorted(budgets_list, key=lambda x: tuple(map(int, x["date"].split("-")))[::-1], reverse=True)
+
+    
+        page = request_data.get('page', 1)
+        per_page = request_data.get('per_page', 10)
+
+        paginator = Paginator(budgets_list, per_page)
+
+        try:
+            budgets_page = paginator.page(page)
+        except PageNotAnInteger:
+            budgets_page = paginator.page(1)
+        except EmptyPage:
+            budgets_page = paginator.page(paginator.num_pages)
+
+        return Response({
+                'status': 200,
+                'statusText': 'Success',
+                'message': '__RESPONSES__.SUCCESS.FETCHED.BUDGETS',
+                'errorMessage': '',
+                'data': budgets_page.object_list,
+                'pagination': {
+                    'current_page': budgets_page.number,
+                    'total_pages': paginator.num_pages,
+                    'total_items': paginator.count,
+                    'items_per_page': paginator.per_page,
+                    'has_next': budgets_page.has_next(),
+                    'has_previous': budgets_page.has_previous()
+                }
+            })

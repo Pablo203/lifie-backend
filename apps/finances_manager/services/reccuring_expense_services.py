@@ -16,12 +16,13 @@ class FinanceReccuringExpenseService:
     @staticmethod
     def create_reccuring_expenses() -> None:
         logger.info(f'Create expenses from reccuring expenses')
-        current_day_of_month = now() + timedelta(weeks=1)
+        current_day_of_month = now()
 
-        reccuring_expenses = FinanceReccuringExpense.objects.filter(is_active=True, day_of_month_to_charge=current_day_of_month)
+        reccuring_expenses = FinanceReccuringExpense.objects.filter(is_active=True, day_of_month_to_charge=current_day_of_month.day)
 
         for reccuring_expense in reccuring_expenses:
             have_subscription = UserSubscriptionsService(reccuring_expense.user).get_user_subscriptions()[0]['finances']
+            logger.info(have_subscription)
             if not have_subscription:
                 continue
             FinanceExpenseService(reccuring_expense.user).create_expense_for_user(
@@ -29,7 +30,8 @@ class FinanceReccuringExpenseService:
                 reccuring_expense.category,
                 reccuring_expense.amount,
                 datetime.now(),
-                reccuring_expense.account
+                reccuring_expense.account,
+                is_reccuring_expense=True
             )
             UserNotificationService(reccuring_expense.user).create_notification('reccuring_expense_created')
 

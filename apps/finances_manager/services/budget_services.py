@@ -1,5 +1,7 @@
-from ..models import FinanceBudget, FinanceCategory
+from ..models import FinanceBudget, FinanceCategory, FinanceBudgetHistory
 from django.contrib.auth.models import User
+from django.utils import timezone
+from datetime import timedelta
 import logging
 
 logger = logging.getLogger('lifie_backend')
@@ -7,6 +9,12 @@ logger = logging.getLogger('lifie_backend')
 class FinanceBudgetService:
     def __init__(self, user: User) -> None:
         self.user = user
+
+    
+    @staticmethod
+    def get_all_budgets() -> list[FinanceBudget]:
+        logger.info('Fetch all budgets')
+        return FinanceBudget.objects.all()
 
     def get_budgets_for_user(self, order_fields: list[str] | None = None) -> list[FinanceBudget]:
         logger.info(f'Fetch budgets for user {self.user}')
@@ -48,3 +56,29 @@ class FinanceBudgetService:
             return True
         except FinanceBudget.DoesNotExist:
             return False
+        
+class FinanceBudgetHistoryService:
+    def __init__(self, user: User) -> None:
+        self.user = user
+
+    def get_budget_histories_for_user(self, budget: FinanceBudget, order_fields: list[str] | None = None) -> list[FinanceBudgetHistory]:
+        query = FinanceBudgetHistory.objects.filter(user=self.user, budget=budget)
+        if order_fields is not None:
+            return query.order_by(*order_fields)
+
+        return query
+
+    def create_budget_history_for_user(self, amount: float, category: FinanceCategory, budget: FinanceBudget) -> FinanceBudgetHistory:
+        logger.info(f'Create budget history for user {self.user}')
+        now = timezone.now()
+        first_day_of_current_month = now.replace(day=1)
+        previous_month = first_day_of_current_month - timedelta(days=1)
+        previous_month.month
+        return FinanceBudgetHistory.objects.create(
+            user=self.user,
+            amount=amount,
+            category=category,
+            budget=budget,
+            month=previous_month.month,
+            year=previous_month.year
+        )

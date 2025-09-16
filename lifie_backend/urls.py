@@ -23,4 +23,5 @@ urlpatterns = [
     path('api/finances/', include('apps.finances_manager.urls')),
     path('api/user-profile/', include('apps.user_profile.urls')),
     path('api/subscriptions/', include('apps.subscriptions.urls')),
+    path('api/admin-statistics/', include('apps.admin_statistics.urls'))
 ]
