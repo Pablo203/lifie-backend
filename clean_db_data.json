@@ -1,0 +1,2042 @@
+[
+  {
+    "model": "auth.permission",
+    "pk": 1,
+    "fields": {
+      "name": "Can add log entry",
+      "content_type": 1,
+      "codename": "add_logentry"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 2,
+    "fields": {
+      "name": "Can change log entry",
+      "content_type": 1,
+      "codename": "change_logentry"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 3,
+    "fields": {
+      "name": "Can delete log entry",
+      "content_type": 1,
+      "codename": "delete_logentry"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 4,
+    "fields": {
+      "name": "Can view log entry",
+      "content_type": 1,
+      "codename": "view_logentry"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 5,
+    "fields": {
+      "name": "Can add permission",
+      "content_type": 2,
+      "codename": "add_permission"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 6,
+    "fields": {
+      "name": "Can change permission",
+      "content_type": 2,
+      "codename": "change_permission"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 7,
+    "fields": {
+      "name": "Can delete permission",
+      "content_type": 2,
+      "codename": "delete_permission"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 8,
+    "fields": {
+      "name": "Can view permission",
+      "content_type": 2,
+      "codename": "view_permission"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 9,
+    "fields": {
+      "name": "Can add group",
+      "content_type": 3,
+      "codename": "add_group"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 10,
+    "fields": {
+      "name": "Can change group",
+      "content_type": 3,
+      "codename": "change_group"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 11,
+    "fields": {
+      "name": "Can delete group",
+      "content_type": 3,
+      "codename": "delete_group"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 12,
+    "fields": {
+      "name": "Can view group",
+      "content_type": 3,
+      "codename": "view_group"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 13,
+    "fields": {
+      "name": "Can add user",
+      "content_type": 4,
+      "codename": "add_user"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 14,
+    "fields": {
+      "name": "Can change user",
+      "content_type": 4,
+      "codename": "change_user"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 15,
+    "fields": {
+      "name": "Can delete user",
+      "content_type": 4,
+      "codename": "delete_user"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 16,
+    "fields": {
+      "name": "Can view user",
+      "content_type": 4,
+      "codename": "view_user"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 17,
+    "fields": {
+      "name": "Can add content type",
+      "content_type": 5,
+      "codename": "add_contenttype"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 18,
+    "fields": {
+      "name": "Can change content type",
+      "content_type": 5,
+      "codename": "change_contenttype"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 19,
+    "fields": {
+      "name": "Can delete content type",
+      "content_type": 5,
+      "codename": "delete_contenttype"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 20,
+    "fields": {
+      "name": "Can view content type",
+      "content_type": 5,
+      "codename": "view_contenttype"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 21,
+    "fields": {
+      "name": "Can add session",
+      "content_type": 6,
+      "codename": "add_session"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 22,
+    "fields": {
+      "name": "Can change session",
+      "content_type": 6,
+      "codename": "change_session"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 23,
+    "fields": {
+      "name": "Can delete session",
+      "content_type": 6,
+      "codename": "delete_session"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 24,
+    "fields": {
+      "name": "Can view session",
+      "content_type": 6,
+      "codename": "view_session"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 25,
+    "fields": {
+      "name": "Can add finance color",
+      "content_type": 7,
+      "codename": "add_financecolor"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 26,
+    "fields": {
+      "name": "Can change finance color",
+      "content_type": 7,
+      "codename": "change_financecolor"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 27,
+    "fields": {
+      "name": "Can delete finance color",
+      "content_type": 7,
+      "codename": "delete_financecolor"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 28,
+    "fields": {
+      "name": "Can view finance color",
+      "content_type": 7,
+      "codename": "view_financecolor"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 29,
+    "fields": {
+      "name": "Can add finance account",
+      "content_type": 8,
+      "codename": "add_financeaccount"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 30,
+    "fields": {
+      "name": "Can change finance account",
+      "content_type": 8,
+      "codename": "change_financeaccount"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 31,
+    "fields": {
+      "name": "Can delete finance account",
+      "content_type": 8,
+      "codename": "delete_financeaccount"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 32,
+    "fields": {
+      "name": "Can view finance account",
+      "content_type": 8,
+      "codename": "view_financeaccount"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 33,
+    "fields": {
+      "name": "Can add finance category",
+      "content_type": 9,
+      "codename": "add_financecategory"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 34,
+    "fields": {
+      "name": "Can change finance category",
+      "content_type": 9,
+      "codename": "change_financecategory"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 35,
+    "fields": {
+      "name": "Can delete finance category",
+      "content_type": 9,
+      "codename": "delete_financecategory"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 36,
+    "fields": {
+      "name": "Can view finance category",
+      "content_type": 9,
+      "codename": "view_financecategory"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 37,
+    "fields": {
+      "name": "Can add finance budget",
+      "content_type": 10,
+      "codename": "add_financebudget"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 38,
+    "fields": {
+      "name": "Can change finance budget",
+      "content_type": 10,
+      "codename": "change_financebudget"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 39,
+    "fields": {
+      "name": "Can delete finance budget",
+      "content_type": 10,
+      "codename": "delete_financebudget"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 40,
+    "fields": {
+      "name": "Can view finance budget",
+      "content_type": 10,
+      "codename": "view_financebudget"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 41,
+    "fields": {
+      "name": "Can add finance expense",
+      "content_type": 11,
+      "codename": "add_financeexpense"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 42,
+    "fields": {
+      "name": "Can change finance expense",
+      "content_type": 11,
+      "codename": "change_financeexpense"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 43,
+    "fields": {
+      "name": "Can delete finance expense",
+      "content_type": 11,
+      "codename": "delete_financeexpense"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 44,
+    "fields": {
+      "name": "Can view finance expense",
+      "content_type": 11,
+      "codename": "view_financeexpense"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 45,
+    "fields": {
+      "name": "Can add finance income",
+      "content_type": 12,
+      "codename": "add_financeincome"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 46,
+    "fields": {
+      "name": "Can change finance income",
+      "content_type": 12,
+      "codename": "change_financeincome"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 47,
+    "fields": {
+      "name": "Can delete finance income",
+      "content_type": 12,
+      "codename": "delete_financeincome"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 48,
+    "fields": {
+      "name": "Can view finance income",
+      "content_type": 12,
+      "codename": "view_financeincome"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 49,
+    "fields": {
+      "name": "Can add finance user preferences",
+      "content_type": 13,
+      "codename": "add_financeuserpreferences"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 50,
+    "fields": {
+      "name": "Can change finance user preferences",
+      "content_type": 13,
+      "codename": "change_financeuserpreferences"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 51,
+    "fields": {
+      "name": "Can delete finance user preferences",
+      "content_type": 13,
+      "codename": "delete_financeuserpreferences"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 52,
+    "fields": {
+      "name": "Can view finance user preferences",
+      "content_type": 13,
+      "codename": "view_financeuserpreferences"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 53,
+    "fields": {
+      "name": "Can add notification message",
+      "content_type": 14,
+      "codename": "add_notificationmessage"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 54,
+    "fields": {
+      "name": "Can change notification message",
+      "content_type": 14,
+      "codename": "change_notificationmessage"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 55,
+    "fields": {
+      "name": "Can delete notification message",
+      "content_type": 14,
+      "codename": "delete_notificationmessage"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 56,
+    "fields": {
+      "name": "Can view notification message",
+      "content_type": 14,
+      "codename": "view_notificationmessage"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 57,
+    "fields": {
+      "name": "Can add notification title",
+      "content_type": 15,
+      "codename": "add_notificationtitle"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 58,
+    "fields": {
+      "name": "Can change notification title",
+      "content_type": 15,
+      "codename": "change_notificationtitle"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 59,
+    "fields": {
+      "name": "Can delete notification title",
+      "content_type": 15,
+      "codename": "delete_notificationtitle"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 60,
+    "fields": {
+      "name": "Can view notification title",
+      "content_type": 15,
+      "codename": "view_notificationtitle"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 61,
+    "fields": {
+      "name": "Can add notification type",
+      "content_type": 16,
+      "codename": "add_notificationtype"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 62,
+    "fields": {
+      "name": "Can change notification type",
+      "content_type": 16,
+      "codename": "change_notificationtype"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 63,
+    "fields": {
+      "name": "Can delete notification type",
+      "content_type": 16,
+      "codename": "delete_notificationtype"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 64,
+    "fields": {
+      "name": "Can view notification type",
+      "content_type": 16,
+      "codename": "view_notificationtype"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 65,
+    "fields": {
+      "name": "Can add notification",
+      "content_type": 17,
+      "codename": "add_notification"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 66,
+    "fields": {
+      "name": "Can change notification",
+      "content_type": 17,
+      "codename": "change_notification"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 67,
+    "fields": {
+      "name": "Can delete notification",
+      "content_type": 17,
+      "codename": "delete_notification"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 68,
+    "fields": {
+      "name": "Can view notification",
+      "content_type": 17,
+      "codename": "view_notification"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 69,
+    "fields": {
+      "name": "Can add user notification",
+      "content_type": 18,
+      "codename": "add_usernotification"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 70,
+    "fields": {
+      "name": "Can change user notification",
+      "content_type": 18,
+      "codename": "change_usernotification"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 71,
+    "fields": {
+      "name": "Can delete user notification",
+      "content_type": 18,
+      "codename": "delete_usernotification"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 72,
+    "fields": {
+      "name": "Can view user notification",
+      "content_type": 18,
+      "codename": "view_usernotification"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 73,
+    "fields": {
+      "name": "Can add user preferences",
+      "content_type": 19,
+      "codename": "add_userpreferences"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 74,
+    "fields": {
+      "name": "Can change user preferences",
+      "content_type": 19,
+      "codename": "change_userpreferences"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 75,
+    "fields": {
+      "name": "Can delete user preferences",
+      "content_type": 19,
+      "codename": "delete_userpreferences"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 76,
+    "fields": {
+      "name": "Can view user preferences",
+      "content_type": 19,
+      "codename": "view_userpreferences"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 77,
+    "fields": {
+      "name": "Can add subscription status",
+      "content_type": 20,
+      "codename": "add_subscriptionstatus"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 78,
+    "fields": {
+      "name": "Can change subscription status",
+      "content_type": 20,
+      "codename": "change_subscriptionstatus"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 79,
+    "fields": {
+      "name": "Can delete subscription status",
+      "content_type": 20,
+      "codename": "delete_subscriptionstatus"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 80,
+    "fields": {
+      "name": "Can view subscription status",
+      "content_type": 20,
+      "codename": "view_subscriptionstatus"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 81,
+    "fields": {
+      "name": "Can add subscription type",
+      "content_type": 21,
+      "codename": "add_subscriptiontype"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 82,
+    "fields": {
+      "name": "Can change subscription type",
+      "content_type": 21,
+      "codename": "change_subscriptiontype"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 83,
+    "fields": {
+      "name": "Can delete subscription type",
+      "content_type": 21,
+      "codename": "delete_subscriptiontype"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 84,
+    "fields": {
+      "name": "Can view subscription type",
+      "content_type": 21,
+      "codename": "view_subscriptiontype"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 85,
+    "fields": {
+      "name": "Can add subscription",
+      "content_type": 22,
+      "codename": "add_subscription"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 86,
+    "fields": {
+      "name": "Can change subscription",
+      "content_type": 22,
+      "codename": "change_subscription"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 87,
+    "fields": {
+      "name": "Can delete subscription",
+      "content_type": 22,
+      "codename": "delete_subscription"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 88,
+    "fields": {
+      "name": "Can view subscription",
+      "content_type": 22,
+      "codename": "view_subscription"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 89,
+    "fields": {
+      "name": "Can add user subscriptions",
+      "content_type": 23,
+      "codename": "add_usersubscriptions"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 90,
+    "fields": {
+      "name": "Can change user subscriptions",
+      "content_type": 23,
+      "codename": "change_usersubscriptions"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 91,
+    "fields": {
+      "name": "Can delete user subscriptions",
+      "content_type": 23,
+      "codename": "delete_usersubscriptions"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 92,
+    "fields": {
+      "name": "Can view user subscriptions",
+      "content_type": 23,
+      "codename": "view_usersubscriptions"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 93,
+    "fields": {
+      "name": "Can add task result",
+      "content_type": 24,
+      "codename": "add_taskresult"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 94,
+    "fields": {
+      "name": "Can change task result",
+      "content_type": 24,
+      "codename": "change_taskresult"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 95,
+    "fields": {
+      "name": "Can delete task result",
+      "content_type": 24,
+      "codename": "delete_taskresult"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 96,
+    "fields": {
+      "name": "Can view task result",
+      "content_type": 24,
+      "codename": "view_taskresult"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 97,
+    "fields": {
+      "name": "Can add chord counter",
+      "content_type": 25,
+      "codename": "add_chordcounter"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 98,
+    "fields": {
+      "name": "Can change chord counter",
+      "content_type": 25,
+      "codename": "change_chordcounter"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 99,
+    "fields": {
+      "name": "Can delete chord counter",
+      "content_type": 25,
+      "codename": "delete_chordcounter"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 100,
+    "fields": {
+      "name": "Can view chord counter",
+      "content_type": 25,
+      "codename": "view_chordcounter"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 101,
+    "fields": {
+      "name": "Can add group result",
+      "content_type": 26,
+      "codename": "add_groupresult"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 102,
+    "fields": {
+      "name": "Can change group result",
+      "content_type": 26,
+      "codename": "change_groupresult"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 103,
+    "fields": {
+      "name": "Can delete group result",
+      "content_type": 26,
+      "codename": "delete_groupresult"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 104,
+    "fields": {
+      "name": "Can view group result",
+      "content_type": 26,
+      "codename": "view_groupresult"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 105,
+    "fields": {
+      "name": "Can add crontab",
+      "content_type": 27,
+      "codename": "add_crontabschedule"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 106,
+    "fields": {
+      "name": "Can change crontab",
+      "content_type": 27,
+      "codename": "change_crontabschedule"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 107,
+    "fields": {
+      "name": "Can delete crontab",
+      "content_type": 27,
+      "codename": "delete_crontabschedule"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 108,
+    "fields": {
+      "name": "Can view crontab",
+      "content_type": 27,
+      "codename": "view_crontabschedule"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 109,
+    "fields": {
+      "name": "Can add interval",
+      "content_type": 28,
+      "codename": "add_intervalschedule"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 110,
+    "fields": {
+      "name": "Can change interval",
+      "content_type": 28,
+      "codename": "change_intervalschedule"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 111,
+    "fields": {
+      "name": "Can delete interval",
+      "content_type": 28,
+      "codename": "delete_intervalschedule"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 112,
+    "fields": {
+      "name": "Can view interval",
+      "content_type": 28,
+      "codename": "view_intervalschedule"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 113,
+    "fields": {
+      "name": "Can add periodic task",
+      "content_type": 29,
+      "codename": "add_periodictask"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 114,
+    "fields": {
+      "name": "Can change periodic task",
+      "content_type": 29,
+      "codename": "change_periodictask"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 115,
+    "fields": {
+      "name": "Can delete periodic task",
+      "content_type": 29,
+      "codename": "delete_periodictask"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 116,
+    "fields": {
+      "name": "Can view periodic task",
+      "content_type": 29,
+      "codename": "view_periodictask"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 117,
+    "fields": {
+      "name": "Can add periodic task track",
+      "content_type": 30,
+      "codename": "add_periodictasks"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 118,
+    "fields": {
+      "name": "Can change periodic task track",
+      "content_type": 30,
+      "codename": "change_periodictasks"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 119,
+    "fields": {
+      "name": "Can delete periodic task track",
+      "content_type": 30,
+      "codename": "delete_periodictasks"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 120,
+    "fields": {
+      "name": "Can view periodic task track",
+      "content_type": 30,
+      "codename": "view_periodictasks"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 121,
+    "fields": {
+      "name": "Can add solar event",
+      "content_type": 31,
+      "codename": "add_solarschedule"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 122,
+    "fields": {
+      "name": "Can change solar event",
+      "content_type": 31,
+      "codename": "change_solarschedule"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 123,
+    "fields": {
+      "name": "Can delete solar event",
+      "content_type": 31,
+      "codename": "delete_solarschedule"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 124,
+    "fields": {
+      "name": "Can view solar event",
+      "content_type": 31,
+      "codename": "view_solarschedule"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 125,
+    "fields": {
+      "name": "Can add clocked",
+      "content_type": 32,
+      "codename": "add_clockedschedule"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 126,
+    "fields": {
+      "name": "Can change clocked",
+      "content_type": 32,
+      "codename": "change_clockedschedule"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 127,
+    "fields": {
+      "name": "Can delete clocked",
+      "content_type": 32,
+      "codename": "delete_clockedschedule"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 128,
+    "fields": {
+      "name": "Can view clocked",
+      "content_type": 32,
+      "codename": "view_clockedschedule"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 129,
+    "fields": {
+      "name": "Can add password reset token",
+      "content_type": 33,
+      "codename": "add_passwordresettoken"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 130,
+    "fields": {
+      "name": "Can change password reset token",
+      "content_type": 33,
+      "codename": "change_passwordresettoken"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 131,
+    "fields": {
+      "name": "Can delete password reset token",
+      "content_type": 33,
+      "codename": "delete_passwordresettoken"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 132,
+    "fields": {
+      "name": "Can view password reset token",
+      "content_type": 33,
+      "codename": "view_passwordresettoken"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 133,
+    "fields": {
+      "name": "Can add email verification token",
+      "content_type": 34,
+      "codename": "add_emailverificationtoken"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 134,
+    "fields": {
+      "name": "Can change email verification token",
+      "content_type": 34,
+      "codename": "change_emailverificationtoken"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 135,
+    "fields": {
+      "name": "Can delete email verification token",
+      "content_type": 34,
+      "codename": "delete_emailverificationtoken"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 136,
+    "fields": {
+      "name": "Can view email verification token",
+      "content_type": 34,
+      "codename": "view_emailverificationtoken"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 137,
+    "fields": {
+      "name": "Can add two factor authorization option",
+      "content_type": 35,
+      "codename": "add_twofactorauthorizationoption"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 138,
+    "fields": {
+      "name": "Can change two factor authorization option",
+      "content_type": 35,
+      "codename": "change_twofactorauthorizationoption"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 139,
+    "fields": {
+      "name": "Can delete two factor authorization option",
+      "content_type": 35,
+      "codename": "delete_twofactorauthorizationoption"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 140,
+    "fields": {
+      "name": "Can view two factor authorization option",
+      "content_type": 35,
+      "codename": "view_twofactorauthorizationoption"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 141,
+    "fields": {
+      "name": "Can add user2fa",
+      "content_type": 36,
+      "codename": "add_user2fa"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 142,
+    "fields": {
+      "name": "Can change user2fa",
+      "content_type": 36,
+      "codename": "change_user2fa"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 143,
+    "fields": {
+      "name": "Can delete user2fa",
+      "content_type": 36,
+      "codename": "delete_user2fa"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 144,
+    "fields": {
+      "name": "Can view user2fa",
+      "content_type": 36,
+      "codename": "view_user2fa"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 145,
+    "fields": {
+      "name": "Can add otp",
+      "content_type": 37,
+      "codename": "add_otp"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 146,
+    "fields": {
+      "name": "Can change otp",
+      "content_type": 37,
+      "codename": "change_otp"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 147,
+    "fields": {
+      "name": "Can delete otp",
+      "content_type": 37,
+      "codename": "delete_otp"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 148,
+    "fields": {
+      "name": "Can view otp",
+      "content_type": 37,
+      "codename": "view_otp"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 149,
+    "fields": {
+      "name": "Can add finance credit",
+      "content_type": 38,
+      "codename": "add_financecredit"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 150,
+    "fields": {
+      "name": "Can change finance credit",
+      "content_type": 38,
+      "codename": "change_financecredit"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 151,
+    "fields": {
+      "name": "Can delete finance credit",
+      "content_type": 38,
+      "codename": "delete_financecredit"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 152,
+    "fields": {
+      "name": "Can view finance credit",
+      "content_type": 38,
+      "codename": "view_financecredit"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 1,
+    "fields": {
+      "app_label": "admin",
+      "model": "logentry"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 2,
+    "fields": {
+      "app_label": "auth",
+      "model": "permission"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 3,
+    "fields": {
+      "app_label": "auth",
+      "model": "group"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 4,
+    "fields": {
+      "app_label": "auth",
+      "model": "user"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 5,
+    "fields": {
+      "app_label": "contenttypes",
+      "model": "contenttype"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 6,
+    "fields": {
+      "app_label": "sessions",
+      "model": "session"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 7,
+    "fields": {
+      "app_label": "finances_manager",
+      "model": "financecolor"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 8,
+    "fields": {
+      "app_label": "finances_manager",
+      "model": "financeaccount"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 9,
+    "fields": {
+      "app_label": "finances_manager",
+      "model": "financecategory"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 10,
+    "fields": {
+      "app_label": "finances_manager",
+      "model": "financebudget"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 11,
+    "fields": {
+      "app_label": "finances_manager",
+      "model": "financeexpense"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 12,
+    "fields": {
+      "app_label": "finances_manager",
+      "model": "financeincome"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 13,
+    "fields": {
+      "app_label": "finances_manager",
+      "model": "financeuserpreferences"
+    }
+  },
+  {
+    "model": "sessions.session",
+    "pk": "g4dd3puq1890n51wm499cm3wrbmfwp3y",
+    "fields": {
+      "session_data": ".eJxVjEEOwiAQRe_C2hAo1Blcuu8ZmhkGbNVAUtqV8e7apAvd_vfef6mRtnUat5aWcRZ1UR2q0-_IFB-p7ETuVG5Vx1rWZWa9K_qgTQ9V0vN6uH8HE7XpW0eHmFE6H4KVkBKeg2VrsAchQ5g9QO-8EQYTwEL0BLn30jFmti4m9f4A9l83xg:1tT8vx:DjGvduMOWTdt0enpjl89cATaEZylNBcH8q18OxrWZ-w",
+      "expire_date": "2025-01-16T00:19:29.783Z"
+    }
+  },
+  {
+    "model": "sessions.session",
+    "pk": "hqjbcgolru7j3tsr2f6cju47q9io9wdp",
+    "fields": {
+      "session_data": ".eJxVjDsOwjAQBe_iGln-yJ9Q0nMGy7vexQFkS3FSIe4OkVJA-2bmvUTK21rTNmhJcxFn4ZQ4_Y6Q8UFtJ-We261L7G1dZpC7Ig865LUXel4O9--g5lG_tVcuEkKJhRTHyE5nq4N2BpmYOWvljQHgAGiUmaboLQbDHpz2ZLUX7w8efTg3:1tZyXK:KhhgcJOOTkhzJFKXsmrdlfrK39hr3zcftqF8EQyXg6Y",
+      "expire_date": "2025-02-03T20:38:18.670Z"
+    }
+  },
+  {
+    "model": "sessions.session",
+    "pk": "jswakrug86s2uk81etadtp2uqpx1y3jy",
+    "fields": {
+      "session_data": ".eJxVjEEOwiAQRe_C2hBApqBL956hGWYGqRpISrsy3l2bdKHb_977LzXiupRx7TKPE6uzskEdfseE9JC6Eb5jvTVNrS7zlPSm6J12fW0sz8vu_h0U7OVbO-csAgoZPiXCFEESCUEEzuE4UAYBDmSMZBu8FQdAUZLPgd2Qs1fvDzrBOVg:1tQvYL:I9LX_2T3DcQ1KTTp0XMhMa9MheP8o0_Ba8pRDdiw5O8",
+      "expire_date": "2025-01-09T21:37:57.303Z"
+    }
+  },
+  {
+    "model": "sessions.session",
+    "pk": "vt0de5ksxwp9tuisxgit5ot3x8aiow7o",
+    "fields": {
+      "session_data": ".eJxVjEEOwiAQRe_C2hAYCnRcuvcMZAamtmpKUtqV8e7apAvd_vfef6lE2zqmrcmSpqLOyqnT78aUHzLvoNxpvlWd67wuE-td0Qdt-lqLPC-H-3cwUhu_tQXfGy-OMEIZApsQY_ZsDQ9C0VHfIwuiB0HoAnWW0XJ2kA3LABHV-wPSyDeq:1tL4Q3:khIxyzeVb_8txxbu9t5sEwU7utspuidh00ziHxi_W70",
+      "expire_date": "2024-12-24T17:53:11.471Z"
+    }
+  },
+  {
+    "model": "authorization.twofactorauthorizationoption",
+    "pk": "295338a5-fe97-4238-afc1-7119d057c8f3",
+    "fields": {
+      "name": "__COMPONENTS__.USER_PROFILE.TOPT_METHOD"
+    }
+  },
+  {
+    "model": "authorization.twofactorauthorizationoption",
+    "pk": "8dec607b-bdf1-4345-ae63-efba6213fe6c",
+    "fields": {
+      "name": "Email"
+    }
+  },
+  {
+    "model": "user_profile.notificationtype",
+    "pk": "74a9f620-bfad-451d-b23c-988723a626e6",
+    "fields": {
+      "name": "success"
+    }
+  },
+  {
+    "model": "user_profile.notificationtype",
+    "pk": "89e1a605-6375-4392-b495-d084ac0d70e7",
+    "fields": {
+      "name": "error"
+    }
+  },
+  {
+    "model": "user_profile.notificationtype",
+    "pk": "8e1a6da2-fe42-426f-8f3b-ea5f5d4f89db",
+    "fields": {
+      "name": "warning"
+    }
+  },
+  {
+    "model": "user_profile.notificationtype",
+    "pk": "920ca6e1-2a8e-4f2e-98ad-b6cd89a651e1",
+    "fields": {
+      "name": "info"
+    }
+  },
+  {
+    "model": "user_profile.notificationtitle",
+    "pk": "3b838ab7-d9a8-43a5-bd5e-f804c4973edb",
+    "fields": {
+      "name": "Credit paid off",
+      "translation_text": "__NOTIFICATIONS__.TITLE.CREDIT_PAID_OFF"
+    }
+  },
+  {
+    "model": "user_profile.notificationtitle",
+    "pk": "5a1923f3-390f-4248-bfb5-a5963dd7810a",
+    "fields": {
+      "name": "Created expense from credit",
+      "translation_text": "__NOTIFICATIONS__.TITLE.EXPENSE_CREATED_FROM_CREDIT"
+    }
+  },
+  {
+    "model": "user_profile.notificationtitle",
+    "pk": "84ea9b4e-a11b-4d6f-9996-3fdba8fd69de",
+    "fields": {
+      "name": "Reccuring expense created",
+      "translation_text": "__NOTIFICATIONS__.TITLE.RECCURING_EXPENSE_CREATED"
+    }
+  },
+  {
+    "model": "user_profile.notificationtitle",
+    "pk": "8a9907bd-4096-4673-9307-f058a6a9fbcc",
+    "fields": {
+      "name": "Subscription trial started",
+      "translation_text": "__NOTIFICATIONS__.TITLE.SUBSCRIPTION_TRIAL_STARTED"
+    }
+  },
+  {
+    "model": "user_profile.notificationtitle",
+    "pk": "a5fe8daa-2602-4276-9398-cf6403c420fb",
+    "fields": { "name": "Budget crossed", "translation_text": "__NOTIFICATIONS__.TITLE.BUDGET_CROSSED" }
+  },
+  {
+    "model": "user_profile.notificationtitle",
+    "pk": "bc77724f-3181-4c2f-a2af-a41e128725b2",
+    "fields": {
+      "name": "Subscription bought",
+      "translation_text": "__NOTIFICATIONS__.TITLE.SUBSCRIPTION_BOUGHT"
+    }
+  },
+  {
+    "model": "user_profile.notificationmessage",
+    "pk": "14807dc9-0dd8-4f20-8c1c-ea27a57a925d",
+    "fields": {
+      "name": "Budget was crossed for category",
+      "translation_text": "__NOTIFICATIONS__.MESSAGES.BUDGET_WAS_CROSSED"
+    }
+  },
+  {
+    "model": "user_profile.notificationmessage",
+    "pk": "3b21d581-d87f-48e6-abd6-1943c9d910b1",
+    "fields": {
+      "name": "Expense created from reccuring expense",
+      "translation_text": "__NOTIFICATIONS__.MESSAGES.RECCURING_EXPENSE_CREATED"
+    }
+  },
+  {
+    "model": "user_profile.notificationmessage",
+    "pk": "48467fd6-60aa-4057-9a11-9ea0b77a84ce",
+    "fields": {
+      "name": "Subscription activated",
+      "translation_text": "__NOTIFICATIONS__.MESSAGES.SUBSCRIPTION_ACTIVATED"
+    }
+  },
+  {
+    "model": "user_profile.notificationmessage",
+    "pk": "82b127cf-f6f7-4976-b38f-b56a0121f0a8",
+    "fields": {
+      "name": "Credit have been paid off",
+      "translation_text": "__NOTIFICATIONS__.MESSAGES.CREDIT_HAVE_BEEN_PAID_OFF"
+    }
+  },
+  {
+    "model": "user_profile.notificationmessage",
+    "pk": "ff068da7-60fa-4c7f-9787-e36af323c06a",
+    "fields": {
+      "name": "Expense created from credit",
+      "translation_text": "__NOTIFICATIONS__.MESSAGES.ADDED_EXPENSE_FROM_CREDIT"
+    }
+  },
+  {
+    "model": "user_profile.notification",
+    "pk": "0e41b662-e818-43cd-8dc7-ee78685756fe",
+    "fields": {
+      "symbol": "reccuring_expense_created",
+      "type": "920ca6e1-2a8e-4f2e-98ad-b6cd89a651e1",
+      "title": "84ea9b4e-a11b-4d6f-9996-3fdba8fd69de",
+      "message": "3b21d581-d87f-48e6-abd6-1943c9d910b1"
+    }
+  },
+  {
+    "model": "user_profile.notification",
+    "pk": "300a516a-c13b-431a-86c6-88e8d10efc24",
+    "fields": {
+      "symbol": "credit_paid_off",
+      "type": "74a9f620-bfad-451d-b23c-988723a626e6",
+      "title": "3b838ab7-d9a8-43a5-bd5e-f804c4973edb",
+      "message": "82b127cf-f6f7-4976-b38f-b56a0121f0a8"
+    }
+  },
+  {
+    "model": "user_profile.notification",
+    "pk": "42055ac4-429f-427f-b000-a50be46db601",
+    "fields": {
+      "symbol": "budget_limit_exceeded",
+      "type": "8e1a6da2-fe42-426f-8f3b-ea5f5d4f89db",
+      "title": "a5fe8daa-2602-4276-9398-cf6403c420fb",
+      "message": "14807dc9-0dd8-4f20-8c1c-ea27a57a925d"
+    }
+  },
+  {
+    "model": "user_profile.notification",
+    "pk": "4af8f294-fcd9-4b35-b7d8-231b4e1a5dda",
+    "fields": {
+      "symbol": "created_expense_from_credit",
+      "type": "920ca6e1-2a8e-4f2e-98ad-b6cd89a651e1",
+      "title": "5a1923f3-390f-4248-bfb5-a5963dd7810a",
+      "message": "ff068da7-60fa-4c7f-9787-e36af323c06a"
+    }
+  },
+  {
+    "model": "user_profile.notification",
+    "pk": "9dbc211f-5616-4c5e-be05-7e0c0c3b8a86",
+    "fields": {
+      "symbol": "trial_subscription_started",
+      "type": "74a9f620-bfad-451d-b23c-988723a626e6",
+      "title": "8a9907bd-4096-4673-9307-f058a6a9fbcc",
+      "message": "48467fd6-60aa-4057-9a11-9ea0b77a84ce"
+    }
+  },
+  {
+    "model": "user_profile.notification",
+    "pk": "e74512c1-658c-4120-87a8-80d0d5607ade",
+    "fields": {
+      "symbol": "subscription_started",
+      "type": "74a9f620-bfad-451d-b23c-988723a626e6",
+      "title": "bc77724f-3181-4c2f-a2af-a41e128725b2",
+      "message": "48467fd6-60aa-4057-9a11-9ea0b77a84ce"
+    }
+  },
+  {
+    "model": "subscriptions.subscriptiontype",
+    "pk": "10d096d2-494d-4858-84ab-421cf107eb4b",
+    "fields": {
+      "name": "finances"
+    }
+  },
+  {
+    "model": "subscriptions.subscriptionstatus",
+    "pk": "0b544404-5058-4edc-9f3b-90fa7b1c9102",
+    "fields": {
+      "name": "cancelled"
+    }
+  },
+  {
+    "model": "subscriptions.subscriptionstatus",
+    "pk": "e195a76f-4b85-49d2-b86b-649f9fc6f108",
+    "fields": {
+      "name": "active"
+    }
+  },
+  {
+    "model": "subscriptions.subscription",
+    "pk": "e6111cc1-fd58-455f-b887-096c902d52a0",
+    "fields": {
+      "subscription_type_id": "10d096d2-494d-4858-84ab-421cf107eb4b",
+      "price": "10.00",
+      "stripe_module_price_id": "price_1QjRj02aZZaglHG4KB0PGIsq"
+    }
+  },
+  {
+    "model": "django_celery_beat.crontabschedule",
+    "pk": 1,
+    "fields": {
+      "minute": "0",
+      "hour": "4",
+      "day_of_month": "*",
+      "month_of_year": "*",
+      "day_of_week": "*",
+      "timezone": "UTC"
+    }
+  },
+  {
+    "model": "django_celery_beat.crontabschedule",
+    "pk": 2,
+    "fields": {
+      "minute": "0",
+      "hour": "0",
+      "day_of_month": "*",
+      "month_of_year": "*",
+      "day_of_week": "*",
+      "timezone": "UTC"
+    }
+  },
+  {
+    "model": "django_celery_beat.crontabschedule",
+    "pk": 3,
+    "fields": {
+      "minute": "1",
+      "hour": "*",
+      "day_of_month": "*",
+      "month_of_year": "*",
+      "day_of_week": "*",
+      "timezone": "UTC"
+    }
+  },
+  {
+    "model": "django_celery_beat.crontabschedule",
+    "pk": 4,
+    "fields": {
+      "minute": "*/1",
+      "hour": "*",
+      "day_of_month": "*",
+      "month_of_year": "*",
+      "day_of_week": "*",
+      "timezone": "UTC"
+    }
+  },
+  {
+    "model": "django_celery_beat.crontabschedule",
+    "pk": 5,
+    "fields": {
+      "minute": "0",
+      "hour": "0",
+      "day_of_month": "1",
+      "month_of_year": "*",
+      "day_of_week": "*",
+      "timezone": "UTC"
+    }
+  },
+  {
+    "model": "django_celery_beat.periodictasks",
+    "pk": 1,
+    "fields": {
+      "last_update": "2025-01-23T18:40:16.595Z"
+    }
+  },
+  {
+    "model": "django_celery_beat.periodictask",
+    "pk": 1,
+    "fields": {
+      "name": "celery.backend_cleanup",
+      "task": "celery.backend_cleanup",
+      "interval": null,
+      "crontab": 1,
+      "solar": null,
+      "clocked": null,
+      "args": "[]",
+      "kwargs": "{}",
+      "queue": null,
+      "exchange": null,
+      "routing_key": null,
+      "headers": "{}",
+      "priority": null,
+      "expires": null,
+      "expire_seconds": 43200,
+      "one_off": false,
+      "start_time": null,
+      "enabled": true,
+      "last_run_at": "2025-02-18T21:50:08.381Z",
+      "total_run_count": 11,
+      "date_changed": "2025-02-18T21:51:17.137Z",
+      "description": ""
+    }
+  },
+  {
+    "model": "django_celery_beat.periodictask",
+    "pk": 2,
+    "fields": {
+      "name": "send-subscription-expire-email-notification-data-every-1-minutes",
+      "task": "apps.subscriptions.tasks.send_subscription_expire_email_notification",
+      "interval": null,
+      "crontab": 2,
+      "solar": null,
+      "clocked": null,
+      "args": "[]",
+      "kwargs": "{}",
+      "queue": null,
+      "exchange": null,
+      "routing_key": null,
+      "headers": "{}",
+      "priority": null,
+      "expires": null,
+      "expire_seconds": null,
+      "one_off": false,
+      "start_time": null,
+      "enabled": true,
+      "last_run_at": "2025-02-18T21:50:08.322Z",
+      "total_run_count": 21,
+      "date_changed": "2025-02-18T21:50:08.375Z",
+      "description": ""
+    }
+  },
+  {
+    "model": "django_celery_beat.periodictask",
+    "pk": 4,
+    "fields": {
+      "name": "delete-expired-email-tokens",
+      "task": "apps.authorization.tasks.delete_expired_email_tokens",
+      "interval": null,
+      "crontab": 3,
+      "solar": null,
+      "clocked": null,
+      "args": "[]",
+      "kwargs": "{}",
+      "queue": null,
+      "exchange": null,
+      "routing_key": null,
+      "headers": "{}",
+      "priority": null,
+      "expires": null,
+      "expire_seconds": null,
+      "one_off": false,
+      "start_time": null,
+      "enabled": true,
+      "last_run_at": "2025-02-18T21:51:00.007Z",
+      "total_run_count": 6671,
+      "date_changed": "2025-02-18T21:54:25.749Z",
+      "description": ""
+    }
+  },
+  {
+    "model": "django_celery_beat.periodictask",
+    "pk": 5,
+    "fields": {
+      "name": "delete-expired-passwords-tokens",
+      "task": "apps.authorization.tasks.delete_expired_password_tokens",
+      "interval": null,
+      "crontab": 3,
+      "solar": null,
+      "clocked": null,
+      "args": "[]",
+      "kwargs": "{}",
+      "queue": null,
+      "exchange": null,
+      "routing_key": null,
+      "headers": "{}",
+      "priority": null,
+      "expires": null,
+      "expire_seconds": null,
+      "one_off": false,
+      "start_time": null,
+      "enabled": true,
+      "last_run_at": "2025-02-18T21:51:00.019Z",
+      "total_run_count": 6671,
+      "date_changed": "2025-02-18T21:54:21.107Z",
+      "description": ""
+    }
+  },
+  {
+    "model": "django_celery_beat.periodictask",
+    "pk": 6,
+    "fields": {
+      "name": "send-credit-payment-remainder",
+      "task": "apps.finances_manager.tasks.send_credit_payment_reminder",
+      "interval": null,
+      "crontab": 2,
+      "solar": null,
+      "clocked": null,
+      "args": "[]",
+      "kwargs": "{}",
+      "queue": null,
+      "exchange": null,
+      "routing_key": null,
+      "headers": "{}",
+      "priority": null,
+      "expires": null,
+      "expire_seconds": null,
+      "one_off": false,
+      "start_time": null,
+      "enabled": true,
+      "last_run_at": "2025-02-18T21:51:00.030Z",
+      "total_run_count": 972,
+      "date_changed": "2025-02-18T21:53:43.904Z",
+      "description": ""
+    }
+  },
+  {
+    "model": "django_celery_beat.periodictask",
+    "pk": 7,
+    "fields": {
+      "name": "reset-payments-for-credits-on-new-month",
+      "task": "apps.finances_manager.tasks.reset_payments_for_credits_on_new_month",
+      "interval": null,
+      "crontab": 5,
+      "solar": null,
+      "clocked": null,
+      "args": "[]",
+      "kwargs": "{}",
+      "queue": null,
+      "exchange": null,
+      "routing_key": null,
+      "headers": "{}",
+      "priority": null,
+      "expires": null,
+      "expire_seconds": null,
+      "one_off": false,
+      "start_time": null,
+      "enabled": true,
+      "last_run_at": "2025-02-18T21:51:00.025Z",
+      "total_run_count": 463,
+      "date_changed": "2025-02-18T21:53:32.799Z",
+      "description": ""
+    }
+  },
+  {
+    "model": "django_celery_beat.periodictask",
+    "pk": 8,
+    "fields": {
+      "name": "create-reccuring-expenses",
+      "task": "apps.finances_manager.tasks.create_reccuring_expenses",
+      "interval": null,
+      "crontab": 2,
+      "solar": null,
+      "clocked": null,
+      "args": "[]",
+      "kwargs": "{}",
+      "queue": null,
+      "exchange": null,
+      "routing_key": null,
+      "headers": "{}",
+      "priority": null,
+      "expires": null,
+      "expire_seconds": null,
+      "one_off": false,
+      "start_time": null,
+      "enabled": true,
+      "last_run_at": "2025-02-18T21:51:00.013Z",
+      "total_run_count": 473,
+      "date_changed": "2025-02-18T21:53:52.231Z",
+      "description": ""
+    }
+  },
+  {
+    "model": "django_celery_beat.periodictask",
+    "pk": 9,
+    "fields": {
+      "name": "create-budget-histories",
+      "task": "apps.finances_manager.tasks.create_budget_histories",
+      "interval": null,
+      "crontab": 5,
+      "solar": null,
+      "clocked": null,
+      "args": "[]",
+      "kwargs": "{}",
+      "queue": null,
+      "exchange": null,
+      "routing_key": null,
+      "headers": "{}",
+      "priority": null,
+      "expires": null,
+      "expire_seconds": null,
+      "one_off": false,
+      "start_time": null,
+      "enabled": true,
+      "last_run_at": "2025-02-18T21:51:00.001Z",
+      "total_run_count": 1,
+      "date_changed": "2025-02-18T21:54:04.996Z",
+      "description": ""
+    }
+  },
+  {
+    "model": "django_celery_beat.periodictask",
+    "pk": 10,
+    "fields": {
+      "name": "delete-not-activated-users",
+      "task": "apps.authorization.tasks.delete_not_activated_users",
+      "interval": null,
+      "crontab": 3,
+      "solar": null,
+      "clocked": null,
+      "args": "[]",
+      "kwargs": "{}",
+      "queue": null,
+      "exchange": null,
+      "routing_key": null,
+      "headers": "{}",
+      "priority": null,
+      "expires": null,
+      "expire_seconds": null,
+      "one_off": false,
+      "start_time": null,
+      "enabled": true,
+      "last_run_at": "2025-03-29T17:55:00.009Z",
+      "total_run_count": 9,
+      "date_changed": "2025-03-29T17:55:35.052Z",
+      "description": ""
+    }
+  }
+]

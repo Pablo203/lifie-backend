@@ -1,0 +1,22 @@
+variables:
+  TAG:
+    description: "tag dla docker image"
+
+stages:
+  - build
+
+before_script:
+  - echo "$REGISTRY_PASSWORD" | docker login -u "$REGISTRY_USER" --password-stdin registry.lifie.pl
+
+build:
+  stage: build
+  tags:
+    - lab
+  script:
+    - if [ -z "$TAG" ]; then echo "TAG variable is required but not set!"; exit 1; fi
+    - git clone --branch $TAG https://$GIT_USER:$GIT_PAT@gitlab.adminhost.pl/phon31x/lifie-backend.git external-repo
+    - cd external-repo
+    - docker build -t registry.lifie.pl/dev/backend:$TAG .
+    - docker push registry.lifie.pl/dev/backend:$TAG
+  rules:
+    - when: manual
